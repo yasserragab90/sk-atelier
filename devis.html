@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demander un devis — SK ATELIER</title>
+<meta name="description" content="Décrivez votre projet : type de bien, ville, surface. SK ATELIER vous répond et prépare une proposition.">
+<meta name="theme-color" content="#1C3A2E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demander un devis — SK ATELIER">
+<meta property="og:description" content="Décrivez votre projet : type de bien, ville, surface. SK ATELIER vous répond et prépare une proposition.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/main.css">
+<!-- SEO : après la mise en ligne, remplacer le domaine et décommenter ces deux lignes.
+<link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/devis.html">
+<link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/devis.html">
+-->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="SK ATELIER">
+      <img src="assets/img/logo-horizontal-green.png" alt="SK ATELIER — Siwar Kabbous" width="812" height="147">
+    </a>
+    <nav class="nav" aria-label="Menu"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="projet.html">Projet</a><a href="contact.html">Contact</a></nav>
+    <div class="header-actions">
+      <div class="lang" aria-label="Langue / اللغة">
+        <a href="#" aria-current="true">FR</a>
+        <span class="sep">/</span>
+        <a href="ar/devis.html" hreflang="ar">العربية</a>
+      </div>
+      <a class="btn btn--ghost header-cta" href="devis.html">Demander un devis</a>
+      <details class="menu">
+        <summary><span class="bars" aria-hidden="true"></span>Menu</summary>
+        <div class="menu-panel">
+          <a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="projet.html">Projet</a><a href="contact.html">Contact</a>
+          <a class="btn btn--solid menu-cta" href="devis.html">Demander un devis</a>
+          <div class="lang">
+            <a href="#" aria-current="true">FR</a>
+            <span class="sep">/</span>
+            <a href="ar/devis.html" hreflang="ar">العربية</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Design intérieur · Réalisation · Construction</p>
+    <h1>Demander un devis.</h1>
+    <p class="lead">Quelques informations suffisent pour commencer. Nous revenons vers vous pour préciser le reste.</p>
+  </div>
+</section>
+
+<section class="section section--ivory">
+  <div class="wrap">
+    <div class="split split--form">
+      <div>
+        <form id="devis-form" class="form" data-mailto="siwarkabbous@gmail.com" novalidate>
+          <div class="field">
+            <label for="nom">Nom et prénom</label>
+            <input id="nom" name="nom" type="text" placeholder="Prénom et nom" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" dir="ltr" required>
+          </div>
+          <div class="field">
+            <label for="tel">Téléphone</label>
+            <input id="tel" name="tel" type="tel" placeholder="+216 …" autocomplete="tel" dir="ltr">
+          </div>
+          <div class="field">
+            <label for="type">Type de projet</label>
+            <select id="type" name="type"><option value="Appartement">Appartement</option><option value="Villa">Villa</option><option value="Commerce ou boutique">Commerce ou boutique</option><option value="Restaurant ou café">Restaurant ou café</option><option value="Bureau">Bureau</option><option value="Clinique">Clinique</option><option value="Autre">Autre</option></select>
+          </div>
+          <div class="field">
+            <label for="ville">Ville</label>
+            <input id="ville" name="ville" type="text" placeholder="Nabeul, Tunis…" autocomplete="address-level2">
+          </div>
+          <div class="field">
+            <label for="surface">Surface (m²)</label>
+            <input id="surface" name="surface" type="text" inputmode="numeric" placeholder="120">
+          </div>
+          <div class="field field--full">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" placeholder="Le lieu, l'usage, ce que vous aimeriez changer…"></textarea>
+          </div>
+          <div class="field--full consent">
+            <input id="consent" name="consent" type="checkbox" required>
+            <label for="consent" style="font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#4c4b45">J'accepte que ces informations soient utilisées pour me recontacter au sujet de mon projet.</label>
+          </div>
+          <div class="field--full form-actions">
+            <button class="btn btn--solid" type="submit">Envoyer la demande <span class="arrow">→</span></button>
+            <a class="btn" id="devis-wa" href="https://wa.me/21699578018" data-base="https://wa.me/21699578018?text=" rel="noopener">Envoyer sur WhatsApp</a>
+          </div>
+          <div class="field--full">
+            <p class="form-note">Ce formulaire ouvre votre application de messagerie avec le message déjà rédigé : aucune donnée n'est envoyée à un serveur. Vous pouvez aussi écrire directement à <span class='ltr'>siwarkabbous@gmail.com</span>.</p>
+            <p class="form-note" id="devis-status" hidden>Votre application de messagerie s'ouvre. Si rien ne se passe, écrivez-nous à <span class='ltr'>siwarkabbous@gmail.com</span>.</p>
+          </div>
+        </form>
+      </div>
+      <aside>
+        <p class="eyebrow">Ce qui nous aide</p>
+        <ul style="margin:0;padding-inline-start:18px;display:grid;gap:12px;font-size:15px;line-height:1.85;color:#4c4b45"><li>Le type de bien et la surface approximative.</li><li>La ville, et l'étage ou le jardin s'il y en a un.</li><li>Quelques photos du lieu, même prises au téléphone.</li><li>Ce qui vous gêne aujourd'hui, et ce que vous aimeriez.</li></ul>
+        <hr class="rule" style="margin-block:28px">
+        <p class="small">Nabeul & Tunis, Tunisie</p>
+        <p class="small"><a class="ltr" href="tel:+21699578018" dir="ltr" style="color:var(--forest)">+216 99 578 018</a><br>
+        <a class="ltr" href="mailto:siwarkabbous@gmail.com" style="color:var(--forest)">siwarkabbous@gmail.com</a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <img src="assets/img/logo-vertical-gold.png" alt="SK ATELIER — Siwar Kabbous" width="1187" height="623">
+        <p class="desc">Atelier de design intérieur, de décoration et de réalisation. Nabeul & Tunis, Tunisie.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Le site</h4>
+        <ul><li><a href="index.html">Accueil</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="projet.html">Projet</a></li><li><a href="contact.html">Contact</a></li><li><a href="devis.html">Demander un devis</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a class="ltr" href="tel:+21699578018" dir="ltr">+216 99 578 018</a></li>
+          <li><a class="ltr" href="mailto:siwarkabbous@gmail.com">siwarkabbous@gmail.com</a></li>
+          <li><a href="https://wa.me/21699578018" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/siwarkabbous" rel="noopener">Instagram — <span class="ltr">@siwarkabbous</span></a></li>
+          <li><span class="muted" style="color:rgba(243,237,225,.72);font-size:14px">Nabeul & Tunis, Tunisie</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SK ATELIER. Tous droits réservés.</span>
+      <span>Site bilingue français / arabe.</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/21699578018" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.4-.2-2.7.7.7-2.6-.2-.4A8 8 0 0 1 12 4Zm-2.6 4.2c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2s.9 2.3 1 2.5c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.3-.4-.5-.4h-.1Z"/></svg><span>WhatsApp</span></a>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Remplacer VOTRE-DOMAINE par le domaine réel avant la mise en ligne. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://VOTRE-DOMAINE/index.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/index.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/a-propos.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/a-propos.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/services.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/services.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/portfolio.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/portfolio.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/projet.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/projet.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/contact.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/contact.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/devis.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/devis.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/ar/index.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/index.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/ar/a-propos.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/a-propos.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/ar/services.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/services.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/ar/portfolio.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/portfolio.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/ar/projet.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/projet.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/ar/contact.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/contact.html"/>
+  </url>
+  <url>
+    <loc>https://VOTRE-DOMAINE/ar/devis.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/devis.html"/>
+  </url>
+</urlset>

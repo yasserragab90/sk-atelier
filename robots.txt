@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Remplacer par le domaine réel après la mise en ligne :
+Sitemap: https://VOTRE-DOMAINE/sitemap.xml

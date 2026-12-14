@@ -11,6 +11,12 @@ Après chaque modification, la version en ligne se met à jour toute seule en un
 3. Corriger le texte entre les balises, sans toucher aux balises elles-mêmes (`<p>`, `<h2>`, `<strong>`…).
 4. Cliquer sur le bouton vert **Commit changes**.
 
+## Changer le nom du projet
+
+Le nom du projet livré (le salon de beauté) n'apparaît qu'à un seul endroit par langue :
+le grand titre de `projet.html` (français) et de `ar/projet.html` (arabe).
+Un commentaire juste au-dessus du titre le signale. Modifier cette ligne suffit.
+
 ## Remplacer une image
 
 1. Ouvrir le dossier `assets/img/`.
@@ -26,4 +32,10 @@ Après chaque modification, la version en ligne se met à jour toute seule en un
 - Ne pas renommer les fichiers, ne pas déplacer les dossiers, ne pas supprimer `assets/`.
 - Le téléphone, l'e-mail et le lien WhatsApp sont répétés dans chaque page : si l'un change,
   il faut le corriger partout (recherche du texte dans le dépôt).
+- Le bouton WhatsApp flottant est en bas de chaque page. Son message pré-rempli est
+  écrit dans le lien `wa.me` : en français « Bonjour, j'ai vu votre site et j'aimerais
+  un devis. », en arabe une phrase équivalente. Pour le changer, modifier le lien.
+- Les photographies de réalisations (`assets/img/salon-*.jpg`) ne doivent jamais être
+  présentées comme des visuels 3D, et inversement : les mentions « Réalisé » et
+  « Concept 3D » qui les accompagnent sont à conserver.
 - Pour changer l'adresse du site (domaine personnalisé), voir la section « Mise en ligne » du `README.md`.

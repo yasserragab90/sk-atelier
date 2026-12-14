@@ -47,14 +47,38 @@ le bouton principal envoie alors le formulaire par `fetch`, sans changer le HTML
 
 ## Images
 
-Toutes les images sont des visuels 3D, signalés comme tels sur les pages.
+Deux familles, et elles ne se mélangent pas.
+
+**Photographies (réalisé).** `salon-01.jpg` à `salon-07.jpg` sont des photographies
+de l'espace livré (beauty center, Béni Khiar). Elles portent la mention « Réalisé ·
+photographie » là où elles sont présentées, et nulle part la mention 3D.
+`salon-01` est le format large 16/10 de la page d'accueil et de la fiche projet ;
+les autres sont en 4/3 ou 4/5. Chaque fichier a une version `-sm` (800 px) pour les
+petits écrans.
+
+**Visuels 3D (concepts).** `concept-*.jpg` et `ig-*.jpg` sont des images de synthèse.
+Elles restent signalées comme telles : pastille « Visuel 3D · concept non réalisé »
+sur les pages, légende « Concept 3D » ou « Étude 3D » dans les galeries, et note en
+tête de la section correspondante du portfolio. Ne jamais retirer ces mentions :
+elles distinguent une intention d'un chantier livré.
+
 Les trois études reprises d'Instagram (`ig-*.jpg`) mesurent 459 x 458 px : elles sont
 déclarées à cette taille et affichées dans un cadre carré, sans agrandissement.
-Pour les remplacer par des photographies de chantiers livrés : déposer les fichiers dans
-`assets/img/` sous le même nom (recadrage 4:3 ou 4:5), puis retirer la pastille
-« Visuel 3D · concept non réalisé » de l'image concernée et ajuster la note du portfolio.
+
+Pour remplacer une photographie : déposer le fichier dans `assets/img/` sous le même
+nom, en gardant la même proportion.
+
+## Nom du projet
+
+Le nom du projet livré apparaît **une seule fois par langue**, dans le `<h1>` de
+`projet.html` et de `ar/projet.html` (repéré par un commentaire juste au-dessus).
+Le titre de l'onglet et les métadonnées de partage sont volontairement génériques
+(« Réalisation — salon de beauté »), et les listes du portfolio et de l'accueil
+parlent du « salon de beauté » sans nom de marque : changer le nom du projet, c'est
+donc une ligne à modifier par langue.
 
 ## Contenus à confirmer avant publication
 
-Adresse postale, horaires, et remplacement des concepts par des réalisations.
+Adresse postale de l'atelier, horaires, et page Facebook (aucune adresse vérifiée à
+ce jour : elle n'est donc pas affichée, plutôt que devinée).
 Aucun nom de projet, client, lieu, date ni témoignage n'a été inventé.

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 
-# Remplacer par le domaine réel après la mise en ligne :
-Sitemap: https://VOTRE-DOMAINE/sitemap.xml
+# Base provisoire : sous-dossier GitHub Pages.
+# À remplacer par le domaine réel le jour où il arrive :
+Sitemap: https://yasserragab90.github.io/sk-atelier/sitemap.xml

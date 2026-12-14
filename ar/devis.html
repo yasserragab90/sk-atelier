@@ -9,37 +9,50 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="طلب عرض سعر — SK ATELIER">
 <meta property="og:description" content="صف مشروعك: نوع العقار، المدينة، المساحة. تجيبك SK ATELIER وتعدّ لك عرضًا.">
-<meta property="og:image" content="../assets/img/og-image.jpg">
+<!-- URL ABSOLUES PROVISOIRES — base : https://yasserragab90.github.io/sk-atelier/
+     Le site est servi depuis ce sous-dossier GitHub Pages.
+     À REMPLACER le jour où le domaine réel arrive : og:url, og:image et ses
+     dimensions ci-dessous, les liens hreflang plus bas, puis sitemap.xml et robots.txt. -->
+<meta property="og:url" content="https://yasserragab90.github.io/sk-atelier/ar/devis.html">
+<meta property="og:image" content="https://yasserragab90.github.io/sk-atelier/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="SK ATELIER">
 <meta property="og:locale" content="ar_TN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/main.css">
-<!-- SEO : après la mise en ligne, remplacer le domaine et décommenter ces deux lignes.
-<link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/devis.html">
-<link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/devis.html">
--->
+<!-- HREFLANG — URL absolues, base provisoire (sous-dossier GitHub Pages).
+     À REMPLACER par le domaine réel, ici et dans sitemap.xml / robots.txt. -->
+<link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/devis.html">
+<link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/devis.html">
+<link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/devis.html">
 </head>
 <body>
 <a class="skip" href="#main">إلى المحتوى</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="../index.html" aria-label="SK ATELIER">
+    <a class="brand" href="index.html" aria-label="SK ATELIER">
       <img src="../assets/img/logo-horizontal-green.png" alt="SK ATELIER — Siwar Kabbous" width="812" height="147">
     </a>
-    <nav class="nav" aria-label="القائمة"><a href="../index.html">الرئيسية</a><a href="../a-propos.html">من نحن</a><a href="../services.html">خدماتنا</a><a href="../portfolio.html">أعمالنا</a><a href="../projet.html">المشروع</a><a href="../contact.html">اتصال</a></nav>
+    <nav class="nav" aria-label="القائمة"><a href="index.html">الرئيسية</a><a href="a-propos.html">من نحن</a><a href="services.html">خدماتنا</a><a href="portfolio.html">أعمالنا</a><a href="projet.html">المشروع</a><a href="contact.html">اتصل بنا</a></nav>
     <div class="header-actions">
       <div class="lang" aria-label="Langue / اللغة">
         <a href="#" aria-current="true">ع</a>
         <span class="sep">/</span>
         <a href="../devis.html" hreflang="fr">Français</a>
+      <a class="header-instagram" href="https://www.instagram.com/siwarkabbous" aria-label="زيارة إنستغرام — @siwarkabbous" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.6" cy="6.7" r="1"/></svg>
+      </a>
       </div>
-      <a class="btn btn--ghost header-cta" href="../devis.html">طلب عرض سعر</a>
+      <a class="btn btn--ghost header-cta" href="devis.html" aria-label="طلب عرض سعر"><span class="cta-long">طلب عرض سعر</span><span class="cta-short" aria-hidden="true">عرض سعر</span></a>
       <details class="menu">
-        <summary><span class="bars" aria-hidden="true"></span>القائمة</summary>
+        <summary aria-label="القائمة"><span class="bars" aria-hidden="true"></span><span class="menu-word">القائمة</span></summary>
         <div class="menu-panel">
-          <a href="../index.html">الرئيسية</a><a href="../a-propos.html">من نحن</a><a href="../services.html">خدماتنا</a><a href="../portfolio.html">أعمالنا</a><a href="../projet.html">المشروع</a><a href="../contact.html">اتصال</a>
-          <a class="btn btn--solid menu-cta" href="../devis.html">طلب عرض سعر</a>
+          <a href="index.html">الرئيسية</a><a href="a-propos.html">من نحن</a><a href="services.html">خدماتنا</a><a href="portfolio.html">أعمالنا</a><a href="projet.html">المشروع</a><a href="contact.html">اتصل بنا</a>
+          <a class="btn btn--solid menu-cta" href="devis.html">طلب عرض سعر</a>
           <div class="lang">
             <a href="#" aria-current="true">ع</a>
             <span class="sep">/</span>
@@ -63,18 +76,24 @@
   <div class="wrap">
     <div class="split split--form">
       <div>
-        <form id="devis-form" class="form" data-mailto="siwarkabbous@gmail.com" novalidate>
+        <!-- Formulaire : la validation et l'envoi sont dans assets/js/main.js.
+               Pour un vrai envoi côté serveur, un seul endroit à renseigner :
+               la variable FORM_ENDPOINT, en haut du bloc « formulaire de devis ». -->
+        <form id="devis-form" class="form" data-mailto="siwarkabbous@gmail.com" data-wa="21699578018" novalidate>
           <div class="field">
             <label for="nom">الاسم واللقب</label>
-            <input id="nom" name="nom" type="text" placeholder="الاسم واللقب" autocomplete="name" required>
+            <input id="nom" name="nom" type="text" placeholder="الاسم واللقب" autocomplete="name" required aria-describedby="err-nom">
+            <p class="field-error" id="err-nom" hidden>اكتب اسمك ولقبك.</p>
           </div>
           <div class="field">
-            <label for="email">البريد الإلكتروني</label>
-            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr" required>
+            <label for="email">البريد الإلكتروني <span class="opt">(اختياري)</span></label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr" aria-describedby="err-email">
+            <p class="field-error" id="err-email" hidden>تحقق من هذا البريد الإلكتروني.</p>
           </div>
           <div class="field">
             <label for="tel">الهاتف</label>
-            <input id="tel" name="tel" type="tel" placeholder="+216 …" autocomplete="tel" dir="ltr">
+            <input id="tel" name="tel" type="tel" placeholder="+216 …" autocomplete="tel" dir="ltr" required aria-describedby="err-tel">
+            <p class="field-error" id="err-tel" hidden>اكتب رقم هاتف يمكن الاتصال به.</p>
           </div>
           <div class="field">
             <label for="type">نوع المشروع</label>
@@ -90,19 +109,23 @@
           </div>
           <div class="field field--full">
             <label for="message">رسالتك</label>
-            <textarea id="message" name="message" placeholder="المكان، الاستخدام، وما تودّ تغييره…"></textarea>
-          </div>
-          <div class="field--full consent">
-            <input id="consent" name="consent" type="checkbox" required>
-            <label for="consent" style="font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#4c4b45">أوافق على استخدام هذه المعلومات للتواصل معي بخصوص مشروعي.</label>
-          </div>
-          <div class="field--full form-actions">
-            <button class="btn btn--solid" type="submit">إرسال الطلب <span class="arrow">→</span></button>
-            <a class="btn" id="devis-wa" href="https://wa.me/21699578018" data-base="https://wa.me/21699578018?text=" rel="noopener">إرسال على واتساب</a>
+            <textarea id="message" name="message" placeholder="المكان، الاستخدام، وما تودّ تغييره…" required aria-describedby="err-message"></textarea>
+            <p class="field-error" id="err-message" hidden>اكتب لنا في بضعة أسطر ما تفكر فيه.</p>
           </div>
           <div class="field--full">
-            <p class="form-note">يفتح هذا النموذج تطبيق البريد لديك والرسالة معدّة مسبقًا: لا تُرسل أي بيانات إلى خادم. يمكنك أيضًا الكتابة مباشرة إلى <span class='ltr'>siwarkabbous@gmail.com</span>.</p>
-            <p class="form-note" id="devis-status" hidden>يُفتح تطبيق البريد لديك. إن لم يحدث شيء، اكتب إلينا على <span class='ltr'>siwarkabbous@gmail.com</span>.</p>
+            <div class="consent">
+              <input id="consent" name="consent" type="checkbox" required aria-describedby="err-consent">
+              <label for="consent" style="font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#4c4b45">أوافق على استخدام هذه المعلومات للتواصل معي بخصوص مشروعي.</label>
+            </div>
+            <p class="field-error" id="err-consent" hidden>يرجى تحديد هذا المربع: بدونه لا يمكننا الرد عليك.</p>
+          </div>
+          <div class="field--full form-actions">
+            <button class="btn btn--solid" type="submit">إرسال على واتساب <span class="arrow">→</span></button>
+            <button class="btn" type="button" id="devis-mail">إرسال بالبريد الإلكتروني</button>
+          </div>
+          <div class="field--full">
+            <p class="form-note">الزر الرئيسي يعدّ رسالتك ويفتحها في واتساب، وأنت من يرسلها. وخيار البريد يفتح تطبيق البريد لديك. لا تُرسل أي بيانات إلى خادم من هذه الصفحة. يمكنك أيضًا الكتابة مباشرة إلى <span class="ltr">siwarkabbous@gmail.com</span>.</p>
+            <p class="form-note" id="devis-status" role="status" aria-live="polite" hidden></p>
           </div>
         </form>
       </div>
@@ -127,7 +150,7 @@
       </div>
       <div class="footer-col">
         <h4>الموقع</h4>
-        <ul><li><a href="../index.html">الرئيسية</a></li><li><a href="../a-propos.html">من نحن</a></li><li><a href="../services.html">خدماتنا</a></li><li><a href="../portfolio.html">أعمالنا</a></li><li><a href="../projet.html">المشروع</a></li><li><a href="../contact.html">اتصال</a></li><li><a href="../devis.html">طلب عرض سعر</a></li></ul>
+        <ul><li><a href="index.html">الرئيسية</a></li><li><a href="a-propos.html">من نحن</a></li><li><a href="services.html">خدماتنا</a></li><li><a href="portfolio.html">أعمالنا</a></li><li><a href="projet.html">المشروع</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="devis.html">طلب عرض سعر</a></li></ul>
       </div>
       <div class="footer-col">
         <h4>التواصل</h4>

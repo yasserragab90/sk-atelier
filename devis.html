@@ -9,16 +9,26 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Demander un devis — SK ATELIER">
 <meta property="og:description" content="Décrivez votre projet : type de bien, ville, surface. SK ATELIER vous répond et prépare une proposition.">
-<meta property="og:image" content="assets/img/og-image.jpg">
+<!-- URL ABSOLUES PROVISOIRES — base : https://yasserragab90.github.io/sk-atelier/
+     Le site est servi depuis ce sous-dossier GitHub Pages.
+     À REMPLACER le jour où le domaine réel arrive : og:url, og:image et ses
+     dimensions ci-dessous, les liens hreflang plus bas, puis sitemap.xml et robots.txt. -->
+<meta property="og:url" content="https://yasserragab90.github.io/sk-atelier/devis.html">
+<meta property="og:image" content="https://yasserragab90.github.io/sk-atelier/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="SK ATELIER">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/main.css">
-<!-- SEO : après la mise en ligne, remplacer le domaine et décommenter ces deux lignes.
-<link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/devis.html">
-<link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/devis.html">
--->
+<!-- HREFLANG — URL absolues, base provisoire (sous-dossier GitHub Pages).
+     À REMPLACER par le domaine réel, ici et dans sitemap.xml / robots.txt. -->
+<link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/devis.html">
+<link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/devis.html">
+<link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/devis.html">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -33,10 +43,13 @@
         <a href="#" aria-current="true">FR</a>
         <span class="sep">/</span>
         <a href="ar/devis.html" hreflang="ar">العربية</a>
+      <a class="header-instagram" href="https://www.instagram.com/siwarkabbous" aria-label="Visiter Instagram — @siwarkabbous" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.6" cy="6.7" r="1"/></svg>
+      </a>
       </div>
-      <a class="btn btn--ghost header-cta" href="devis.html">Demander un devis</a>
+      <a class="btn btn--ghost header-cta" href="devis.html" aria-label="Demander un devis"><span class="cta-long">Demander un devis</span><span class="cta-short" aria-hidden="true">Devis</span></a>
       <details class="menu">
-        <summary><span class="bars" aria-hidden="true"></span>Menu</summary>
+        <summary aria-label="Menu"><span class="bars" aria-hidden="true"></span><span class="menu-word">Menu</span></summary>
         <div class="menu-panel">
           <a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="projet.html">Projet</a><a href="contact.html">Contact</a>
           <a class="btn btn--solid menu-cta" href="devis.html">Demander un devis</a>
@@ -63,18 +76,24 @@
   <div class="wrap">
     <div class="split split--form">
       <div>
-        <form id="devis-form" class="form" data-mailto="siwarkabbous@gmail.com" novalidate>
+        <!-- Formulaire : la validation et l'envoi sont dans assets/js/main.js.
+               Pour un vrai envoi côté serveur, un seul endroit à renseigner :
+               la variable FORM_ENDPOINT, en haut du bloc « formulaire de devis ». -->
+        <form id="devis-form" class="form" data-mailto="siwarkabbous@gmail.com" data-wa="21699578018" novalidate>
           <div class="field">
             <label for="nom">Nom et prénom</label>
-            <input id="nom" name="nom" type="text" placeholder="Prénom et nom" autocomplete="name" required>
+            <input id="nom" name="nom" type="text" placeholder="Prénom et nom" autocomplete="name" required aria-describedby="err-nom">
+            <p class="field-error" id="err-nom" hidden>Indiquez votre nom et votre prénom.</p>
           </div>
           <div class="field">
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" dir="ltr" required>
+            <label for="email">E-mail <span class="opt">(facultatif)</span></label>
+            <input id="email" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" dir="ltr" aria-describedby="err-email">
+            <p class="field-error" id="err-email" hidden>Vérifiez cette adresse e-mail.</p>
           </div>
           <div class="field">
             <label for="tel">Téléphone</label>
-            <input id="tel" name="tel" type="tel" placeholder="+216 …" autocomplete="tel" dir="ltr">
+            <input id="tel" name="tel" type="tel" placeholder="+216 …" autocomplete="tel" dir="ltr" required aria-describedby="err-tel">
+            <p class="field-error" id="err-tel" hidden>Indiquez un numéro de téléphone joignable.</p>
           </div>
           <div class="field">
             <label for="type">Type de projet</label>
@@ -90,19 +109,23 @@
           </div>
           <div class="field field--full">
             <label for="message">Votre message</label>
-            <textarea id="message" name="message" placeholder="Le lieu, l'usage, ce que vous aimeriez changer…"></textarea>
-          </div>
-          <div class="field--full consent">
-            <input id="consent" name="consent" type="checkbox" required>
-            <label for="consent" style="font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#4c4b45">J'accepte que ces informations soient utilisées pour me recontacter au sujet de mon projet.</label>
-          </div>
-          <div class="field--full form-actions">
-            <button class="btn btn--solid" type="submit">Envoyer la demande <span class="arrow">→</span></button>
-            <a class="btn" id="devis-wa" href="https://wa.me/21699578018" data-base="https://wa.me/21699578018?text=" rel="noopener">Envoyer sur WhatsApp</a>
+            <textarea id="message" name="message" placeholder="Le lieu, l'usage, ce que vous aimeriez changer…" required aria-describedby="err-message"></textarea>
+            <p class="field-error" id="err-message" hidden>Dites-nous en quelques mots ce que vous avez en tête.</p>
           </div>
           <div class="field--full">
-            <p class="form-note">Ce formulaire ouvre votre application de messagerie avec le message déjà rédigé : aucune donnée n'est envoyée à un serveur. Vous pouvez aussi écrire directement à <span class='ltr'>siwarkabbous@gmail.com</span>.</p>
-            <p class="form-note" id="devis-status" hidden>Votre application de messagerie s'ouvre. Si rien ne se passe, écrivez-nous à <span class='ltr'>siwarkabbous@gmail.com</span>.</p>
+            <div class="consent">
+              <input id="consent" name="consent" type="checkbox" required aria-describedby="err-consent">
+              <label for="consent" style="font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#4c4b45">J'accepte que ces informations soient utilisées pour me recontacter au sujet de mon projet.</label>
+            </div>
+            <p class="field-error" id="err-consent" hidden>Merci de cocher cette case : sans elle, nous ne pouvons pas vous répondre.</p>
+          </div>
+          <div class="field--full form-actions">
+            <button class="btn btn--solid" type="submit">Envoyer sur WhatsApp <span class="arrow">→</span></button>
+            <button class="btn" type="button" id="devis-mail">Envoyer par e-mail</button>
+          </div>
+          <div class="field--full">
+            <p class="form-note">Le bouton principal prépare votre message et l'ouvre dans WhatsApp : c'est vous qui l'envoyez. L'option e-mail ouvre votre application de messagerie. Aucune donnée n'est envoyée à un serveur depuis cette page. Vous pouvez aussi écrire directement à <span class="ltr">siwarkabbous@gmail.com</span>.</p>
+            <p class="form-note" id="devis-status" role="status" aria-live="polite" hidden></p>
           </div>
         </form>
       </div>

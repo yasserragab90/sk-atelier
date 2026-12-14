@@ -17,22 +17,39 @@ sitemap.xml  robots.txt
 
 ## Mise en ligne
 
-1. Remplacer `VOTRE-DOMAINE` dans `sitemap.xml` et `robots.txt`.
-2. Décommenter les lignes `hreflang` dans le `<head>` de chaque page, avec le domaine réel.
-3. Ajouter `og:url` sur chaque page.
-4. Téléverser le contenu du dossier à la racine du serveur (pas dans un sous-dossier).
-5. Déclarer le site et le sitemap dans Google Search Console.
+Le site est servi depuis un sous-dossier :
+`https://yasserragab90.github.io/sk-atelier/` (GitHub Pages).
+
+Les URL absolues (partage social et référencement) utilisent déjà cette base :
+`og:url`, `og:image` et ses dimensions, les liens `hreflang`, `sitemap.xml`
+et `robots.txt`. Chaque page porte un commentaire qui les signale.
+
+Le jour où un domaine réel arrive, remplacer cette base partout :
+`<head>` des quatorze pages, `sitemap.xml`, `robots.txt`.
+Puis déclarer le site et le sitemap dans Google Search Console.
+
+1. Téléverser le contenu de ce dossier dans le sous-dossier du site.
+2. Vérifier que `assets/` suit, sinon les polices et les images manquent.
 
 ## Formulaire
 
-`devis.html` ouvre l'application de messagerie du visiteur avec le message pré-rempli
-(`mailto:`), et propose l'envoi par WhatsApp. Aucune donnée n'est stockée.
-Pour recevoir les demandes côté serveur : Netlify Forms, Formspree, ou un petit script PHP
-sur l'hébergement — voir le walkthrough PDF, page « The inquiry form ».
+`devis.html` n'envoie rien à un serveur. Le bouton principal prépare le message et
+l'ouvre dans WhatsApp (`wa.me`) ; l'option secondaire prépare un e-mail (`mailto:`).
+C'est le visiteur qui envoie, depuis son propre compte.
+
+La validation (nom, téléphone, message, consentement) est dans `assets/js/main.js`,
+avec les messages d'erreur écrits dans la page.
+
+Pour recevoir les demandes côté serveur : renseigner `FORM_ENDPOINT`, en haut du bloc
+« formulaire de devis » de `assets/js/main.js`, avec l'URL d'un service de formulaire
+(Formspree, Netlify Forms, Basin, script PHP…). C'est le seul endroit à modifier :
+le bouton principal envoie alors le formulaire par `fetch`, sans changer le HTML.
 
 ## Images
 
 Toutes les images sont des visuels 3D, signalés comme tels sur les pages.
+Les trois études reprises d'Instagram (`ig-*.jpg`) mesurent 459 x 458 px : elles sont
+déclarées à cette taille et affichées dans un cadre carré, sans agrandissement.
 Pour les remplacer par des photographies de chantiers livrés : déposer les fichiers dans
 `assets/img/` sous le même nom (recadrage 4:3 ou 4:5), puis retirer la pastille
 « Visuel 3D · concept non réalisé » de l'image concernée et ajuster la note du portfolio.

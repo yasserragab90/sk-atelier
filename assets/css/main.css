@@ -10,6 +10,10 @@
   --forest:#1C3A2E;
   --charcoal:#1E1E1C;
   --gold:#C8A96B;
+  /* texte fin en or sur fond clair : 5.7:1 sur ivoire, 4.8:1 sur beige, 6.7:1 sur blanc */
+  --gold-text:#75571F;
+  /* messages de validation : 6.5:1 sur ivoire */
+  --error:#9B2C1B;
   --ivory:#F3EDE1;
   --beige:#E3D8C6;
   --stone:#CFC7BA;
@@ -121,6 +125,15 @@ strong{font-weight:500}
 .nav a[aria-current="page"]{border-color:var(--gold)}
 .header-actions{display:flex;align-items:center;gap:clamp(10px,1.4vw,20px);flex:none}
 .header-cta{padding:11px 18px}
+.cta-short{display:none}
+
+.header-instagram{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;color:var(--gold);border:1px solid var(--rule);border-radius:50%;transition:color .2s,border-color .2s}
+.header-instagram:hover,.header-instagram:focus-visible{color:var(--forest);border-color:var(--gold)}
+.header-instagram svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.header-instagram .instagram-dot{fill:currentColor;stroke:none}
+.instagram-note{margin:0 0 24px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;letter-spacing:.035em}
+.instagram-note a{color:var(--forest);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.instagram-note a:hover{color:var(--gold)}
 
 .lang{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.16em}
 .lang a{color:#6f6d63;padding:4px 2px}
@@ -298,6 +311,9 @@ strong{font-weight:500}
 .gallery--small{grid-template-columns:repeat(3,1fr)}
 .gallery--two{grid-template-columns:repeat(2,1fr)}
 .gallery--two .shot{aspect-ratio:4/3}
+/* les trois études Instagram font 459 x 458 px : le cadre suit leur
+   proportion réelle et ne les agrandit jamais au-delà de leur taille */
+.gallery--square .shot{aspect-ratio:459/458;max-width:459px}
 
 .lightbox{
   position:fixed;inset:0;z-index:300;display:none;place-items:center;
@@ -345,6 +361,13 @@ strong{font-weight:500}
 .consent input{width:16px;height:16px;margin-top:4px;accent-color:var(--forest)}
 .form-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .form-note{font-size:12.5px;color:#6f6d63;max-width:52ch}
+.form-note.is-error{color:var(--error)}
+.field-error{margin:0;font-size:12.5px;line-height:1.5;color:var(--error)}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"]{border-color:var(--error)}
+.consent input[aria-invalid="true"]{outline:2px solid var(--error);outline-offset:2px}
+.field label .opt{text-transform:none;letter-spacing:.03em;font-weight:300;color:#5d5c55}
+.btn[disabled]{opacity:.55;cursor:default}
 
 /* ------------------------------------------------------------------ footer */
 .site-footer{background:var(--forest);color:var(--ivory);padding-block:clamp(48px,6vw,80px) 28px}
@@ -395,12 +418,28 @@ strong{font-weight:500}
 [lang="ar"] .hero-copy h1{max-width:18ch}
 [lang="ar"] .step .n,[lang="ar"] .service .n,[lang="ar"] .level .num,[lang="ar"] .pillar .k{font-family:var(--serif);letter-spacing:.14em}
 
+/* --------------------------------------------------- or pour le texte fin
+   --gold reste réservé aux filets, bordures et aplats (décor).
+   Le texte fin en or utilise --gold-text : 5.7:1 sur ivoire, 4.8:1 sur
+   beige, 6.7:1 sur blanc (AA demande 4.5:1). Sur le vert forêt, l'or
+   d'origine passe déjà (5.5:1) : il y reste. */
+.eyebrow,.eyebrow .num,.signature,.pillar .k,.card-label,.gallery .g-label,
+.meta .k,.service .n,.step .n{color:var(--gold-text)}
+.section--forest .eyebrow,.section--forest .eyebrow .num,
+.site-footer .footer-col h4,.contact-list .lbl{color:var(--gold)}
+
 /* ------------------------------------------------------------- responsive */
-@media (max-width:1080px){
+/* l'en-tête au complet (logo, six liens, langue, Instagram, devis) a besoin
+   d'environ 1 270 px : en dessous, la navigation passe dans le menu et le
+   devis reste visible, en version compacte */
+@media (max-width:1279px){
   .nav{display:none}
   .menu{display:block}
-  .header-cta{display:none}
+  .header-cta{display:inline-flex;padding:10px 16px;font-size:10.5px;letter-spacing:.14em}
+  [lang="ar"] .header-cta{font-size:11px;padding:10px 14px}
   .header-actions{margin-inline-start:auto}
+}
+@media (max-width:1080px){
   .hero-inner{grid-template-columns:1fr}
   .hero-media{min-height:clamp(300px,62vw,520px);order:-1}
   .band{grid-template-columns:1fr}
@@ -420,9 +459,25 @@ strong{font-weight:500}
   .meta div:last-child{border-bottom:0}
   .form{grid-template-columns:1fr}
   .brand img{height:28px}
+  .cta-long{display:none}
+  .cta-short{display:inline}
   .hero-copy{padding-top:36px}
 }
 @media (max-width:560px){
+  /* en-tête : logo, devis, langue, Instagram et menu sur une seule ligne */
+  .header-inner{gap:8px}
+  .brand img{height:24px}
+  .header-actions{gap:6px}
+  .lang{gap:5px;font-size:10px}
+  .lang a{padding:4px 1px}
+  .header-cta{padding:9px 11px;font-size:10px;letter-spacing:.08em;min-height:34px}
+  [lang="ar"] .header-cta{font-size:10.5px;padding:9px 11px}
+  .menu > summary{padding:8px 0}
+  .menu-word{display:none}
+  .header-instagram{width:30px;height:30px}
+  .header-instagram svg{width:15px;height:15px}
+  .instagram-note{font-size:12px;margin-bottom:20px}
+
   body{font-size:16px}
   .levels,.cards,.gallery,.gallery--small{grid-template-columns:1fr}
   .footer-top{grid-template-columns:1fr}

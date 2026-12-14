@@ -5,10 +5,32 @@
   var doc = document;
   var html = doc.documentElement;
   var lang = html.getAttribute("lang") || "fr";
-  var T = {
-    fr: { close: "Fermer", mail: "Demande de devis — SK ATELIER", wa: "Bonjour SK ATELIER, je souhaite un devis." },
-    ar: { close: "إغلاق", mail: "طلب عرض سعر — SK ATELIER", wa: "مرحبًا SK ATELIER، أرغب في عرض سعر." }
-  }[lang] || { close: "Fermer", mail: "Demande de devis", wa: "Bonjour" };
+
+  var TEXT = {
+    fr: {
+      mail: "Demande de devis — SK ATELIER",
+      wa: "Bonjour SK ATELIER, je souhaite un devis.",
+      fields: { nom: "Nom", tel: "Téléphone", email: "E-mail", type: "Type de projet", ville: "Ville", surface: "Surface" },
+      status: {
+        wa: "WhatsApp s'ouvre dans un nouvel onglet, avec votre message déjà rédigé. Si rien ne se passe, appelez le +216 99 578 018 ou écrivez à siwarkabbous@gmail.com.",
+        mail: "Votre application de messagerie s'ouvre avec le message déjà rédigé. Si rien ne se passe, écrivez à siwarkabbous@gmail.com.",
+        ok: "Merci, votre demande est partie. Nous vous répondons rapidement.",
+        error: "L'envoi n'a pas abouti. Réessayez, ou écrivez à siwarkabbous@gmail.com."
+      }
+    },
+    ar: {
+      mail: "طلب عرض سعر — SK ATELIER",
+      wa: "مرحبًا SK ATELIER، أرغب في عرض سعر.",
+      fields: { nom: "الاسم", tel: "الهاتف", email: "البريد الإلكتروني", type: "نوع المشروع", ville: "المدينة", surface: "المساحة" },
+      status: {
+        wa: "يُفتح واتساب في تبويب جديد، والرسالة معدّة مسبقًا. إن لم يحدث شيء، اتصل بنا على \u2066+216 99 578 018\u2069 أو اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069.",
+        mail: "يُفتح تطبيق البريد لديك والرسالة معدّة مسبقًا. إن لم يحدث شيء، اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069.",
+        ok: "شكرًا، أُرسل طلبك. نعود إليك قريبًا.",
+        error: "لم يتم الإرسال. أعد المحاولة، أو اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069."
+      }
+    }
+  };
+  var T = TEXT[lang] || TEXT.fr;
 
   /* ---- année dans le pied de page ---- */
   doc.querySelectorAll("[data-year]").forEach(function (el) {
@@ -43,50 +65,145 @@
     if (closeBtn) closeBtn.addEventListener("click", function () { lb.close(); });
   }
 
-  /* ---- formulaire de devis : message pré-rempli ---- */
+  /* ---- formulaire de devis ------------------------------------------------
+     UN SEUL ENDROIT À RENSEIGNER pour recevoir les demandes côté serveur.
+     Collez ici l'URL du service de formulaire (Formspree, Netlify Forms,
+     Basin, un script PHP…), par exemple :
+
+         var FORM_ENDPOINT = "https://formspree.io/f/xxxxxxxx";
+
+     Tant que la valeur reste vide, la page n'envoie rien à personne : le
+     bouton principal prépare un message WhatsApp, l'option secondaire
+     prépare un e-mail, et c'est le visiteur qui envoie le message.
+     ---------------------------------------------------------------------- */
+  var FORM_ENDPOINT = "";
+
   var form = doc.getElementById("devis-form");
   if (form) {
     var to = form.getAttribute("data-mailto") || "";
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var get = function (n) {
-        var f = form.elements[n];
-        return f ? String(f.value || "").trim() : "";
-      };
-      var lines = [
-        (lang === "ar" ? "الاسم: " : "Nom: ") + get("nom"),
-        (lang === "ar" ? "البريد الإلكتروني: " : "E-mail: ") + get("email"),
-        (lang === "ar" ? "الهاتف: " : "Téléphone: ") + get("tel"),
-        (lang === "ar" ? "نوع المشروع: " : "Type de projet: ") + get("type"),
-        (lang === "ar" ? "المدينة: " : "Ville: ") + get("ville"),
-        (lang === "ar" ? "المساحة: " : "Surface: ") + get("surface"),
-        "",
-        get("message")
-      ];
-      var subject = T.mail;
-      var href = "mailto:" + to +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
-      window.location.href = href;
-      var note = doc.getElementById("devis-status");
-      if (note) note.hidden = false;
-    });
+    var waNumber = form.getAttribute("data-wa") || "";
+    var status = doc.getElementById("devis-status");
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var FIELDS = ["nom", "tel", "email", "message", "consent"];
 
-    var wa = doc.getElementById("devis-wa");
-    if (wa) {
-      wa.addEventListener("click", function (e) {
-        e.preventDefault();
-        var get = function (n) {
-          var f = form.elements[n];
-          return f ? String(f.value || "").trim() : "";
-        };
-        var txt = T.wa + "\n" +
-          (lang === "ar" ? "الاسم: " : "Nom: ") + get("nom") + "\n" +
-          (lang === "ar" ? "نوع المشروع: " : "Type de projet: ") + get("type") + "\n" +
-          (lang === "ar" ? "المدينة: " : "Ville: ") + get("ville") + "\n" +
-          (lang === "ar" ? "المساحة: " : "Surface: ") + get("surface") + "\n\n" + get("message");
-        window.open(wa.getAttribute("data-base") + encodeURIComponent(txt), "_blank", "noopener");
+    function value(name) {
+      var f = form.elements[name];
+      return f ? String(f.value || "").trim() : "";
+    }
+
+    function isOk(name) {
+      if (name === "nom") return value("nom").length >= 2;
+      if (name === "tel") return value("tel").replace(/\D/g, "").length >= 6;
+      if (name === "email") {
+        var m = value("email");
+        return !m || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
+      }
+      if (name === "message") return value("message").length >= 2;
+      if (name === "consent") {
+        var c = form.elements["consent"];
+        return !!(c && c.checked);
+      }
+      return true;
+    }
+
+    function mark(name, bad) {
+      var box = doc.getElementById("err-" + name);
+      var f = form.elements[name];
+      if (box) box.hidden = !bad;
+      if (f) {
+        if (bad) f.setAttribute("aria-invalid", "true");
+        else f.removeAttribute("aria-invalid");
+      }
+    }
+
+    function validate() {
+      var first = "";
+      FIELDS.forEach(function (name) {
+        var bad = !isOk(name);
+        mark(name, bad);
+        if (bad && !first) first = name;
+      });
+      if (first) {
+        var f = form.elements[first];
+        if (f && f.focus) f.focus();
+      }
+      return !first;
+    }
+
+    function showStatus(msg, bad) {
+      if (!status) return;
+      status.textContent = msg;
+      status.hidden = false;
+      status.className = "form-note" + (bad ? " is-error" : "");
+    }
+
+    function draft() {
+      var lines = [T.wa, ""];
+      ["nom", "tel", "email", "type", "ville", "surface"].forEach(function (name) {
+        var v = value(name);
+        if (v) lines.push(T.fields[name] + ": " + v);
+      });
+      lines.push("", value("message"));
+      return lines.join("\n");
+    }
+
+    function openWhatsApp() {
+      var url = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(draft());
+      window.open(url, "_blank", "noopener");
+      showStatus(T.status.wa, false);
+    }
+
+    function openMail() {
+      var href = "mailto:" + to +
+        "?subject=" + encodeURIComponent(T.mail) +
+        "&body=" + encodeURIComponent(draft());
+      window.location.href = href;
+      showStatus(T.status.mail, false);
+    }
+
+    function postToEndpoint() {
+      if (submitBtn) submitBtn.disabled = true;
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        form.reset();
+        FIELDS.forEach(function (n) { mark(n, false); });
+        showStatus(T.status.ok, false);
+      }).catch(function () {
+        showStatus(T.status.error, true);
+      }).then(function () {
+        if (submitBtn) submitBtn.disabled = false;
       });
     }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!validate()) return;
+      if (FORM_ENDPOINT) { postToEndpoint(); return; }
+      openWhatsApp();
+    });
+
+    var mailBtn = doc.getElementById("devis-mail");
+    if (mailBtn) {
+      mailBtn.addEventListener("click", function () {
+        if (!validate()) return;
+        openMail();
+      });
+    }
+
+    /* le message d'erreur disparaît dès que le champ est corrigé */
+    FIELDS.forEach(function (name) {
+      var f = form.elements[name];
+      if (!f) return;
+      f.addEventListener(name === "consent" ? "change" : "input", function () {
+        if (f.getAttribute("aria-invalid") === "true") mark(name, !isOk(name));
+      });
+      f.addEventListener("blur", function () {
+        if (f.getAttribute("aria-invalid") === "true") mark(name, !isOk(name));
+      });
+    });
   }
 })();

@@ -1,102 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Remplacer VOTRE-DOMAINE par le domaine réel avant la mise en ligne. -->
+<!-- Base provisoire : https://yasserragab90.github.io/sk-atelier/ (sous-dossier GitHub Pages).
+     À remplacer partout par le domaine réel le jour où il arrive. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://VOTRE-DOMAINE/index.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/index.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/index.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/index.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/index.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/a-propos.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/a-propos.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/a-propos.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/a-propos.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/a-propos.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/services.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/services.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/services.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/services.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/services.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/portfolio.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/portfolio.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/portfolio.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/projet.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/projet.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/projet.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/projet.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/projet.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/contact.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/contact.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/contact.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/devis.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/devis.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/devis.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/devis.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/devis.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/ar/index.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/ar/index.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/index.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/index.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/index.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/ar/a-propos.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/ar/a-propos.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/a-propos.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/a-propos.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/a-propos.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/ar/services.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/ar/services.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/services.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/services.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/services.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/ar/portfolio.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/ar/portfolio.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/portfolio.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/ar/projet.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/ar/projet.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/projet.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/projet.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/projet.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/projet.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/ar/contact.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/ar/contact.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/contact.html"/>
   </url>
   <url>
-    <loc>https://VOTRE-DOMAINE/ar/devis.html</loc>
+    <loc>https://yasserragab90.github.io/sk-atelier/ar/devis.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://VOTRE-DOMAINE/devis.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://VOTRE-DOMAINE/ar/devis.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://VOTRE-DOMAINE/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/devis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/devis.html"/>
   </url>
 </urlset>

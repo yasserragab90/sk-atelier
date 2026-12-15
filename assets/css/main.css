@@ -113,10 +113,15 @@ strong{font-weight:500}
   min-height:var(--header-h);
   max-width:var(--max);margin-inline:auto;padding-inline:var(--pad);
 }
-.brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{height:40px;width:40px;flex:none;display:block}
+.brand-mark img{height:100%;width:100%;display:block}
+.brand-lines{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.brand-word{font-family:var(--serif);font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);line-height:1;white-space:nowrap}
+.brand-name{font-family:var(--sans);font-size:8px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(28,58,46,.62);line-height:1;white-space:nowrap}
+[lang="ar"] .brand-name{font-family:var(--arabic);letter-spacing:0;font-size:9.5px}
 .brand-markets{font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);line-height:1;white-space:nowrap}
 [lang="ar"] .brand-markets{font-family:var(--arabic);letter-spacing:0;font-size:11px}
-.brand img{height:40px;width:auto}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.1vw,30px);margin-inline-start:auto}
 .nav a{
   font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
@@ -483,7 +488,8 @@ strong{font-weight:500}
   .meta div{border-inline-end:0;border-bottom:1px solid var(--rule);padding-block:14px}
   .meta div:last-child{border-bottom:0}
   .form{grid-template-columns:1fr}
-  .brand img{height:28px}
+  .brand-mark{height:30px;width:30px}
+  .brand-word{font-size:13px;letter-spacing:.16em}
   .cta-long{display:none}
   .cta-short{display:inline}
   .hero-copy{padding-top:36px}
@@ -492,7 +498,9 @@ strong{font-weight:500}
   .brand-markets{display:none}
   /* en-tête : logo, devis, langue, Instagram et menu sur une seule ligne */
   .header-inner{gap:8px}
-  .brand img{height:24px}
+  .brand-mark{height:26px;width:26px}
+  .brand-word{font-size:11.5px;letter-spacing:.14em}
+  .brand{gap:8px}
   .header-actions{gap:6px}
   .lang{gap:5px;font-size:10px}
   .lang a{padding:4px 1px}

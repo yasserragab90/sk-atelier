@@ -18,6 +18,17 @@
         error: "L'envoi n'a pas abouti. Réessayez, ou écrivez à siwarkabbous@gmail.com."
       }
     },
+    en: {
+      mail: "Quote request — SK ATELIER",
+      wa: "Hello SK ATELIER, I would like a quote.",
+      fields: { nom: "Name", tel: "Phone", email: "Email", type: "Project type", ville: "Town", surface: "Floor area" },
+      status: {
+        wa: "WhatsApp opens in a new tab with your message already written. If nothing happens, call +216 99 578 018 or write to siwarkabbous@gmail.com.",
+        mail: "Your mail app opens with the message already written. If nothing happens, write to siwarkabbous@gmail.com.",
+        ok: "Thank you, your request has gone through. We will come back to you shortly.",
+        error: "The message did not go through. Try again, or write to siwarkabbous@gmail.com."
+      }
+    },
     ar: {
       mail: "طلب عرض سعر — SK ATELIER",
       wa: "مرحبًا SK ATELIER، أرغب في عرض سعر.",

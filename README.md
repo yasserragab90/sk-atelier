@@ -82,3 +82,27 @@ donc une ligne à modifier par langue.
 Adresse postale de l'atelier, horaires, et page Facebook (aucune adresse vérifiée à
 ce jour : elle n'est donc pas affichée, plutôt que devinée).
 Aucun nom de projet, client, lieu, date ni témoignage n'a été inventé.
+
+## Pages projet (concepts 3D)
+
+Dix pages projet, en français et en arabe, reprennent les dix études publiées sur
+Instagram (`projet-villa-tunis.html`, `projet-villa-grombalia.html`,
+`projet-terrasse-grombalia.html`, `projet-concept-villa.html`,
+`projet-cuisine-luxueuse.html`, `projet-hall-villa.html`,
+`projet-sk-creativity.html`, `projet-chambre-fille.html`,
+`projet-hammam-oriental.html`, `projet-salon-nocturne.html`, et leurs équivalents
+dans `ar/`).
+
+Chaque page est construite sur le gabarit de `projet.html` : mêmes sections, mêmes
+classes. Elle contient le titre, une phrase de description, les champs connus
+(type, lieu, plateforme, statut, date de publication), une image légendée
+« Concept 3D · non réalisé », la légende d'origine de l'auteure et le lien vers la
+publication.
+
+Les images `proj-*.jpg` sont découpées dans les publications d'origine (captures
+d'écran de 3ds Max, vidéos verticales). Elles mesurent de 448 à 1048 px de large :
+c'est la résolution disponible sur Instagram. Pour les améliorer, il suffit de
+déposer un export rendu sous le même nom de fichier.
+
+Aucun fait n'est ajouté à la légende d'origine : ni client, ni surface, ni budget,
+ni date de livraison. Le lieu n'est indiqué que lorsque la légende le donne.

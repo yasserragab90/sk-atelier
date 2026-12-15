@@ -503,3 +503,24 @@ strong{font-weight:500}
   .meta--four div:nth-child(2n){border-inline-end:0}
   .meta--four div:nth-last-child(-n+2){border-bottom:0}
 }
+
+/* --- pages projet (concepts 3D) --- */
+.quote{
+  margin:clamp(28px,3vw,42px) 0 0;
+  padding:22px 26px;
+  border-left:2px solid var(--gold);
+  background:rgba(28,58,46,.045);
+  font-family:var(--serif);
+  font-size:clamp(17px,1.45vw,20px);
+  line-height:1.65;
+  color:var(--forest);
+}
+[dir="rtl"] .quote{border-left:0;border-right:2px solid var(--gold)}
+.quote cite{
+  display:block;margin-top:16px;font-family:var(--sans);font-style:normal;
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text);
+}
+.quote cite a{color:inherit;border-bottom:1px solid var(--rule)}
+[lang="ar"] .quote{font-family:"Noto Kufi Arabic",var(--serif);font-size:14.5px;line-height:2.1}
+[lang="ar"] .quote cite{letter-spacing:0;text-transform:none;font-family:"Noto Kufi Arabic"}
+.cards--proj .card-media{aspect-ratio:4/3}

@@ -6,6 +6,7 @@
 <title>Request a quote — SK ATELIER</title>
 <meta name="description" content="Describe your project: type of property, town, floor area. SK ATELIER replies and prepares a proposal.">
 <meta name="theme-color" content="#1C3A2E">
+<link rel="canonical" href="https://yasserragab90.github.io/sk-atelier/en/devis.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Request a quote — SK ATELIER">
 <meta property="og:description" content="Describe your project: type of property, town, floor area. SK ATELIER replies and prepares a proposal.">
@@ -95,12 +96,12 @@
           <div class="field">
             <label for="nom">Full name</label>
             <input id="nom" name="nom" type="text" placeholder="First and last name" autocomplete="name" required aria-describedby="err-nom">
-            <p class="field-error" id="err-nom" hidden>Please give your full name.</p>
+            <p class="field-error" id="err-nom" hidden>Please give your first and last name.</p>
           </div>
           <div class="field">
             <label for="email">Email <span class="opt">(optional)</span></label>
             <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr" aria-describedby="err-email">
-            <p class="field-error" id="err-email" hidden>Please check this email address.</p>
+            <p class="field-error" id="err-email" hidden>Check this email address.</p>
           </div>
           <div class="field">
             <label for="tel">Phone</label>
@@ -108,20 +109,46 @@
             <p class="field-error" id="err-tel" hidden>Please give a phone number we can reach you on.</p>
           </div>
           <div class="field">
-            <label for="type">Project type</label>
-            <select id="type" name="type"><option value="Appartement">Flat</option><option value="Villa">Villa</option><option value="Commerce ou boutique">Shop or boutique</option><option value="Restaurant ou café">Restaurant or café</option><option value="Bureau">Office</option><option value="Clinique">Clinic</option><option value="Autre">Other</option></select>
+            <label for="pays">Country</label>
+            <select id="pays" name="pays"><option value="Tunisia">Tunisia</option><option value="Egypt">Egypt</option><option value="United Arab Emirates">United Arab Emirates</option><option value="Other">Other</option></select>
           </div>
           <div class="field">
             <label for="ville">Town</label>
             <input id="ville" name="ville" type="text" placeholder="Nabeul, Tunis…" autocomplete="address-level2">
           </div>
           <div class="field">
+            <label for="bien">Type of property</label>
+            <select id="bien" name="bien"><option value="Flat">Flat</option><option value="Villa">Villa</option><option value="House">House</option><option value="Shop">Shop</option><option value="Restaurant or café">Restaurant or café</option><option value="Office">Office</option><option value="Clinic">Clinic</option><option value="Other">Other</option></select>
+          </div>
+          <div class="field">
+            <label for="projet">Type of project</label>
+            <select id="projet" name="projet"><option value="Layout and decoration">Layout and decoration</option><option value="Renovation">Renovation</option><option value="New build">New build</option><option value="Extension">Extension</option><option value="Study and plans">Study and plans</option><option value="Other">Other</option></select>
+          </div>
+          <div class="field">
             <label for="surface">Floor area (m²)</label>
             <input id="surface" name="surface" type="text" inputmode="numeric" placeholder="120">
           </div>
+          <div class="field">
+            <label for="debut">Preferred start</label>
+            <select id="debut" name="debut"><option value="As soon as possible">As soon as possible</option><option value="Within 3 months">Within 3 months</option><option value="Within 6 months">Within 6 months</option><option value="Not decided yet">Not decided yet</option></select>
+          </div>
+          <div class="field">
+            <label for="budget">Estimated budget <span class="opt">(optional)</span></label>
+            <input id="budget" name="budget" type="text" placeholder="Optional">
+          </div>
+          <div class="field field--full">
+            <label for="services-1">Services you are interested in</label>
+            <div class="checks" id="services-1">
+              <label class="check"><input type="checkbox" name="services" value="Interior design"> <span>Interior design</span></label>
+              <label class="check"><input type="checkbox" name="services" value="Commercial design"> <span>Commercial design</span></label>
+              <label class="check"><input type="checkbox" name="services" value="Architecture and 3D"> <span>Architecture and 3D</span></label>
+              <label class="check"><input type="checkbox" name="services" value="Execution and finishing"> <span>Execution and finishing</span></label>
+              <label class="check"><input type="checkbox" name="services" value="Construction and project management"> <span>Construction and management</span></label>
+            </div>
+          </div>
           <div class="field field--full">
             <label for="message">Your message</label>
-            <textarea id="message" name="message" placeholder="The place, the use, what you would like to change…" required aria-describedby="err-message"></textarea>
+            <textarea id="message" name="message" placeholder="The place, its use, what you would like to change…" required aria-describedby="err-message"></textarea>
             <p class="field-error" id="err-message" hidden>Tell us in a few words what you have in mind.</p>
           </div>
           <div class="field--full">
@@ -129,14 +156,14 @@
               <input id="consent" name="consent" type="checkbox" required aria-describedby="err-consent">
               <label for="consent" style="font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#4c4b45">I agree that this information may be used to contact me about my project.</label>
             </div>
-            <p class="field-error" id="err-consent" hidden>Please tick this box: without it we cannot reply to you.</p>
+            <p class="field-error" id="err-consent" hidden>Please tick this box: without it we cannot answer you.</p>
           </div>
           <div class="field--full form-actions">
             <button class="btn btn--solid" type="submit">Send on WhatsApp <span class="arrow">→</span></button>
             <button class="btn" type="button" id="devis-mail">Send by email</button>
           </div>
           <div class="field--full">
-            <p class="form-note">The main button prepares your message and opens it in WhatsApp: you send it yourself. The email option opens your mail app. No data is sent to a server from this page. You can also write directly to <span class="ltr">siwarkabbous@gmail.com</span>.</p>
+            <p class="form-note">The main button prepares your message and opens it in WhatsApp: you send it yourself. The email option opens your mail app. No data is sent to a server from this page, and nothing is stored here. The information is used only to answer your request. Photographs and plans are added in WhatsApp, or as attachments to the email.</p>
             <p class="form-note" id="devis-status" role="status" aria-live="polite" hidden></p>
           </div>
         </form>
@@ -163,7 +190,7 @@
       </div>
       <div class="footer-col">
         <h4>Site</h4>
-        <ul><li><a href="index.html">Home</a></li><li><a href="a-propos.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="projet.html">Completed work</a></li><li><a href="contact.html">Contact</a></li><li><a href="devis.html">Request a quote</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="a-propos.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="projet.html">Completed work</a></li><li><a href="contact.html">Contact</a></li><li><a href="devis.html">Request a quote</a></li><li><a href="processus.html">Our process</a></li><li><a href="faq.html">Questions</a></li></ul>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
@@ -177,7 +204,11 @@
           <li><span class="muted" style="color:rgba(243,237,225,.72);font-size:14px">Nabeul &amp; Tunis, Tunisia</span></li>
         </ul>
       </div>
-    </div>
+      <div class="footer-col footer-col--services">
+        <h4>Services</h4>
+        <ul><li><a href="service-design-interieur.html">Interior design</a></li><li><a href="service-design-commercial.html">Commercial design</a></li><li><a href="service-architecture-3d.html">Architecture and 3D</a></li><li><a href="service-execution-finitions.html">Execution and finishing</a></li><li><a href="service-construction-gestion.html">Construction and project management</a></li></ul>
+      </div>
+      </div>
     <div class="footer-bottom">
       <span>© 2026 SK ATELIER. All rights reserved.</span>
       <span>Site in French, English and Arabic.</span>

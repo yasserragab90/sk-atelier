@@ -6,6 +6,7 @@
 <title>طلب عرض سعر — SK ATELIER</title>
 <meta name="description" content="صف مشروعك: نوع العقار، المدينة، المساحة. تجيبك SK ATELIER وتعدّ لك عرضًا.">
 <meta name="theme-color" content="#1C3A2E">
+<link rel="canonical" href="https://yasserragab90.github.io/sk-atelier/ar/devis.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="طلب عرض سعر — SK ATELIER">
 <meta property="og:description" content="صف مشروعك: نوع العقار، المدينة، المساحة. تجيبك SK ATELIER وتعدّ لك عرضًا.">
@@ -29,6 +30,7 @@
 <!-- HREFLANG — URL absolues, base provisoire (sous-dossier GitHub Pages).
      À REMPLACER par le domaine réel, ici et dans sitemap.xml / robots.txt. -->
 <link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/devis.html">
+<link rel="alternate" hreflang="en" href="https://yasserragab90.github.io/sk-atelier/en/devis.html">
 <link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/devis.html">
 <link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/devis.html">
 </head>
@@ -92,50 +94,76 @@
                la variable FORM_ENDPOINT, en haut du bloc « formulaire de devis ». -->
         <form id="devis-form" class="form" data-mailto="siwarkabbous@gmail.com" data-wa="21699578018" novalidate>
           <div class="field">
-            <label for="nom">الاسم واللقب</label>
+            <label for="nom">الاسم الكامل</label>
             <input id="nom" name="nom" type="text" placeholder="الاسم واللقب" autocomplete="name" required aria-describedby="err-nom">
-            <p class="field-error" id="err-nom" hidden>اكتب اسمك ولقبك.</p>
+            <p class="field-error" id="err-nom" hidden>اذكروا اسمكم ولقبكم.</p>
           </div>
           <div class="field">
             <label for="email">البريد الإلكتروني <span class="opt">(اختياري)</span></label>
             <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr" aria-describedby="err-email">
-            <p class="field-error" id="err-email" hidden>تحقق من هذا البريد الإلكتروني.</p>
+            <p class="field-error" id="err-email" hidden>تحققوا من هذا البريد الإلكتروني.</p>
           </div>
           <div class="field">
             <label for="tel">الهاتف</label>
             <input id="tel" name="tel" type="tel" placeholder="+216 …" autocomplete="tel" dir="ltr" required aria-describedby="err-tel">
-            <p class="field-error" id="err-tel" hidden>اكتب رقم هاتف يمكن الاتصال به.</p>
+            <p class="field-error" id="err-tel" hidden>اذكروا رقم هاتف يمكن الوصول إليه.</p>
           </div>
           <div class="field">
-            <label for="type">نوع المشروع</label>
-            <select id="type" name="type"><option value="شقة">شقة</option><option value="فيلا">فيلا</option><option value="محل تجاري">محل تجاري</option><option value="مطعم أو مقهى">مطعم أو مقهى</option><option value="مكتب">مكتب</option><option value="عيادة">عيادة</option><option value="أخرى">أخرى</option></select>
+            <label for="pays">البلد</label>
+            <select id="pays" name="pays"><option value="تونس">تونس</option><option value="مصر">مصر</option><option value="الإمارات العربية المتحدة">الإمارات العربية المتحدة</option><option value="بلد آخر">بلد آخر</option></select>
           </div>
           <div class="field">
             <label for="ville">المدينة</label>
             <input id="ville" name="ville" type="text" placeholder="نابل، تونس…" autocomplete="address-level2">
           </div>
           <div class="field">
+            <label for="bien">نوع العقار</label>
+            <select id="bien" name="bien"><option value="شقة">شقة</option><option value="فيلا">فيلا</option><option value="منزل">منزل</option><option value="محل تجاري">محل تجاري</option><option value="مطعم أو مقهى">مطعم أو مقهى</option><option value="مكتب">مكتب</option><option value="عيادة">عيادة</option><option value="آخر">آخر</option></select>
+          </div>
+          <div class="field">
+            <label for="projet">نوع المشروع</label>
+            <select id="projet" name="projet"><option value="تخطيط وديكور">تخطيط وديكور</option><option value="تجديد">تجديد</option><option value="بناء جديد">بناء جديد</option><option value="توسعة">توسعة</option><option value="دراسة ومخططات">دراسة ومخططات</option><option value="آخر">آخر</option></select>
+          </div>
+          <div class="field">
             <label for="surface">المساحة (م²)</label>
             <input id="surface" name="surface" type="text" inputmode="numeric" placeholder="120">
           </div>
+          <div class="field">
+            <label for="debut">موعد البدء المرغوب</label>
+            <select id="debut" name="debut"><option value="في أقرب وقت">في أقرب وقت</option><option value="خلال 3 أشهر">خلال 3 أشهر</option><option value="خلال 6 أشهر">خلال 6 أشهر</option><option value="لم يُحدَّد بعد">لم يُحدَّد بعد</option></select>
+          </div>
+          <div class="field">
+            <label for="budget">الميزانية التقديرية <span class="opt">(اختياري)</span></label>
+            <input id="budget" name="budget" type="text" placeholder="اختياري">
+          </div>
           <div class="field field--full">
-            <label for="message">رسالتك</label>
-            <textarea id="message" name="message" placeholder="المكان، الاستخدام، وما تودّ تغييره…" required aria-describedby="err-message"></textarea>
-            <p class="field-error" id="err-message" hidden>اكتب لنا في بضعة أسطر ما تفكر فيه.</p>
+            <label for="services-1">الخدمات المطلوبة</label>
+            <div class="checks" id="services-1">
+              <label class="check"><input type="checkbox" name="services" value="تصميم داخلي"> <span>تصميم داخلي</span></label>
+              <label class="check"><input type="checkbox" name="services" value="تصميم تجاري"> <span>تصميم تجاري</span></label>
+              <label class="check"><input type="checkbox" name="services" value="تصميم معماري وتصور ثلاثي الأبعاد"> <span>معماري وتصور ثلاثي الأبعاد</span></label>
+              <label class="check"><input type="checkbox" name="services" value="تنفيذ وتشطيبات"> <span>تنفيذ وتشطيبات</span></label>
+              <label class="check"><input type="checkbox" name="services" value="بناء وإدارة مشاريع"> <span>بناء وإدارة مشاريع</span></label>
+            </div>
+          </div>
+          <div class="field field--full">
+            <label for="message">رسالتكم</label>
+            <textarea id="message" name="message" placeholder="المكان، الاستخدام، ما تودّون تغييره…" required aria-describedby="err-message"></textarea>
+            <p class="field-error" id="err-message" hidden>قولوا لنا بكلمات قليلة ما يدور في ذهنكم.</p>
           </div>
           <div class="field--full">
             <div class="consent">
               <input id="consent" name="consent" type="checkbox" required aria-describedby="err-consent">
-              <label for="consent" style="font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#4c4b45">أوافق على استخدام هذه المعلومات للتواصل معي بخصوص مشروعي.</label>
+              <label for="consent" style="font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:#4c4b45">أوافق على استخدام هذه المعلومات للتواصل معي بشأن مشروعي.</label>
             </div>
-            <p class="field-error" id="err-consent" hidden>يرجى تحديد هذا المربع: بدونه لا يمكننا الرد عليك.</p>
+            <p class="field-error" id="err-consent" hidden>يرجى تحديد هذا المربع: بدونه لا يمكننا الرد عليكم.</p>
           </div>
           <div class="field--full form-actions">
-            <button class="btn btn--solid" type="submit">إرسال على واتساب <span class="arrow">→</span></button>
+            <button class="btn btn--solid" type="submit">إرسال عبر واتساب <span class="arrow">→</span></button>
             <button class="btn" type="button" id="devis-mail">إرسال بالبريد الإلكتروني</button>
           </div>
           <div class="field--full">
-            <p class="form-note">الزر الرئيسي يعدّ رسالتك ويفتحها في واتساب، وأنت من يرسلها. وخيار البريد يفتح تطبيق البريد لديك. لا تُرسل أي بيانات إلى خادم من هذه الصفحة. يمكنك أيضًا الكتابة مباشرة إلى <span class="ltr">siwarkabbous@gmail.com</span>.</p>
+            <p class="form-note">الزر الأساسي يجهّز رسالتكم ويفتحها في واتساب، وأنتم من يرسلها. وخيار البريد يفتح تطبيق البريد لديكم. لا تُرسل أي بيانات إلى خادم من هذه الصفحة، ولا يُحفظ فيها شيء. وتُستخدم المعلومات للرد على طلبكم فقط. أما الصور والمخططات فتُضاف في واتساب، أو كمرفقات مع البريد.</p>
             <p class="form-note" id="devis-status" role="status" aria-live="polite" hidden></p>
           </div>
         </form>
@@ -162,7 +190,7 @@
       </div>
       <div class="footer-col">
         <h4>الموقع</h4>
-        <ul><li><a href="index.html">الرئيسية</a></li><li><a href="a-propos.html">من نحن</a></li><li><a href="services.html">خدماتنا</a></li><li><a href="portfolio.html">أعمالنا</a></li><li><a href="projet.html">الإنجاز</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="devis.html">طلب عرض سعر</a></li></ul>
+        <ul><li><a href="index.html">الرئيسية</a></li><li><a href="a-propos.html">من نحن</a></li><li><a href="services.html">خدماتنا</a></li><li><a href="portfolio.html">أعمالنا</a></li><li><a href="projet.html">الإنجاز</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="devis.html">طلب عرض سعر</a></li><li><a href="processus.html">مراحل العمل</a></li><li><a href="faq.html">الأسئلة الشائعة</a></li></ul>
       </div>
       <div class="footer-col">
         <h4>التواصل</h4>
@@ -176,7 +204,11 @@
           <li><span class="muted" style="color:rgba(243,237,225,.72);font-size:14px">نابل وتونس، تونس</span></li>
         </ul>
       </div>
-    </div>
+      <div class="footer-col footer-col--services">
+        <h4>الخدمات</h4>
+        <ul><li><a href="service-design-interieur.html">التصميم الداخلي</a></li><li><a href="service-design-commercial.html">التصميم التجاري</a></li><li><a href="service-architecture-3d.html">التصميم المعماري والتصور ثلاثي الأبعاد</a></li><li><a href="service-execution-finitions.html">التنفيذ والتشطيبات</a></li><li><a href="service-construction-gestion.html">البناء وإدارة المشاريع</a></li></ul>
+      </div>
+      </div>
     <div class="footer-bottom">
       <span>© 2026 SK ATELIER. جميع الحقوق محفوظة.</span>
       <span>موقع بثلاث لغات: الفرنسية والإنجليزية والعربية.</span>

@@ -6,6 +6,7 @@
 <title>Demander un devis — SK ATELIER</title>
 <meta name="description" content="Décrivez votre projet : type de bien, ville, surface. SK ATELIER vous répond et prépare une proposition.">
 <meta name="theme-color" content="#1C3A2E">
+<link rel="canonical" href="https://yasserragab90.github.io/sk-atelier/devis.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Demander un devis — SK ATELIER">
 <meta property="og:description" content="Décrivez votre projet : type de bien, ville, surface. SK ATELIER vous répond et prépare une proposition.">
@@ -29,6 +30,7 @@
 <!-- HREFLANG — URL absolues, base provisoire (sous-dossier GitHub Pages).
      À REMPLACER par le domaine réel, ici et dans sitemap.xml / robots.txt. -->
 <link rel="alternate" hreflang="fr" href="https://yasserragab90.github.io/sk-atelier/devis.html">
+<link rel="alternate" hreflang="en" href="https://yasserragab90.github.io/sk-atelier/en/devis.html">
 <link rel="alternate" hreflang="ar" href="https://yasserragab90.github.io/sk-atelier/ar/devis.html">
 <link rel="alternate" hreflang="x-default" href="https://yasserragab90.github.io/sk-atelier/devis.html">
 </head>
@@ -107,16 +109,42 @@
             <p class="field-error" id="err-tel" hidden>Indiquez un numéro de téléphone joignable.</p>
           </div>
           <div class="field">
-            <label for="type">Type de projet</label>
-            <select id="type" name="type"><option value="Appartement">Appartement</option><option value="Villa">Villa</option><option value="Commerce ou boutique">Commerce ou boutique</option><option value="Restaurant ou café">Restaurant ou café</option><option value="Bureau">Bureau</option><option value="Clinique">Clinique</option><option value="Autre">Autre</option></select>
+            <label for="pays">Pays</label>
+            <select id="pays" name="pays"><option value="Tunisie">Tunisie</option><option value="Égypte">Égypte</option><option value="Émirats arabes unis">Émirats arabes unis</option><option value="Autre">Autre</option></select>
           </div>
           <div class="field">
             <label for="ville">Ville</label>
             <input id="ville" name="ville" type="text" placeholder="Nabeul, Tunis…" autocomplete="address-level2">
           </div>
           <div class="field">
+            <label for="bien">Type de bien</label>
+            <select id="bien" name="bien"><option value="Appartement">Appartement</option><option value="Villa">Villa</option><option value="Maison">Maison</option><option value="Commerce ou boutique">Commerce ou boutique</option><option value="Restaurant ou café">Restaurant ou café</option><option value="Bureau">Bureau</option><option value="Clinique">Clinique</option><option value="Autre">Autre</option></select>
+          </div>
+          <div class="field">
+            <label for="projet">Type de projet</label>
+            <select id="projet" name="projet"><option value="Aménagement et décoration">Aménagement et décoration</option><option value="Rénovation">Rénovation</option><option value="Construction neuve">Construction neuve</option><option value="Extension">Extension</option><option value="Étude et plans">Étude et plans</option><option value="Autre">Autre</option></select>
+          </div>
+          <div class="field">
             <label for="surface">Surface (m²)</label>
             <input id="surface" name="surface" type="text" inputmode="numeric" placeholder="120">
+          </div>
+          <div class="field">
+            <label for="debut">Début souhaité</label>
+            <select id="debut" name="debut"><option value="Dès que possible">Dès que possible</option><option value="Dans les 3 mois">Dans les 3 mois</option><option value="Dans les 6 mois">Dans les 6 mois</option><option value="Pas encore défini">Pas encore défini</option></select>
+          </div>
+          <div class="field">
+            <label for="budget">Budget estimé <span class="opt">(facultatif)</span></label>
+            <input id="budget" name="budget" type="text" placeholder="Facultatif">
+          </div>
+          <div class="field field--full">
+            <label for="services-1">Services souhaités</label>
+            <div class="checks" id="services-1">
+              <label class="check"><input type="checkbox" name="services" value="Design intérieur"> <span>Design intérieur</span></label>
+              <label class="check"><input type="checkbox" name="services" value="Design commercial"> <span>Design commercial</span></label>
+              <label class="check"><input type="checkbox" name="services" value="Architecture et 3D"> <span>Architecture et 3D</span></label>
+              <label class="check"><input type="checkbox" name="services" value="Exécution et finitions"> <span>Exécution et finitions</span></label>
+              <label class="check"><input type="checkbox" name="services" value="Construction et gestion de projet"> <span>Construction et gestion</span></label>
+            </div>
           </div>
           <div class="field field--full">
             <label for="message">Votre message</label>
@@ -135,7 +163,7 @@
             <button class="btn" type="button" id="devis-mail">Envoyer par e-mail</button>
           </div>
           <div class="field--full">
-            <p class="form-note">Le bouton principal prépare votre message et l'ouvre dans WhatsApp : c'est vous qui l'envoyez. L'option e-mail ouvre votre application de messagerie. Aucune donnée n'est envoyée à un serveur depuis cette page. Vous pouvez aussi écrire directement à <span class="ltr">siwarkabbous@gmail.com</span>.</p>
+            <p class="form-note">Le bouton principal prépare votre message et l'ouvre dans WhatsApp : c'est vous qui l'envoyez. L'option e-mail ouvre votre application de messagerie. Aucune donnée n'est envoyée à un serveur depuis cette page, et rien n'y est conservé. Les informations servent uniquement à répondre à votre demande. Les photos et les plans s'ajoutent dans WhatsApp, ou en pièce jointe de l'e-mail.</p>
             <p class="form-note" id="devis-status" role="status" aria-live="polite" hidden></p>
           </div>
         </form>
@@ -162,7 +190,7 @@
       </div>
       <div class="footer-col">
         <h4>Le site</h4>
-        <ul><li><a href="index.html">Accueil</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="projet.html">Réalisation</a></li><li><a href="contact.html">Contact</a></li><li><a href="devis.html">Demander un devis</a></li></ul>
+        <ul><li><a href="index.html">Accueil</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="projet.html">Réalisation</a></li><li><a href="contact.html">Contact</a></li><li><a href="devis.html">Demander un devis</a></li><li><a href="processus.html">Processus</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
@@ -176,7 +204,11 @@
           <li><span class="muted" style="color:rgba(243,237,225,.72);font-size:14px">Nabeul & Tunis, Tunisie</span></li>
         </ul>
       </div>
-    </div>
+      <div class="footer-col footer-col--services">
+        <h4>Prestations</h4>
+        <ul><li><a href="service-design-interieur.html">Design intérieur</a></li><li><a href="service-design-commercial.html">Design commercial</a></li><li><a href="service-architecture-3d.html">Architecture et 3D</a></li><li><a href="service-execution-finitions.html">Exécution et finitions</a></li><li><a href="service-construction-gestion.html">Construction et gestion de projet</a></li></ul>
+      </div>
+      </div>
     <div class="footer-bottom">
       <span>© 2026 SK ATELIER. Tous droits réservés.</span>
       <span>Site en français, anglais et arabe.</span>

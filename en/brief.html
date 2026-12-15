@@ -390,7 +390,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
   </div>
 </footer>
 <script>
-window.BF_T = {"sqm": "m²", "needPhoto": "Add at least one photo of the place.", "needArea": "Enter the floor area in square metres.", "needRoom": "Choose the room type.", "needUsage": "Say what the room is for.", "needStyle": "Choose a direction.", "maxPhotos": "Five photos at most. Remove one to add another.", "seeProject": "See the project", "removePhoto": "Remove photo", "waMessage": "Hello, here is my brief from the website: {room}, {area} m², {usage}, {style} direction. I am sending {photos} photos of the place just after this message.", "shareBtn": "Send my photos", "shareTitle": "SK ATELIER brief — photos", "shareDone": "Photos sent", "savePhoto": "Save photo"};
+window.BF_T = {"sqm": "m²", "needPhoto": "Add at least one photo of the place.", "needArea": "Enter the floor area in square metres.", "needRoom": "Choose the room type.", "needUsage": "Say what the room is for.", "needStyle": "Choose a direction.", "maxPhotos": "Five photos at most. Remove one to add another.", "seeProject": "See the project", "removePhoto": "Remove photo", "waMessage": "Hello, here is my brief from the website: {room}, {area} m², {usage}, {style} direction. I am sending {photos} of the place just after this message.", "shareBtn": "Send my photos", "shareTitle": "SK ATELIER brief — photos", "shareDone": "Photos sent", "savePhoto": "Save photo"};
 window.BF_ITEMS = [{"img": "proj-sk-creativity-sm.jpg", "href": "projet-sk-creativity.html", "title": "SK Creativity — keep it simple", "why": "An arch and a stone wall give the living room depth without filling it up.", "labelText": "3D concept · not built", "rooms": ["salon"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-salon-nocturne-sm.jpg", "href": "projet-salon-nocturne.html", "title": "Night living room", "why": "Indirect light and long curtains do the work; everything else stays quiet.", "labelText": "3D concept · not built", "rooms": ["salon"], "styles": ["contemporain", "minimal"]}, {"img": "proj-loft-maamoura-1-sm.jpg", "href": "projet-loft-maamoura.html", "title": "Loft in Maamoura", "why": "Arches, marble and woodwork: the same room holds up by day and by night.", "labelText": "3D concept · not built", "rooms": ["salon", "hall"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-chambre-fille-sm.jpg", "href": "projet-chambre-fille.html", "title": "Girl's bedroom", "why": "An upholstered headboard and indirect light: a calm room that stays tidy.", "labelText": "3D concept · not built", "rooms": ["chambre"], "styles": ["intemporel", "minimal"]}, {"img": "proj-cuisine-luxueuse-sm.jpg", "href": "projet-cuisine-luxueuse.html", "title": "Luxury kitchen", "why": "The central island and marble columns set the kitchen apart from the rest of the room.", "labelText": "3D concept · not built", "rooms": ["cuisine"], "styles": ["contemporain", "intemporel"]}, {"img": "proj-hammam-oriental-sm.jpg", "href": "projet-hammam-oriental.html", "title": "Oriental hammam", "why": "Zellige, arches and warm light: the bath becomes the calmest room in the house.", "labelText": "3D concept · not built", "rooms": ["bain"], "styles": ["oriental", "intemporel"]}, {"img": "proj-hall-villa-sm.jpg", "href": "projet-hall-villa.html", "title": "Entrance hall of a two-storey villa", "why": "The suspended stair and the chandelier give the entrance its height.", "labelText": "3D concept · not built", "rooms": ["hall"], "styles": ["intemporel", "contemporain"]}, {"img": "concept-villa-sm.jpg", "href": "portfolio.html", "title": "Villa — entrance hall", "why": "Few materials, plenty of light: the entrance stays simple and welcoming.", "labelText": "3D concept · not built", "rooms": ["hall", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "proj-terrasse-grombalia-sm.jpg", "href": "projet-terrasse-grombalia.html", "title": "Villa terrace, Grombalia", "why": "The terrace is drawn like a room: seating, low light, an open view.", "labelText": "3D concept · not built", "rooms": ["terrasse"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-villa-tunis-1-sm.jpg", "href": "projet-villa-tunis.html", "title": "Villa in Tunis", "why": "Curves, terrace and pool: the outside extends the living room instead of being added to it.", "labelText": "3D concept · not built", "rooms": ["terrasse", "hall"], "styles": ["contemporain"]}, {"img": "concept-bureau-sm.jpg", "href": "portfolio.html", "title": "Offices — meeting room", "why": "A table, a light, nothing more: the meeting keeps the attention.", "labelText": "3D concept · not built", "rooms": ["bureau", "pro"], "styles": ["minimal", "contemporain"]}, {"img": "concept-restaurant-sm.jpg", "href": "portfolio.html", "title": "Restaurant & café", "why": "Banquettes and an arch toward the bar: a space that receives people without noise.", "labelText": "3D concept · not built", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}, {"img": "concept-clinique-sm.jpg", "href": "portfolio.html", "title": "Clinic — reception", "why": "A curved banquette and a stone console: the reception reassures first of all.", "labelText": "3D concept · not built", "rooms": ["pro", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "salon-02-sm.jpg", "href": "projet.html", "title": "Beauty salon, Béni Khiar", "why": "A delivered space photographed on site: you see the real result, not a rendering.", "labelText": "Built · photograph", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}];
 window.BF_ASSETS = "../";
 window.BF_WA = "21699578018";
@@ -505,6 +505,13 @@ window.BF_WA = "21699578018";
     return out;
   }
 
+  function photosText() {
+    var n = photos.length;
+    var lang = (document.documentElement.lang || 'fr').slice(0, 2);
+    if (lang === 'ar') { return String(n); }
+    return n + (n === 1 ? ' photo' : ' photos');
+  }
+
   function render(v) {
     var picks = choose(v);
     var list = $('#bf-results');
@@ -539,7 +546,7 @@ window.BF_WA = "21699578018";
       .replace('{area}', v.area)
       .replace('{usage}', usageText)
       .replace('{style}', styleText)
-      .replace('{photos}', photos.length);
+      .replace('{photos}', photosText());
     $('#bf-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   }
 

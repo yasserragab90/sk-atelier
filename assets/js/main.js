@@ -218,3 +218,26 @@
     });
   }
 })();
+
+
+/* sélecteur WhatsApp : fermer au clic extérieur et à Échap */
+(function () {
+  "use strict";
+  var pickers = document.querySelectorAll(".wa-picker");
+  if (!pickers.length) return;
+  document.addEventListener("click", function (e) {
+    for (var i = 0; i < pickers.length; i++) {
+      if (pickers[i].open && !pickers[i].contains(e.target)) pickers[i].open = false;
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    for (var i = 0; i < pickers.length; i++) {
+      if (pickers[i].open) {
+        pickers[i].open = false;
+        var s = pickers[i].querySelector("summary");
+        if (s) s.focus();
+      }
+    }
+  });
+})();

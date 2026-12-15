@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répondre à une demande — SK ATELIER</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1C3A2E">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+/* ===== /reply-kit.html — page de travail de l'atelier. Non liée depuis le site. ===== */
+.rk-head{border-bottom:1px solid var(--rule-soft);background:var(--white)}
+.rk-head .in{max-width:840px;margin:0 auto;padding:13px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.rk-brand{display:flex;align-items:center;gap:12px}
+.rk-brand img{width:34px;height:34px}
+.rk-brand span{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--forest)}
+.rk-tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);border:1px solid var(--rule);padding:5px 9px;white-space:nowrap}
+.rk-main{max-width:840px;margin:0 auto;padding:clamp(26px,5vw,52px) var(--pad) 90px}
+.rk-main h1{font-size:clamp(29px,5vw,42px);max-width:24ch}
+.rk-lead{font-size:16px;line-height:1.85;color:#2c2c28;margin:16px 0 0;max-width:62ch}
+.rk-rule{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 0 0;padding:0;list-style:none}
+.rk-rule li{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);display:flex;align-items:center;gap:8px}
+.rk-rule li::before{content:"";width:5px;height:5px;background:var(--gold);border-radius:50%;flex:0 0 auto}
+.rk-langs{display:flex;gap:8px;margin:28px 0 0;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--rule-soft)}
+.rk-langs button{font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--rule);background:transparent;color:var(--forest);cursor:pointer}
+.rk-langs button[aria-selected="true"]{background:var(--forest);color:var(--ivory);border-color:var(--forest)}
+.rk-block{margin:36px 0 0}
+.rk-block h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 6px}
+.rk-block .sub{font-size:13.5px;line-height:1.7;color:rgba(30,30,28,.62);margin:0 0 14px}
+.rk-copy{margin:0;padding:18px;background:var(--white);border:1px solid var(--rule-soft);border-inline-start:2px solid var(--gold);white-space:pre-wrap;font-family:var(--sans);font-size:13.5px;line-height:1.8;color:#2c2c28}
+.rk-btn{font:inherit;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--rule);background:transparent;color:var(--gold-text);cursor:pointer;margin:10px 0 0}
+.rk-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--forest)}
+.rk-list{margin:14px 0 0;padding-inline-start:18px;font-size:14.5px;line-height:1.85}
+.rk-list li{margin:7px 0}
+.rk-no{list-style:none;margin:12px 0 0;padding:0}
+.rk-no li{padding:9px 0;border-bottom:1px solid var(--rule-soft);font-size:14.5px;line-height:1.7}
+.rk-no li:last-child{border-bottom:0}
+.rk-note{margin:44px 0 0;padding:16px 18px;background:var(--beige);font-size:13.5px;line-height:1.8}
+[dir="rtl"] .rk-copy,[dir="rtl"] .rk-list,[dir="rtl"] .rk-no,[dir="rtl"] .rk-note{font-family:var(--arabic);font-size:13px;line-height:2}
+[dir="rtl"] .rk-block h2{letter-spacing:0}
+@media (max-width:520px){
+  .rk-head .in{padding:11px 18px}
+  .rk-main{padding-inline:18px}
+  .rk-copy{padding:15px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="rk-head">
+  <div class="in">
+    <div class="rk-brand">
+      <img src="assets/img/sk-mark-small.svg" alt="" width="34" height="34">
+      <span>SK ATELIER</span>
+    </div>
+    <span class="rk-tag">Espace atelier</span>
+  </div>
+</header>
+
+<main class="rk-main">
+
+  <p class="eyebrow">Répondre</p>
+  <h1>Répondre à une demande en trois minutes.</h1>
+  <p class="rk-lead">Le client envoie son brief écrit puis ses photos dans la même conversation WhatsApp. Voici quoi répondre, dans l'ordre : un premier avis utile, trois choses à demander, un rendez-vous. Un seul message, le jour même.</p>
+  <ul class="rk-rule">
+    <li>Un seul message</li>
+    <li>Le jour même</li>
+    <li>Deux créneaux</li>
+    <li>Aucun prix</li>
+  </ul>
+
+  <div class="rk-langs" role="tablist" aria-label="Langue">
+    <button type="button" role="tab" data-lang="fr" aria-selected="true">Français</button>
+    <button type="button" role="tab" data-lang="en" aria-selected="false">English</button>
+    <button type="button" role="tab" data-lang="ar" aria-selected="false">العربية</button>
+  </div>
+
+  <!-- ==================== FR ==================== -->
+  <section data-panel="fr" lang="fr">
+
+    <div class="rk-block">
+      <h2>Le modèle</h2>
+      <p class="sub">Ce qui est entre crochets se remplace. Le reste ne change pas.</p>
+      <pre class="rk-copy">Bonjour [Prénom],
+
+Merci pour votre message et pour les photos.
+
+Ce que je retiens : [pièce], [surface] m², [usage]. [Une phrase précise sur ce que les photos montrent : la lumière, la hauteur, ce qu'il faut garder.]
+
+Une première direction, à chaud : [deux ou trois décisions concrètes — une matière, une couleur, la lumière, un geste fort, ce qu'on garde]. Ce n'est pas un projet : c'est un point de départ, et la visite le changera.
+
+Pour avancer, il me manque trois choses :
+– le plan ou un croquis coté, même à la main ;
+– deux ou trois photos de plus, lumière allumée, depuis les angles opposés ;
+– une fourchette de budget pour l'ensemble, travaux compris.
+
+Je peux vous proposer vingt minutes [en visio / à l'atelier / sur place] : [jour] à [heure], ou [jour] à [heure]. Dites-moi ce qui vous arrange.
+
+Bien à vous,
+Siwar Kabbous
+SK ATELIER — Nabeul · Tunis
++216 99 578 018</pre>
+      <button class="rk-btn" type="button">Copier le modèle</button>
+    </div>
+
+    <div class="rk-block">
+      <h2>La première direction, selon le cas</h2>
+      <p class="sub">La phrase du milieu du modèle. Prendre la variante qui correspond, la garder courte.</p>
+      <pre class="rk-copy">Maison ou appartement : pour un logement, je pars de l'usage avant le style : [qui vit là, à quelles heures, ce qui doit rester rangé]. Le geste fort : [un seul geste]. Le reste reste calme pour ne pas se battre avec lui.</pre>
+      <pre class="rk-copy" style="margin-top:12px">Lieu qui reçoit des clients : je regarde d'abord le parcours : ce que le client voit en entrant, où il attend, où il paie. Le reste suit. [Une contrainte du lieu : la vitrine, la hauteur, la lumière du matin].</pre>
+      <pre class="rk-copy" style="margin-top:12px">Client hors de Tunisie : le projet peut se suivre à distance : photos et relevé, puis plans et 3D, puis un calendrier de travaux avec des points de contrôle. Notre bureau est à Nabeul ; on décide ensemble, avant de commencer, de ce qui se fait à distance et de ce qui demande une visite.</pre>
+      <button class="rk-btn" type="button">Copier les variantes</button>
+    </div>
+
+    <div class="rk-block">
+      <h2>Ce qu'on demande toujours</h2>
+      <ul class="rk-list">
+        <li>Cinq photos : la pièce entière depuis chaque angle, lumière allumée, sans filtre.</li>
+        <li>Le plan ou un croquis avec les mesures, même à main levée.</li>
+        <li>La surface et la hauteur sous plafond.</li>
+        <li>Une fourchette de budget pour l'ensemble, travaux compris.</li>
+        <li>La date à laquelle le client veut emménager ou ouvrir.</li>
+      </ul>
+    </div>
+
+    <div class="rk-block">
+      <h2>Ce qu'on n'écrit pas dans une première réponse</h2>
+      <ul class="rk-no">
+        <li>Un prix, même approximatif : on ne l'a pas encore.</li>
+        <li>Une date de livraison.</li>
+        <li>Une promesse de 3D avant la visite.</li>
+        <li>Un bureau ou une adresse hors de Tunisie.</li>
+        <li>« On s'occupe de tout » : les corps de métier se nomment.</li>
+      </ul>
+    </div>
+
+    <div class="rk-block">
+      <h2>Si les photos ne sont pas arrivées</h2>
+      <p class="sub">La page du brief ne peut pas savoir si le client les a envoyées. Personne ne le sait, ni vous ni le site.</p>
+      <pre class="rk-copy">Je n'ai pas reçu les photos, renvoyez-les ici quand vous pouvez : la pièce entière, lumière allumée, depuis deux angles différents. Ça suffit pour commencer.</pre>
+      <button class="rk-btn" type="button">Copier</button>
+    </div>
+
+    <p class="rk-note">Page de travail de l'atelier, non indexée et non liée depuis le site. Elle ne remplace pas une visite : elle sert à ce que le client reçoive, le jour même, quelque chose de précis plutôt qu'un accusé de réception.</p>
+  </section>
+
+  <!-- ==================== EN ==================== -->
+  <section data-panel="en" lang="en" hidden>
+
+    <div class="rk-block">
+      <h2>The template</h2>
+      <p class="sub">Everything in brackets gets replaced. The rest stays.</p>
+      <pre class="rk-copy">Hello [first name],
+
+Thank you for your message and for the photos.
+
+What I take from it: [room], [area] m², [use]. [One precise sentence about what the photos show: the light, the height, what to keep.]
+
+A first direction, off the top: [two or three concrete decisions — a material, a colour, the light, one strong move, what we keep]. This is not a project: it is a starting point, and the visit will change it.
+
+To move forward I am missing three things:
+– the plan or a dimensioned sketch, even by hand;
+– two or three more photos, lights on, from the opposite corners;
+– a budget range for the whole job, works included.
+
+I can offer twenty minutes [on a call / at the studio / on site]: [day] at [time], or [day] at [time]. Tell me what suits you.
+
+Kind regards,
+Siwar Kabbous
+SK ATELIER — Nabeul · Tunis
++216 99 578 018</pre>
+      <button class="rk-btn" type="button">Copy the template</button>
+    </div>
+
+    <div class="rk-block">
+      <h2>The first direction, by case</h2>
+      <p class="sub">The middle paragraph of the template. Take the variant that fits, keep it short.</p>
+      <pre class="rk-copy">Home or flat: for a home I start from use before style: [who lives there, at what hours, what has to stay tidy]. The strong move: [one move]. Everything else stays quiet so it does not fight it.</pre>
+      <pre class="rk-copy" style="margin-top:12px">A place that receives clients: I look at the route first: what the client sees on entering, where they wait, where they pay. The rest follows. [One constraint of the place: the window, the height, the morning light].</pre>
+      <pre class="rk-copy" style="margin-top:12px">A client outside Tunisia: the project can be run remotely: photos and a survey, then plans and 3D, then a works schedule with checkpoints. Our office is in Nabeul; we decide together, before starting, what is done remotely and what needs a visit.</pre>
+      <button class="rk-btn" type="button">Copy the variants</button>
+    </div>
+
+    <div class="rk-block">
+      <h2>What we always ask for</h2>
+      <ul class="rk-list">
+        <li>Five photos: the whole room from every corner, lights on, no filter.</li>
+        <li>The plan or a sketch with dimensions, even by hand.</li>
+        <li>Floor area and ceiling height.</li>
+        <li>A budget range for the whole job, works included.</li>
+        <li>The date the client wants to move in or open.</li>
+      </ul>
+    </div>
+
+    <div class="rk-block">
+      <h2>What never goes in a first reply</h2>
+      <ul class="rk-no">
+        <li>A price, even rough: we do not have one yet.</li>
+        <li>A delivery date.</li>
+        <li>A 3D promise before the visit.</li>
+        <li>An office or an address outside Tunisia.</li>
+        <li>"We take care of everything": the trades get named.</li>
+      </ul>
+    </div>
+
+    <div class="rk-block">
+      <h2>If the photos have not arrived</h2>
+      <p class="sub">The brief page cannot tell whether the client sent them. Nobody can, not you and not the site.</p>
+      <pre class="rk-copy">I did not get the photos, send them here when you can: the whole room, lights on, from two different corners. That is enough to start.</pre>
+      <button class="rk-btn" type="button">Copy</button>
+    </div>
+
+    <p class="rk-note">A working page for the studio, not indexed and not linked from the site. It does not replace a visit: it is there so the client gets something precise the same day instead of an acknowledgement.</p>
+  </section>
+
+  <!-- ==================== AR ==================== -->
+  <section data-panel="ar" lang="ar" dir="rtl" hidden>
+
+    <div class="rk-block">
+      <h2>القالب</h2>
+      <p class="sub">ما بين المعقوفتين يُستبدل. والباقي يبقى كما هو.</p>
+      <pre class="rk-copy">مرحباً [الاسم]،
+
+شكراً على رسالتك وعلى الصور.
+
+ما فهمته: [الغرفة]، [المساحة] م²، [الاستعمال]. [جملة واحدة دقيقة عمّا تُظهره الصور: الضوء، الارتفاع، وما يجب الحفاظ عليه.]
+
+توجّه أولي، على السريع: [قراران أو ثلاثة ملموسة — مادة، لون، الضوء، لمسة قوية، وما نحافظ عليه]. هذا ليس مشروعاً: هذه نقطة بداية، والزيارة ستغيّرها.
+
+للتقدّم أحتاج ثلاثة أشياء:
+– المخطط أو رسم بالمقاسات، ولو باليد؛
+– صورتان أو ثلاث إضافية، والضوء مضاء، من الزوايا المقابلة؛
+– نطاق ميزانية للعمل كله، بما فيه التنفيذ.
+
+أستطيع أن أقترح عشرين دقيقة [عن بعد / في الأتيليه / في المكان]: [اليوم] على الساعة [الساعة]، أو [اليوم] على الساعة [الساعة]. قل لي ما يناسبك.
+
+مع التقدير،
+سيوار قبّوس
+SK ATELIER — نابل · تونس
+‎+216 99 578 018‎</pre>
+      <button class="rk-btn" type="button">انسخ القالب</button>
+    </div>
+
+    <div class="rk-block">
+      <h2>التوجّه الأول، حسب الحالة</h2>
+      <p class="sub">فقرة الوسط في القالب. خذ الحالة المناسبة، وأبقِها قصيرة.</p>
+      <pre class="rk-copy">منزل أو شقة: في السكن أبدأ من الاستعمال قبل الطراز: [من يسكن، في أي ساعات، وما يجب أن يبقى مرتّباً]. اللمسة القوية: [لمسة واحدة]. والباقي يبقى هادئاً حتى لا ينافسها.</pre>
+      <pre class="rk-copy" style="margin-top:12px">فضاء يستقبل عملاء: أنظر أولاً إلى المسار: ما يراه العميل عند الدخول، أين ينتظر، وأين يدفع. والباقي يتبع. [قيد في المكان: الواجهة، الارتفاع، ضوء الصباح].</pre>
+      <pre class="rk-copy" style="margin-top:12px">عميل خارج تونس: يمكن متابعة المشروع عن بعد: صور ورفع، ثم مخططات و3D، ثم جدول تنفيذ بنقاط مراجعة. مكتبنا في نابل؛ ونحدّد معاً، قبل البدء، ما يتم عن بعد وما يحتاج زيارة.</pre>
+      <button class="rk-btn" type="button">انسخ الحالات</button>
+    </div>
+
+    <div class="rk-block">
+      <h2>ما نطلبه دائماً</h2>
+      <ul class="rk-list">
+        <li>خمس صور: الغرفة كاملة من كل زاوية، والضوء مضاء، بلا فلاتر.</li>
+        <li>المخطط أو رسم بالمقاسات، ولو باليد.</li>
+        <li>المساحة والارتفاع حتى السقف.</li>
+        <li>نطاق ميزانية للعمل كله، بما فيه التنفيذ.</li>
+        <li>التاريخ الذي يريد فيه العميل السكن أو الافتتاح.</li>
+      </ul>
+    </div>
+
+    <div class="rk-block">
+      <h2>ما لا يُكتب في الرد الأول</h2>
+      <ul class="rk-no">
+        <li>سعر، ولو تقريبياً: ليس لدينا بعد.</li>
+        <li>تاريخ تسليم.</li>
+        <li>وعد بـ3D قبل الزيارة.</li>
+        <li>مكتب أو عنوان خارج تونس.</li>
+        <li>«نتولّى كل شيء»: الحرف والصنّاع يُسمّون.</li>
+      </ul>
+    </div>
+
+    <div class="rk-block">
+      <h2>إن لم تصل الصور</h2>
+      <p class="sub">صفحة البريف لا تعرف هل أرسل العميل الصور. لا أحد يعرف، لا أنت ولا الموقع.</p>
+      <pre class="rk-copy">لم تصلني الصور، أعد إرسالها هنا عندما تستطيع: الغرفة كاملة، والضوء مضاء، من زاويتين مختلفتين. هذا يكفي للبدء.</pre>
+      <button class="rk-btn" type="button">انسخ</button>
+    </div>
+
+    <p class="rk-note">صفحة عمل للأتيليه، غير مفهرسة وغير مرتبطة من الموقع. لا تُغني عن الزيارة: وظيفتها أن يستلم العميل شيئاً دقيقاً في نفس اليوم بدل إشعار بالاستلام.</p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.rk-langs button');
+  var panels = document.querySelectorAll('[data-panel]');
+  Array.prototype.forEach.call(tabs, function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-lang');
+      Array.prototype.forEach.call(tabs, function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      Array.prototype.forEach.call(panels, function (p) { p.hidden = p.getAttribute('data-panel') !== lang; });
+      document.documentElement.lang = lang;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.rk-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var block = btn.closest('.rk-block');
+      var parts = block.querySelectorAll('.rk-copy');
+      var text = Array.prototype.map.call(parts, function (p) { return p.textContent; }).join('\n\n');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute('data-ok') || '✓';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      btn.setAttribute('data-ok', btn.textContent.replace(/^(Copier|Copy|انسخ)(.*)$/, '✓$2'));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    });
+  });
+
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>

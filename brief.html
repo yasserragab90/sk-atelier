@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brief client — SK ATELIER</title>
-<meta name="description" content="Décrivez votre espace en trois minutes : photos, surface, pièce et direction. Vous recevez aussitôt une première direction tirée des projets de l'atelier. Aucun envoi, tout se passe dans votre navigateur.">
+<meta name="description" content="Décrivez votre espace en trois minutes : photos, surface, pièce et direction. Vous recevez aussitôt une première direction tirée des projets de l'atelier. Vos photos ne sont pas téléversées : elles partent dans votre WhatsApp, à la dernière étape.">
 <meta name="theme-color" content="#1C3A2E">
 <link rel="canonical" href="https://yasserragab90.github.io/sk-atelier/brief.html">
 <meta property="og:type" content="website">
@@ -148,6 +148,28 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
   .bf-item figure img,.bf-chip,.bf-drop{transition:none}
 }
 
+/* ===== Envoi : le brief écrit puis les photos, dans la même conversation ===== */
+.bf-tip{font-size:13px;color:rgba(30,30,28,.55);margin:8px 0 0}
+.bf-send{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:16px;max-width:760px}
+.bf-send-item{display:flex;gap:16px;padding:22px 22px 22px 20px;background:var(--ivory);border:1px solid var(--rule-soft);border-inline-start:2px solid var(--rule)}
+.bf-send-item.is-next{border-inline-start-color:var(--gold);background:var(--white)}
+.bf-send-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;font-size:12px;color:var(--forest);font-variant-numeric:tabular-nums}
+.bf-send-body{flex:1 1 auto;min-width:0}
+.bf-send-body h3{font-size:clamp(19px,1.9vw,24px)}
+.bf-send-body p{font-size:14.5px;line-height:1.8;margin:10px 0 0;color:#2c2c28}
+.bf-send-body .btn{margin-top:16px}
+.bf-send-body .btn[hidden]{display:none}
+.bf-done{margin-top:12px !important;font-size:13px !important;letter-spacing:.03em;color:var(--forest)}
+.bf-done::before{content:"¹3";color:var(--gold);margin-inline-end:8px}
+.bf-share-alt{margin-top:16px;padding:16px;border:1px dashed var(--rule);background:var(--white)}
+.bf-share-alt p{font-size:13.5px}
+.bf-save{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.bf-save a{font-size:13.5px;color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+[lang="ar"] .bf-send-body p,[lang="ar"] .bf-share-alt p,[lang="ar"] .bf-save a{font-family:var(--arabic);font-size:13.5px;line-height:1.95}
+@media (max-width:520px){
+  .bf-send-item{padding:18px 16px;gap:12px}
+  .bf-send-body h3{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -188,7 +210,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
     <div class="wrap">
       <p class="eyebrow">Brief client</p>
       <h1>Décrivez votre espace en trois minutes.</h1>
-      <p class="lead">Cinq photos, la surface, la pièce et l'ambiance que vous cherchez. Vous recevez aussitôt une première direction tirée de nos propres projets. Vos photos ne quittent pas votre navigateur.</p>
+      <p class="lead">Cinq photos, la surface, la pièce et l'ambiance que vous cherchez. Vous recevez aussitôt une première direction tirée de nos propres projets. Vos photos ne sont pas téléversées : elles partent dans votre WhatsApp, à la dernière étape.</p>
       <ol class="bf-stepper">
         <li data-step="1" aria-current="step"><span class="n">01</span><span>Le lieu</span></li>
         <li data-step="2"><span class="n">02</span><span>Première direction</span></li>
@@ -213,7 +235,8 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
             </label>
             <div class="bf-thumbs" id="bf-thumbs"></div>
             <p class="bf-count" id="bf-count">0 / 5</p>
-            <p class="bf-hint bf-hint--strong">Vos photos restent dans votre navigateur. Rien n'est téléversé, rien n'est conservé, aucun serveur ne les reçoit. Elles servent seulement à vous montrer des projets comparables au vôtre.</p>
+            <p class="bf-hint bf-hint--strong">Vos photos ne sont pas téléversées : rien n'est envoyé à un serveur, rien n'est conservé sur le site. Elles restent sur votre téléphone et partent seulement quand vous les envoyez dans WhatsApp, à la dernière étape.</p>
+            <p class="bf-tip">Une photo par angle, la pièce entière, lumière allumée, sans filtre.</p>
           </div>
           <div class="bf-field">
             <label class="bf-label" for="bf-area">Surface</label>
@@ -283,8 +306,8 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
     <div class="wrap">
       <div class="bf-card">
         <p class="eyebrow">03</p>
-        <h2>Envoyer le brief</h2>
-        <p class="lead" style="margin-top:14px;font-size:16px">Le message part de votre téléphone, avec vos réponses déjà écrites. Vos photos, elles, restent ici : joignez-les vous-même dans WhatsApp si vous le souhaitez.</p>
+        <h2>Envoyer le brief et les photos</h2>
+        <p class="lead" style="margin-top:14px;font-size:16px">Deux gestes, dans la même conversation WhatsApp : le brief écrit, puis les photos. Rien ne part tant que vous n'avez pas appuyé sur envoyer.</p>
         <dl class="bf-summary">
           <div><dt>Pièce</dt><dd id="bf-s-room"></dd></div>
           <div><dt>Surface</dt><dd id="bf-s-area"></dd></div>
@@ -292,12 +315,36 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
           <div><dt>Direction</dt><dd id="bf-s-style"></dd></div>
           <div><dt>Photos</dt><dd id="bf-s-photos"></dd></div>
         </dl>
-        <div class="bf-actions">
-          <a class="btn btn--solid bf-wa" id="bf-wa" href="https://wa.me/21699578018" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp <span class="arrow">&rarr;</span></a>
-          <a class="btn btn--ghost" href="contact.html">Ou passer par la page contact</a>
-        </div>
-        <p class="bf-hint" style="margin-top:24px">Vos photos n'ont pas quitté cette page. Elles ne sont pas dans le message.</p>
+
+        <ol class="bf-send">
+          <li class="bf-send-item" id="bf-send-item-1">
+            <span class="bf-send-n" aria-hidden="true">1</span>
+            <div class="bf-send-body">
+              <h3>Envoyez le brief écrit</h3>
+              <p>WhatsApp s'ouvre sur la conversation de l'atelier avec le message déjà écrit. Appuyez sur envoyer dans WhatsApp, puis revenez sur cette page.</p>
+              <a class="btn btn--solid bf-wa" id="bf-wa" href="https://wa.me/21699578018" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp <span class="arrow">&rarr;</span></a>
+              <p class="bf-done" id="bf-done-1" hidden>Brief envoyé</p>
+            </div>
+          </li>
+          <li class="bf-send-item" id="bf-send-item-2">
+            <span class="bf-send-n" aria-hidden="true">2</span>
+            <div class="bf-send-body">
+              <h3>Envoyez vos photos dans la même conversation</h3>
+              <p>Le bouton ouvre le partage du téléphone avec vos photos déjà jointes. Choisissez WhatsApp, puis SK ATELIER : la conversation est en haut de la liste, c'est celle que vous venez d'ouvrir.</p>
+              <button class="btn btn--solid" id="bf-share" type="button">Envoyer mes photos</button>
+              <p class="bf-done" id="bf-done-2" hidden>Photos envoyées</p>
+              <div class="bf-share-alt" id="bf-share-alt" hidden>
+                <p>Ce navigateur ne peut pas joindre les photos depuis la page. Deux façons de faire : ouvrir cette page sur votre téléphone et appuyer sur le bouton, ou enregistrer les photos ci-dessous et les joindre dans WhatsApp.</p>
+                <ul class="bf-save" id="bf-save"></ul>
+                <p>Ou les envoyer par e-mail : <a href="mailto:siwarkabbous@gmail.com">siwarkabbous@gmail.com</a></p>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <p class="bf-hint bf-hint--strong" style="margin-top:26px">La page ne peut pas savoir si les photos sont parties : aucun serveur ne les reçoit. Si vous n'êtes pas sûr, écrivez-nous, l'atelier vous confirmera ce qu'il a reçu.</p>
         <div class="bf-actions" style="margin-top:26px">
+          <a class="btn btn--ghost" href="contact.html">Ou passer par la page contact</a>
           <button class="bf-reset" id="bf-back2" type="button">Revoir la direction</button>
           <button class="bf-reset js-reset" type="button">Recommencer</button>
         </div>
@@ -343,13 +390,15 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
   </div>
 </footer>
 <script>
-window.BF_T = {"sqm": "m²", "needPhoto": "Ajoutez au moins une photo du lieu.", "needArea": "Indiquez la surface en mètres carrés.", "needRoom": "Choisissez le type de pièce.", "needUsage": "Dites à quoi sert la pièce.", "needStyle": "Choisissez une direction.", "maxPhotos": "Cinq photos au maximum. Retirez-en une pour en ajouter une autre.", "seeProject": "Voir le projet", "waMessage": "Bonjour, voici mon brief depuis le site : {room}, {area} m², {usage}, direction {style}. Je peux envoyer des photos du lieu sur WhatsApp."};
+window.BF_T = {"sqm": "m²", "needPhoto": "Ajoutez au moins une photo du lieu.", "needArea": "Indiquez la surface en mètres carrés.", "needRoom": "Choisissez le type de pièce.", "needUsage": "Dites à quoi sert la pièce.", "needStyle": "Choisissez une direction.", "maxPhotos": "Cinq photos au maximum. Retirez-en une pour en ajouter une autre.", "seeProject": "Voir le projet", "removePhoto": "Retirer la photo", "waMessage": "Bonjour, voici mon brief depuis le site : {room}, {area} m², {usage}, direction {style}. J'envoie {photos} photos du lieu juste après ce message.", "shareBtn": "Envoyer mes photos", "shareTitle": "Brief SK ATELIER — photos", "shareDone": "Photos envoyées", "savePhoto": "Enregistrer la photo"};
 window.BF_ITEMS = [{"img": "proj-sk-creativity-sm.jpg", "href": "projet-sk-creativity.html", "title": "SK Creativity — keep it simple", "why": "Une arche et un mur de pierre donnent du relief au séjour sans le surcharger.", "labelText": "Concept 3D · non réalisé", "rooms": ["salon"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-salon-nocturne-sm.jpg", "href": "projet-salon-nocturne.html", "title": "Salon nocturne", "why": "La lumière indirecte et les longs rideaux font tout le travail ; le reste reste sobre.", "labelText": "Concept 3D · non réalisé", "rooms": ["salon"], "styles": ["contemporain", "minimal"]}, {"img": "proj-loft-maamoura-1-sm.jpg", "href": "projet-loft-maamoura.html", "title": "Loft à Maamoura", "why": "Arches, marbre et boiseries : la même pièce tient debout le jour et le soir.", "labelText": "Concept 3D · non réalisé", "rooms": ["salon", "hall"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-chambre-fille-sm.jpg", "href": "projet-chambre-fille.html", "title": "Chambre fille", "why": "Tête de lit capitonnée et lumière indirecte : une chambre calme qui reste rangée.", "labelText": "Concept 3D · non réalisé", "rooms": ["chambre"], "styles": ["intemporel", "minimal"]}, {"img": "proj-cuisine-luxueuse-sm.jpg", "href": "projet-cuisine-luxueuse.html", "title": "Cuisine luxueuse", "why": "L'îlot central et les colonnes en marbre séparent la cuisine du reste de la pièce.", "labelText": "Concept 3D · non réalisé", "rooms": ["cuisine"], "styles": ["contemporain", "intemporel"]}, {"img": "proj-hammam-oriental-sm.jpg", "href": "projet-hammam-oriental.html", "title": "Hammam oriental", "why": "Zellige, arcs et lumière chaude : le bain devient la pièce la plus tranquille de la maison.", "labelText": "Concept 3D · non réalisé", "rooms": ["bain"], "styles": ["oriental", "intemporel"]}, {"img": "proj-hall-villa-sm.jpg", "href": "projet-hall-villa.html", "title": "Hall d'accueil d'une villa en R+1", "why": "L'escalier suspendu et le lustre donnent de la hauteur à l'entrée.", "labelText": "Concept 3D · non réalisé", "rooms": ["hall"], "styles": ["intemporel", "contemporain"]}, {"img": "concept-villa-sm.jpg", "href": "portfolio.html", "title": "Villa — hall d'accueil", "why": "Peu de matières, beaucoup de lumière : l'entrée reste simple et accueillante.", "labelText": "Concept 3D · non réalisé", "rooms": ["hall", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "proj-terrasse-grombalia-sm.jpg", "href": "projet-terrasse-grombalia.html", "title": "Terrasse de la villa, Grombalia", "why": "La terrasse se dessine comme une pièce : assises, lumière basse, vue dégagée.", "labelText": "Concept 3D · non réalisé", "rooms": ["terrasse"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-villa-tunis-1-sm.jpg", "href": "projet-villa-tunis.html", "title": "Villa sise à Tunis", "why": "Courbes, terrasse et bassin : l'extérieur prolonge le séjour au lieu de s'y ajouter.", "labelText": "Concept 3D · non réalisé", "rooms": ["terrasse", "hall"], "styles": ["contemporain"]}, {"img": "concept-bureau-sm.jpg", "href": "portfolio.html", "title": "Bureaux — salle de réunion", "why": "Une table, une lumière, rien de plus : la réunion garde l'attention.", "labelText": "Concept 3D · non réalisé", "rooms": ["bureau", "pro"], "styles": ["minimal", "contemporain"]}, {"img": "concept-restaurant-sm.jpg", "href": "portfolio.html", "title": "Restaurant & café", "why": "Banquettes et arche vers le bar : un espace qui reçoit du monde sans bruit.", "labelText": "Concept 3D · non réalisé", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}, {"img": "concept-clinique-sm.jpg", "href": "portfolio.html", "title": "Clinique — accueil", "why": "Une banquette courbe et une console en pierre : l'accueil rassure avant tout.", "labelText": "Concept 3D · non réalisé", "rooms": ["pro", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "salon-02-sm.jpg", "href": "projet.html", "title": "Salon de beauté, Béni Khiar", "why": "Un espace livré et photographié sur place : on voit le rendu réel, pas une image de synthèse.", "labelText": "Réalisé · photographie", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}];
 window.BF_ASSETS = "";
 window.BF_WA = "21699578018";
 </script>
 <script>
-/* /brief.html — logique de la page. Tout se passe dans le navigateur : aucun envoi, aucun stockage. */
+/* /brief.html — logique de la page. Rien n'est envoyé à un serveur :
+   le brief écrit part dans WhatsApp, les photos partent par le partage du téléphone.
+   Aucun stockage, aucun fichier conservé. */
 (function () {
   var T = window.BF_T, ITEMS = window.BF_ITEMS || [], ASSETS = window.BF_ASSETS || '';
   var WA = window.BF_WA || '21699578018';
@@ -377,6 +426,7 @@ window.BF_WA = "21699578018";
     var hdr = document.querySelector('.site-header');
     var hh = hdr ? hdr.getBoundingClientRect().height : 0;
     if (top) { window.scrollTo({ top: Math.max(0, top.offsetTop - hh - 8), behavior: 'smooth' }); }
+    if (n === 3) { refreshShare(); }
   }
 
   function showErr(msg) { err.textContent = msg; err.setAttribute('data-show', '1'); }
@@ -399,6 +449,7 @@ window.BF_WA = "21699578018";
     });
     count.textContent = photos.length + ' / ' + MAX;
     input.disabled = photos.length >= MAX;
+    refreshShare();
   }
 
   function removePhoto(id) {
@@ -411,7 +462,7 @@ window.BF_WA = "21699578018";
     Array.prototype.slice.call(list).forEach(function (f) {
       if (photos.length >= MAX) { return; }
       if (!/^image\//.test(f.type)) { return; }
-      photos.push({ id: ++uid, name: f.name || 'photo', url: URL.createObjectURL(f) });
+      photos.push({ id: ++uid, name: f.name || 'photo', url: URL.createObjectURL(f), file: f });
     });
     if (list.length && photos.length >= MAX) { showErr(T.maxPhotos); }
     drawThumbs();
@@ -487,7 +538,8 @@ window.BF_WA = "21699578018";
       .replace('{room}', roomText)
       .replace('{area}', v.area)
       .replace('{usage}', usageText)
-      .replace('{style}', styleText);
+      .replace('{style}', styleText)
+      .replace('{photos}', photos.length);
     $('#bf-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   }
 
@@ -504,6 +556,64 @@ window.BF_WA = "21699578018";
     step(2);
   });
 
+  /* ---- Hand-off : le brief écrit, puis les photos, même conversation WhatsApp ---- */
+  var shareBtn = $('#bf-share');
+  var shareAlt = $('#bf-share-alt');
+  var saveList = $('#bf-save');
+
+  function canSharePhotos() {
+    if (!photos.length || !shareBtn) { return false; }
+    if (!navigator.share || !navigator.canShare) { return false; }
+    try { return !!navigator.canShare({ files: photos.map(function (p) { return p.file; }) }); }
+    catch (e) { return false; }
+  }
+
+  function drawSaveList() {
+    if (!saveList) { return; }
+    saveList.innerHTML = '';
+    photos.forEach(function (p, i) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = p.url;
+      a.setAttribute('download', p.name || ('photo-' + (i + 1)));
+      a.textContent = T.savePhoto + ' ' + (i + 1);
+      li.appendChild(a);
+      saveList.appendChild(li);
+    });
+  }
+
+  function refreshShare() {
+    if (!shareBtn) { return; }
+    var ok = canSharePhotos();
+    shareBtn.hidden = !ok;
+    if (ok) { shareBtn.textContent = T.shareBtn + ' \u2014 ' + photos.length; }
+    if (shareAlt) { shareAlt.hidden = ok; }
+    if (!ok) { drawSaveList(); }
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var files = photos.map(function (p) { return p.file; });
+      var p = null;
+      try { p = navigator.share({ files: files, title: T.shareTitle }); }
+      catch (e) { p = null; }
+      if (p && p.then) {
+        p.then(function () {
+          shareBtn.textContent = T.shareDone;
+          var d = $('#bf-done-2'); if (d) { d.hidden = false; }
+        }).catch(function () {});
+      }
+    });
+  }
+
+  var waBtn = $('#bf-wa');
+  if (waBtn) {
+    waBtn.addEventListener('click', function () {
+      var d = $('#bf-done-1'); if (d) { d.hidden = false; }
+      var it = $('#bf-send-item-2'); if (it) { it.classList.add('is-next'); }
+    });
+  }
+
   $('#bf-next').addEventListener('click', function () { step(3); });
   $('#bf-back').addEventListener('click', function () { step(1); });
   $('#bf-back2').addEventListener('click', function () { step(2); });
@@ -511,7 +621,10 @@ window.BF_WA = "21699578018";
     b.addEventListener('click', function () {
       photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
       photos = []; drawThumbs();
-      form.reset(); clearErr(); step(1);
+      form.reset(); clearErr();
+      ['#bf-done-1', '#bf-done-2'].forEach(function (s) { var d = $(s); if (d) { d.hidden = true; } });
+      var it = $('#bf-send-item-2'); if (it) { it.classList.remove('is-next'); }
+      step(1);
     });
   });
 

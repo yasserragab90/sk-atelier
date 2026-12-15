@@ -12,7 +12,7 @@
       wa: "Bonjour SK ATELIER, je souhaite un devis.",
       fields: { nom: "Nom", tel: "Téléphone", email: "E-mail", type: "Type de projet", ville: "Ville", surface: "Surface" },
       status: {
-        wa: "WhatsApp s'ouvre dans un nouvel onglet, avec votre message déjà rédigé. Si rien ne se passe, appelez le +20 11 4398 6560 ou écrivez à siwarkabbous@gmail.com.",
+        wa: "WhatsApp s'ouvre dans un nouvel onglet, avec votre message déjà rédigé. Si rien ne se passe, appelez le +216 99 578 018 ou écrivez à siwarkabbous@gmail.com.",
         mail: "Votre application de messagerie s'ouvre avec le message déjà rédigé. Si rien ne se passe, écrivez à siwarkabbous@gmail.com.",
         ok: "Merci, votre demande est partie. Nous vous répondons rapidement.",
         error: "L'envoi n'a pas abouti. Réessayez, ou écrivez à siwarkabbous@gmail.com."
@@ -23,7 +23,7 @@
       wa: "Hello SK ATELIER, I would like a quote.",
       fields: { nom: "Name", tel: "Phone", email: "Email", type: "Project type", ville: "Town", surface: "Floor area" },
       status: {
-        wa: "WhatsApp opens in a new tab with your message already written. If nothing happens, call +20 11 4398 6560 or write to siwarkabbous@gmail.com.",
+        wa: "WhatsApp opens in a new tab with your message already written. If nothing happens, call +216 99 578 018 or write to siwarkabbous@gmail.com.",
         mail: "Your mail app opens with the message already written. If nothing happens, write to siwarkabbous@gmail.com.",
         ok: "Thank you, your request has gone through. We will come back to you shortly.",
         error: "The message did not go through. Try again, or write to siwarkabbous@gmail.com."
@@ -34,7 +34,7 @@
       wa: "مرحبًا SK ATELIER، أرغب في عرض سعر.",
       fields: { nom: "الاسم", tel: "الهاتف", email: "البريد الإلكتروني", type: "نوع المشروع", ville: "المدينة", surface: "المساحة" },
       status: {
-        wa: "يُفتح واتساب في تبويب جديد، والرسالة معدّة مسبقًا. إن لم يحدث شيء، اتصل بنا على \u2066+20 11 4398 6560\u2069 أو اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069.",
+        wa: "يُفتح واتساب في تبويب جديد، والرسالة معدّة مسبقًا. إن لم يحدث شيء، اتصل بنا على \u2066+216 99 578 018\u2069 أو اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069.",
         mail: "يُفتح تطبيق البريد لديك والرسالة معدّة مسبقًا. إن لم يحدث شيء، اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069.",
         ok: "شكرًا، أُرسل طلبك. نعود إليك قريبًا.",
         error: "لم يتم الإرسال. أعد المحاولة، أو اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069."

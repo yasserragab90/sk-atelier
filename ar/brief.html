@@ -601,7 +601,12 @@ window.BF_WA = "21699578018";
         p.then(function () {
           shareBtn.textContent = T.shareDone;
           var d = $('#bf-done-2'); if (d) { d.hidden = false; }
-        }).catch(function () {});
+        }).catch(function (e) {
+          if (!e || e.name !== 'AbortError') {
+            if (shareAlt) { shareAlt.hidden = false; }
+            drawSaveList();
+          }
+        });
       }
     });
   }

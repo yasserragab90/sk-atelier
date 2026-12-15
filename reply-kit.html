@@ -60,15 +60,41 @@
 
 <main class="rk-main">
 
-  <p class="eyebrow">Répondre</p>
-  <h1>Répondre à une demande en trois minutes.</h1>
-  <p class="rk-lead">Le client envoie son brief écrit puis ses photos dans la même conversation WhatsApp. Voici quoi répondre, dans l'ordre : un premier avis utile, trois choses à demander, un rendez-vous. Un seul message, le jour même.</p>
-  <ul class="rk-rule">
-    <li>Un seul message</li>
-    <li>Le jour même</li>
-    <li>Deux créneaux</li>
-    <li>Aucun prix</li>
-  </ul>
+  <div data-hero="fr" lang="fr">
+    <p class="eyebrow">Répondre</p>
+    <h1>Répondre à une demande en trois minutes.</h1>
+    <p class="rk-lead">Le client envoie son brief écrit puis ses photos dans la même conversation WhatsApp. Voici quoi répondre, dans l'ordre : un premier avis utile, trois choses à demander, un rendez-vous. Un seul message, le jour même.</p>
+    <ul class="rk-rule">
+      <li>Un seul message</li>
+      <li>Le jour même</li>
+      <li>Deux créneaux</li>
+      <li>Aucun prix</li>
+    </ul>
+  </div>
+
+  <div data-hero="en" lang="en" hidden>
+    <p class="eyebrow">Reply</p>
+    <h1>Answer an enquiry in three minutes.</h1>
+    <p class="rk-lead">The client sends the written brief, then the photos, in the same WhatsApp conversation. Here is what to answer, in order: one useful first view, three things to ask for, one appointment. One message, the same day.</p>
+    <ul class="rk-rule">
+      <li>One message</li>
+      <li>Same day</li>
+      <li>Two time options</li>
+      <li>No price</li>
+    </ul>
+  </div>
+
+  <div data-hero="ar" lang="ar" dir="rtl" hidden>
+    <p class="eyebrow">الردّ</p>
+    <h1>الردّ على طلب في ثلاث دقائق.</h1>
+    <p class="rk-lead">العميل يرسل البريف المكتوب ثم الصور في نفس محادثة واتساب. هذا ما تردّ به، بالترتيب: رأي أولي مفيد، ثلاثة أشياء تطلبها، وموعد. رسالة واحدة، وفي نفس اليوم.</p>
+    <ul class="rk-rule">
+      <li>رسالة واحدة</li>
+      <li>نفس اليوم</li>
+      <li>موعدان</li>
+      <li>بلا سعر</li>
+    </ul>
+  </div>
 
   <div class="rk-langs" role="tablist" aria-label="Langue">
     <button type="button" role="tab" data-lang="fr" aria-selected="true">Français</button>
@@ -289,11 +315,13 @@ SK ATELIER — نابل · تونس
 (function () {
   var tabs = document.querySelectorAll('.rk-langs button');
   var panels = document.querySelectorAll('[data-panel]');
+  var heroes = document.querySelectorAll('[data-hero]');
   Array.prototype.forEach.call(tabs, function (b) {
     b.addEventListener('click', function () {
       var lang = b.getAttribute('data-lang');
       Array.prototype.forEach.call(tabs, function (x) { x.setAttribute('aria-selected', String(x === b)); });
       Array.prototype.forEach.call(panels, function (p) { p.hidden = p.getAttribute('data-panel') !== lang; });
+      Array.prototype.forEach.call(heroes, function (h) { h.hidden = h.getAttribute('data-hero') !== lang; });
       document.documentElement.lang = lang;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });

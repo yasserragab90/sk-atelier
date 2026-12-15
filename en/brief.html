@@ -369,7 +369,9 @@ window.BF_WA = "21699578018";
     });
     document.body.setAttribute('data-step', String(n));
     var top = $('.bf-hero');
-    if (top) { window.scrollTo({ top: Math.max(0, top.offsetTop - 8), behavior: 'smooth' }); }
+    var hdr = document.querySelector('.site-header');
+    var hh = hdr ? hdr.getBoundingClientRect().height : 0;
+    if (top) { window.scrollTo({ top: Math.max(0, top.offsetTop - hh - 8), behavior: 'smooth' }); }
   }
 
   function showErr(msg) { err.textContent = msg; err.setAttribute('data-show', '1'); }

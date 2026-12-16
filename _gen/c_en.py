@@ -117,35 +117,47 @@ PAGES["service-architecture-3d"] = dict(
 
 # --------------------------------------------------------------- 04 execution & finishing
 PAGES["service-execution-finitions"] = dict(
-    title="Execution and finishing: building and fit-out | SK ATELIER",
-    desc="Execution, renovation and finishing: floors and walls, ceilings and light, bespoke joinery, paint. Trades coordinated and checked by the studio.",
+    title="Execution: drawings, estimated cost and supervision to handover | SK ATELIER",
+    desc="Construction and structural drawings, electrical, ceilings, plumbing, tiling, joinery, doors and windows. Design and 3D, an estimated cost, then supervision through to handover.",
     eyebrow="Service 04",
-    h1="What you see at handover is the finish.",
-    lead="Building, renovation, finishing and fit-out. The studio coordinates the trades and holds the detail through to handover.",
+    h1="From bare ground to the key in hand.",
+    lead="The studio takes the project in whatever state it is in, bare ground or an existing building, and carries it to the end: design and visualisation, execution drawings, then supervision through to handover.",
     schema_type="HomeAndConstructionBusiness",
-    schema_name="Execution and finishing",
-    schema_desc="Building, renovation, finishing and fit-out, with coordination of the trades.",
+    schema_name="Execution, drawings and project supervision",
+    schema_desc="Construction and structural drawings, technical packages, estimated cost and supervision through to handover.",
     blocks=[
-        ("quality", "What the service covers", "", [
-            ("Preparing the site", "Programme, deliveries, the order of the trades."),
-            ("Surfaces", "Floors, walls, skirting, marble, timber: laying and setting out."),
-            ("Ceilings and light", "Suspended ceilings, light coves, spots, colour temperatures."),
-            ("Joinery and furniture", "Bespoke: wardrobes, kitchens, banquettes, headboards."),
-            ("Paint and details", "Plaster, lacquer, junctions, making good before handover."),
+        ("quality", "Design and visualisation", "The project is seen before it is built.", [
+            ("The decor in detail", "Interior design drawn room by room, with the materials and the finishes."),
+            ("3D views", "Every space shown before the work starts, by day and in the evening."),
+            ("Video of the building", "The project walked through in moving images."),
         ]),
-        ("split", "Who it is for", "<h2>Who it is for</h2><p>Renovating a flat, finishing a villa, taking on a shop, or executing a set of drawings made elsewhere that has to hold up on site.</p><h2>What we look at first</h2><p>The real state of what is there: what can stay, what has to be redone, what will cost more than expected if it is ignored. Then the order of the trades, which decides how long the site takes.</p><p>A good finish is decided by junctions two millimetres wide.</p>",
+        ("prose", "The execution drawings",
+         "<p>The studio produces all the drawings itself, structural drawings included. They are drawn to be executed and built, not only presented.</p>"
+         "<ul>"
+         "<li>Construction drawings with the layout: floor plans, 2D sections, 2D façades, and details that can be executed and built.</li>"
+         "<li>Structural drawings: reinforced concrete and steel frame.</li>"
+         "<li>Electrical drawings, all kinds.</li>"
+         "<li>Ceiling drawings: plaster, slabs, or any other material.</li>"
+         "<li>Plumbing drawings, all kinds.</li>"
+         "<li>Tiling drawings, with the choice and the quantities: interior and exterior floors, façades where there are any, sanitary fittings and shower rooms.</li>"
+         "<li>Panel joinery drawings, all kinds.</li>"
+         "<li>Aluminium joinery drawings, all kinds, according to the requirements of the building.</li>"
+         "<li>Drawings for doors and windows and the ironwork that goes with them, with contemporary designs.</li>"
+         "</ul>"
+         "<p>The estimated cost of the project comes with the drawings: the client knows what the whole of it costs before the work begins.</p>"),
+        ("prose", "Supervision through to handover",
+         "<p>The studio follows the progress of the project from its initial state, bare ground or an existing building, to the last step: the key handed to the client.</p>"
+         "<ol>"
+         "<li>The starting point: what the studio takes on at the outset.</li>"
+         "<li>The trades: the contractors coordinated, and the order of their work.</li>"
+         "<li>Checking: the site visited and verified at each stage.</li>"
+         "<li>Handover: the finished space handed to the client, key in hand.</li>"
+         "</ol>"
+         "<p>The works covered run from the floor to the last coat: surfaces and tiling, ceilings and light, joinery and bespoke furniture, paint and finishing details.</p>"),
+        ("split", "Who it is for", "<h2>Who it is for</h2><p>A new build to carry from start to finish, a heavy renovation, an existing building taken on from its original state, or a set of drawings made elsewhere that has to hold up on site.</p><h2>What we look at first</h2><p>The real state of the starting point: bare ground, structure, or a building to rework. That is what decides what can stay and what has to be redone.</p><p>A good finish is decided by junctions two millimetres wide.</p>",
          "salon-06.jpg", "Completed · photograph",
          "The curved wall lit by a cove behind the wall screen, gold clock to the right, marble floor", 1165, 874),
-        ("process", "How it runs", "A quote item by item, then a site that is held.", [
-            ("Visit and condition survey", "Measurements, the state of what exists, what needs redoing."),
-            ("Detailed quote", "One item per trade, with the materials."),
-            ("Programme and procurement", "Order of the trades, deliveries, durations."),
-            ("Coordinated site", "Trades led and checked."),
-            ("Handover", "A handover visit, a list of points, the rework followed up."),
-        ]),
-        ("prose", "What you receive",
-         "<ul><li>A detailed quote, one item per trade.</li><li>A dated site programme.</li><li>Coordination of the trades and checking of the work.</li><li>A handover visit, with the list of points to put right.</li></ul>"),
-        ("notice", "The work is carried out by specialist trades, coordinated and checked by the studio. The exact scope, what the studio provides and what the contractors provide, is written in the quote."),
+        ("notice", "The drawings, the 3D views and the estimated cost are established by the studio. The work is carried out by specialist trades, coordinated and checked by the studio. The exact scope of each mission is written in the quote."),
         CTA,
     ],
 )

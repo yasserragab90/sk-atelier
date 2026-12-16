@@ -117,35 +117,47 @@ PAGES["service-architecture-3d"] = dict(
 
 # --------------------------------------------------------------- 04 exécution & finitions
 PAGES["service-execution-finitions"] = dict(
-    title="Exécution et finitions : réalisation et agencement | SK ATELIER",
-    desc="Exécution, rénovation et finitions : revêtements, plafonds et lumière, menuiserie sur mesure, peinture. Corps de métier coordonnés et contrôlés par l'atelier.",
+    title="Exécution : plans, coût estimé et suivi jusqu'à la remise | SK ATELIER",
+    desc="Plans d'exécution et de structure, électricité, plafonds, plomberie, carrelage, menuiseries, portes et fenêtres. Conception et 3D, coût estimé, puis suivi du projet jusqu'à la remise de la clé.",
     eyebrow="Prestation 04",
-    h1="Ce qui se voit à la livraison, c'est la finition.",
-    lead="Réalisation, rénovation, finitions et agencement. L'atelier coordonne les corps de métier et tient le détail jusqu'à la remise.",
+    h1="Du terrain nu à la clé en main.",
+    lead="L'atelier prend le projet dans l'état où il est, terrain nu ou bâtiment existant, et le mène jusqu'au bout : conception et visualisation, plans d'exécution, puis suivi jusqu'à la remise de la clé.",
     schema_type="HomeAndConstructionBusiness",
-    schema_name="Exécution et finitions",
-    schema_desc="Réalisation, rénovation, finitions et agencement, avec coordination des corps de métier.",
+    schema_name="Exécution, plans et suivi de projet",
+    schema_desc="Plans d'exécution et de structure, lots techniques, coût estimé et suivi du chantier jusqu'à la remise.",
     blocks=[
-        ("quality", "Ce que comprend la prestation", "", [
-            ("Préparation du chantier", "Planning, approvisionnements, ordre des corps de métier."),
-            ("Revêtements", "Sols, murs, plinthes, marbre, bois : pose et calepinage."),
-            ("Plafonds et lumière", "Faux plafonds, gorges lumineuses, spots, températures de blanc."),
-            ("Menuiserie et mobilier", "Sur mesure : dressings, cuisines, banquettes, têtes de lit."),
-            ("Peinture et détails", "Enduits, laques, jonctions, reprises avant réception."),
+        ("quality", "Conception et visualisation", "Le projet se voit avant d'être construit.", [
+            ("Le décor dans le détail", "Le design intérieur dessiné pièce par pièce, avec les matières et les finitions."),
+            ("Vues 3D", "Chaque espace montré avant travaux, de jour et le soir."),
+            ("Vidéo du bâtiment", "Le projet parcouru en images animées."),
         ]),
-        ("split", "Pour qui", "<h2>Pour qui</h2><p>Rénovation d'appartement, villa à finir, commerce à reprendre, ou exécution d'un dossier dessiné ailleurs et qu'il faut tenir sur le chantier.</p><h2>Ce que nous regardons d'abord</h2><p>L'état réel de l'existant : ce qui peut rester, ce qu'il faut reprendre, ce qui coûtera plus que prévu si on l'ignore. Puis l'ordre des métiers, qui décide de la durée du chantier.</p><p>Une finition réussie se joue sur des jonctions de deux millimètres.</p>",
+        ("prose", "Les plans d'exécution",
+         "<p>L'atelier produit lui-même tous les plans, y compris les plans de structure. Ils sont dessinés pour être exécutés et construits, pas seulement présentés.</p>"
+         "<ul>"
+         "<li>Les plans de construction avec la distribution : plans d'étages, coupes 2D, façades 2D, et détails exécutables et constructibles.</li>"
+         "<li>Les plans de structure : béton armé et charpente métallique.</li>"
+         "<li>Les plans d'électricité, toutes sortes.</li>"
+         "<li>Les plans de plafonds : plâtre, dalles, ou toute autre matière.</li>"
+         "<li>Les plans de plomberie, toutes sortes.</li>"
+         "<li>Les plans de carrelage, avec le choix et les quantités : sols intérieurs et extérieurs, façades s'il y en a, sanitaires et salles d'eau.</li>"
+         "<li>Les plans de menuiserie en panneaux, toutes sortes.</li>"
+         "<li>Les plans de menuiserie aluminium, toutes sortes, selon les exigences du bâtiment.</li>"
+         "<li>Les plans des portes et fenêtres et de ce qui les accompagne en fer, avec des dessins contemporains.</li>"
+         "</ul>"
+         "<p>Le coût estimé du projet est remis avec les plans : le client sait ce que l'ensemble coûte avant que les travaux commencent.</p>"),
+        ("prose", "Le suivi jusqu'à la remise",
+         "<p>L'atelier suit l'avancement du projet depuis son état initial, terrain nu ou bâtiment existant, jusqu'à la dernière étape : la remise de la clé au client.</p>"
+         "<ol>"
+         "<li>L'état initial : ce que l'atelier reprend au point de départ.</li>"
+         "<li>Les corps de métier : les entreprises coordonnées, et l'ordre des interventions.</li>"
+         "<li>Le contrôle : le chantier visité et vérifié à chaque étape.</li>"
+         "<li>La remise : l'espace fini remis au client, la clé à la main.</li>"
+         "</ol>"
+         "<p>Les ouvrages suivis vont du sol à la dernière couche : revêtements et carrelages, plafonds et lumière, menuiseries et mobilier sur mesure, peinture et détails de finition.</p>"),
+        ("split", "Pour qui", "<h2>Pour qui</h2><p>Une construction neuve à mener de bout en bout, une rénovation lourde, un bâtiment existant qu'on reprend depuis son état d'origine, ou un dossier dessiné ailleurs qu'il faut tenir sur le chantier.</p><h2>Ce que nous regardons d'abord</h2><p>L'état réel du point de départ : terrain nu, gros œuvre, ou bâtiment à reprendre. C'est lui qui décide de ce qui peut rester et de ce qui doit être refait.</p><p>Une finition réussie se joue sur des jonctions de deux millimètres.</p>",
          "salon-06.jpg", "Réalisé · photographie",
          "Le mur courbe éclairé en gorge derrière l'écran mural, horloge dorée à droite, sol en marbre", 1165, 874),
-        ("process", "Le déroulé", "Un devis par poste, puis un chantier tenu.", [
-            ("Visite et état des lieux", "Mesures, relevé de l'existant, points à reprendre."),
-            ("Devis détaillé", "Un poste par ouvrage, avec les matières."),
-            ("Planning et approvisionnement", "Ordre des métiers, livraisons, durées."),
-            ("Chantier coordonné", "Corps de métier pilotés et contrôlés."),
-            ("Réception", "Visite de réception, liste des points, reprises suivies."),
-        ]),
-        ("prose", "Ce que vous recevez",
-         "<ul><li>Un devis détaillé, un poste par ouvrage.</li><li>Un planning de chantier daté.</li><li>Le suivi des corps de métier et le contrôle des ouvrages.</li><li>Une visite de réception, avec la liste des points à reprendre.</li></ul>"),
-        ("notice", "L'exécution est réalisée par des corps de métier spécialisés, coordonnés et contrôlés par l'atelier. Le périmètre exact, ce que l'atelier fournit et ce que fournissent les entreprises, est écrit dans le devis."),
+        ("notice", "Les plans, les vues 3D et le coût estimé sont établis par l'atelier. L'exécution est réalisée par des corps de métier spécialisés, coordonnés et contrôlés par l'atelier. Le périmètre exact de chaque mission est écrit dans le devis."),
         CTA,
     ],
 )

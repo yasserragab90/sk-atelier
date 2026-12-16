@@ -142,8 +142,8 @@ strong{font-weight:500}
 .instagram-note a{color:var(--forest);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .instagram-note a:hover{color:var(--gold)}
 
-.lang{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.16em}
-.lang a{color:#6f6d63;padding:4px 2px}
+.lang{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.16em;flex:0 0 auto;white-space:nowrap}
+.lang a{color:#6f6d63;padding:4px 2px;white-space:nowrap}
 .lang a[aria-current="true"]{color:var(--forest);border-bottom:1px solid var(--gold)}
 .lang .sep{color:var(--stone)}
 

@@ -367,7 +367,7 @@ def extract_header(src, slug, lang):
     else:
         block = ('<a href="../%s.html" hreflang="fr">FR</a>\n        <span class="sep">/</span>\n'
                  '        <a href="../en/%s.html" hreflang="en">EN</a>\n        <span class="sep">/</span>\n'
-                 '        <a href="#" aria-current="true">ع</a>') % (slug, slug)
+                 '        <a href="#" aria-current="true">العربية</a>') % (slug, slug)
     header = re.sub(r'(<div class="lang"[^>]*>).*?(</div>)', lambda m: m.group(1) + "\n        " + block + "\n      " + m.group(2),
                     header, flags=re.S)
     return header

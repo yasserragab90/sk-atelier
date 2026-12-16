@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Client brief — SK ATELIER</title>
-<meta name="description" content="Describe your space in three minutes: photos, floor area, room and direction. You get a first direction drawn from the studio's own projects straight away. Your photos are not uploaded: they go out in your WhatsApp, at the last step.">
+<meta name="description" content="Describe your space in three minutes: photos, dimensions, room and direction. You get a first direction drawn from the studio's own projects straight away. Your photos are not uploaded: they go out in your WhatsApp, at the last step.">
 <meta name="theme-color" content="#1C3A2E">
 <link rel="canonical" href="https://yasserragab90.github.io/sk-atelier/en/brief.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Client brief — SK ATELIER">
-<meta property="og:description" content="Describe your space in three minutes: photos, floor area, room and direction. You get a first direction drawn from the studio's own projects straight away. Nothing is sent: it all happens in your browser.">
+<meta property="og:description" content="Describe your space in three minutes: photos, dimensions, room and direction. You get a first direction drawn from the studio's own projects straight away. Nothing is sent: it all happens in your browser.">
 <!-- URL ABSOLUES PROVISOIRES — base : https://yasserragab90.github.io/sk-atelier/
      Le site est servi depuis ce sous-dossier GitHub Pages.
      À REMPLACER le jour où le domaine réel arrive : og:url, og:image et ses
@@ -170,6 +170,28 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
   .bf-send-item{padding:18px 16px;gap:12px}
   .bf-send-body h3{font-size:18px}
 }
+/* ===== dimensions : longueur x largeur x hauteur sur une ligne, surface calculée ===== */
+.bf-dims{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:start;max-width:520px}
+.bf-dim{display:flex;flex-direction:column;gap:7px;min-width:0}
+.bf-dim .in{display:flex;align-items:baseline;gap:4px;background:var(--white);border:1px solid rgba(30,30,28,.22);padding:10px 9px}
+.bf-dim .in:focus-within{outline:2px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
+.bf-dim input{width:100%;min-width:0;border:0;background:transparent;font-family:var(--sans);font-size:16px;font-weight:300;color:var(--ink);padding:0;-webkit-appearance:none;appearance:none}
+.bf-dim input:focus{outline:none}
+.bf-dim .u{flex:0 0 auto;font-size:12px;color:rgba(30,30,28,.55)}
+.bf-dim .lbl{font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);line-height:1.35}
+.bf-dim .lbl em{font-style:normal;color:rgba(30,30,28,.5);letter-spacing:.04em}
+.bf-dim--opt .in{border-style:dashed}
+.bf-x{font-size:13px;color:rgba(30,30,28,.4);padding-top:13px}
+.bf-area-out{margin:12px 0 0;font-size:13.5px;color:var(--forest)}
+.bf-area-out b{font-weight:500}
+[lang="ar"] .bf-dim .lbl{font-family:var(--arabic);letter-spacing:0;font-size:11px}
+[lang="ar"] .bf-area-out{font-family:var(--arabic);font-size:12.5px}
+@media (max-width:520px){
+  .bf-dims{gap:5px}
+  .bf-dim .in{padding:9px 7px}
+  .bf-dim input{font-size:15px}
+  .bf-dim .lbl{font-size:9px;letter-spacing:.1em}
+}
 </style>
 </head>
 <body>
@@ -210,7 +232,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
     <div class="wrap">
       <p class="eyebrow">Client brief</p>
       <h1>Describe your space in three minutes.</h1>
-      <p class="lead">Up to five photos, the floor area, the room and the mood you are after. You get a first direction from our own projects straight away. Your photos are not uploaded: they go out in your WhatsApp, at the last step.</p>
+      <p class="lead">Up to five photos, the dimensions, the room and the mood you are after. You get a first direction from our own projects straight away. Your photos are not uploaded: they go out in your WhatsApp, at the last step.</p>
       <ol class="bf-stepper">
         <li data-step="1" aria-current="step"><span class="n">01</span><span>The place</span></li>
         <li data-step="2"><span class="n">02</span><span>First direction</span></li>
@@ -239,11 +261,24 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
             <p class="bf-tip">One photo per corner, the whole room, lights on, no filter.</p>
           </div>
           <div class="bf-field">
-            <label class="bf-label" for="bf-area">Floor area</label>
-            <div style="display:flex;align-items:center">
-              <input class="bf-input" id="bf-area" type="number" inputmode="decimal" min="4" max="3000" step="1" placeholder="e.g. 42">
-              <span class="bf-unit">m²</span>
+            <span class="bf-label">Room dimensions</span>
+            <div class="bf-dims">
+              <label class="bf-dim">
+                <span class="in"><input id="bf-len" type="number" inputmode="decimal" min="1" max="60" step="0.01" placeholder="4.20" aria-label="Length in metres"><span class="u">m</span></span>
+                <span class="lbl">Length</span>
+              </label>
+              <span class="bf-x" aria-hidden="true">×</span>
+              <label class="bf-dim">
+                <span class="in"><input id="bf-wid" type="number" inputmode="decimal" min="1" max="60" step="0.01" placeholder="3.50" aria-label="Width in metres"><span class="u">m</span></span>
+                <span class="lbl">Width</span>
+              </label>
+              <span class="bf-x" aria-hidden="true">×</span>
+              <label class="bf-dim bf-dim--opt">
+                <span class="in"><input id="bf-hgt" type="number" inputmode="decimal" min="2" max="6" step="0.01" placeholder="2.80" aria-label="Ceiling height in metres, optional"><span class="u">m</span></span>
+                <span class="lbl">Ceiling <em>(optional)</em></span>
+              </label>
             </div>
+            <p class="bf-area-out" id="bf-area-out" aria-live="polite">Floor area: —</p>
           </div>
           <div class="bf-field">
             <label class="bf-label" for="bf-room">Room type</label>
@@ -310,7 +345,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
         <p class="lead" style="margin-top:14px;font-size:16px">Two moves, in the same WhatsApp conversation: the written brief, then the photos. Nothing leaves until you press send.</p>
         <dl class="bf-summary">
           <div><dt>Room</dt><dd id="bf-s-room"></dd></div>
-          <div><dt>Floor area</dt><dd id="bf-s-area"></dd></div>
+          <div><dt>Dimensions</dt><dd id="bf-s-area"></dd></div>
           <div><dt>Use</dt><dd id="bf-s-usage"></dd></div>
           <div><dt>Direction</dt><dd id="bf-s-style"></dd></div>
           <div><dt>Photos</dt><dd id="bf-s-photos"></dd></div>
@@ -390,7 +425,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
   </div>
 </footer>
 <script>
-window.BF_T = {"sqm": "m²", "needPhoto": "Add at least one photo of the place.", "needArea": "Enter the floor area in square metres.", "needRoom": "Choose the room type.", "needUsage": "Say what the room is for.", "needStyle": "Choose a direction.", "maxPhotos": "Five photos at most. Remove one to add another.", "seeProject": "See the project", "removePhoto": "Remove photo", "waMessage": "Hello, here is my brief from the website: {room}, {area} m², {usage}, {style} direction. I am sending {photos} of the place just after this message.", "shareBtn": "Send my photos", "shareTitle": "SK ATELIER brief — photos", "shareDone": "Photos sent", "savePhoto": "Save photo"};
+window.BF_T = {"sqm": "m²", "needPhoto": "Add at least one photo of the place.", "needArea": "The floor area must be between 4 and 3,000 m².", "needRoom": "Choose the room type.", "needUsage": "Say what the room is for.", "needStyle": "Choose a direction.", "maxPhotos": "Five photos at most. Remove one to add another.", "seeProject": "See the project", "removePhoto": "Remove photo", "waMessage": "Hello, here is my brief from the website: {room}, {measure}, {usage}, {style} direction. I am sending {photos} of the place just after this message.", "shareBtn": "Send my photos", "shareTitle": "SK ATELIER brief — photos", "shareDone": "Photos sent", "savePhoto": "Save photo", "unitM": "m", "sep": ", ", "heightWord": "ceiling", "areaWord": "Floor area", "needDims": "Enter the length and the width in metres.", "needHeight": "The ceiling height must be between 2 and 6 metres."};
 window.BF_ITEMS = [{"img": "proj-sk-creativity-sm.jpg", "href": "projet-sk-creativity.html", "title": "SK Creativity — keep it simple", "why": "An arch and a stone wall give the living room depth without filling it up.", "labelText": "3D concept · not built", "rooms": ["salon"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-salon-nocturne-sm.jpg", "href": "projet-salon-nocturne.html", "title": "Night living room", "why": "Indirect light and long curtains do the work; everything else stays quiet.", "labelText": "3D concept · not built", "rooms": ["salon"], "styles": ["contemporain", "minimal"]}, {"img": "proj-loft-maamoura-1-sm.jpg", "href": "projet-loft-maamoura.html", "title": "Loft in Maamoura", "why": "Arches, marble and woodwork: the same room holds up by day and by night.", "labelText": "3D concept · not built", "rooms": ["salon", "hall"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-chambre-fille-sm.jpg", "href": "projet-chambre-fille.html", "title": "Girl's bedroom", "why": "An upholstered headboard and indirect light: a calm room that stays tidy.", "labelText": "3D concept · not built", "rooms": ["chambre"], "styles": ["intemporel", "minimal"]}, {"img": "proj-cuisine-luxueuse-sm.jpg", "href": "projet-cuisine-luxueuse.html", "title": "Luxury kitchen", "why": "The central island and marble columns set the kitchen apart from the rest of the room.", "labelText": "3D concept · not built", "rooms": ["cuisine"], "styles": ["contemporain", "intemporel"]}, {"img": "proj-hammam-oriental-sm.jpg", "href": "projet-hammam-oriental.html", "title": "Oriental hammam", "why": "Zellige, arches and warm light: the bath becomes the calmest room in the house.", "labelText": "3D concept · not built", "rooms": ["bain"], "styles": ["oriental", "intemporel"]}, {"img": "proj-hall-villa-sm.jpg", "href": "projet-hall-villa.html", "title": "Entrance hall of a two-storey villa", "why": "The suspended stair and the chandelier give the entrance its height.", "labelText": "3D concept · not built", "rooms": ["hall"], "styles": ["intemporel", "contemporain"]}, {"img": "concept-villa-sm.jpg", "href": "portfolio.html", "title": "Villa — entrance hall", "why": "Few materials, plenty of light: the entrance stays simple and welcoming.", "labelText": "3D concept · not built", "rooms": ["hall", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "proj-terrasse-grombalia-sm.jpg", "href": "projet-terrasse-grombalia.html", "title": "Villa terrace, Grombalia", "why": "The terrace is drawn like a room: seating, low light, an open view.", "labelText": "3D concept · not built", "rooms": ["terrasse"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-villa-tunis-1-sm.jpg", "href": "projet-villa-tunis.html", "title": "Villa in Tunis", "why": "Curves, terrace and pool: the outside extends the living room instead of being added to it.", "labelText": "3D concept · not built", "rooms": ["terrasse", "hall"], "styles": ["contemporain"]}, {"img": "concept-bureau-sm.jpg", "href": "portfolio.html", "title": "Offices — meeting room", "why": "A table, a light, nothing more: the meeting keeps the attention.", "labelText": "3D concept · not built", "rooms": ["bureau", "pro"], "styles": ["minimal", "contemporain"]}, {"img": "concept-restaurant-sm.jpg", "href": "portfolio.html", "title": "Restaurant & café", "why": "Banquettes and an arch toward the bar: a space that receives people without noise.", "labelText": "3D concept · not built", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}, {"img": "concept-clinique-sm.jpg", "href": "portfolio.html", "title": "Clinic — reception", "why": "A curved banquette and a stone console: the reception reassures first of all.", "labelText": "3D concept · not built", "rooms": ["pro", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "salon-02-sm.jpg", "href": "projet.html", "title": "Beauty salon, Béni Khiar", "why": "A delivered space photographed on site: you see the real result, not a rendering.", "labelText": "Built · photograph", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}];
 window.BF_ASSETS = "../";
 window.BF_WA = "21699578018";
@@ -483,8 +518,11 @@ window.BF_WA = "21699578018";
     var room = $('#bf-room').value;
     var usage = ($('input[name="bf-usage"]:checked') || {}).value || '';
     var style = ($('input[name="bf-style"]:checked') || {}).value || '';
-    var area = parseFloat($('#bf-area').value);
-    return { room: room, usage: usage, style: style, area: area };
+    var len = parseFloat($('#bf-len').value);
+    var wid = parseFloat($('#bf-wid').value);
+    var hgt = parseFloat($('#bf-hgt').value);
+    var area = (len > 0 && wid > 0) ? Math.round(len * wid * 10) / 10 : 0;
+    return { room: room, usage: usage, style: style, len: len, wid: wid, hgt: hgt, area: area };
   }
 
   function choose(v) {
@@ -512,6 +550,27 @@ window.BF_WA = "21699578018";
     return n + (n === 1 ? ' photo' : ' photos');
   }
 
+  function lang2() { return (document.documentElement.lang || 'fr').slice(0, 2); }
+  function fmt(n, dec) {
+    if (!isFinite(n)) { return ''; }
+    var p = Math.pow(10, dec === undefined ? 2 : dec);
+    var s = String(Math.round(n * p) / p);
+    if (lang2() === 'fr') { s = s.replace('.', ','); }
+    return s;
+  }
+  function measure(v) {
+    if (!v.area) { return ''; }
+    var s = fmt(v.len) + ' \u00d7 ' + fmt(v.wid) + ' ' + T.unitM + ' (' + fmt(v.area, 1) + ' ' + T.sqm + ')';
+    if (v.hgt) { s += T.sep + T.heightWord + ' ' + fmt(v.hgt) + ' ' + T.unitM; }
+    return s;
+  }
+  function drawArea() {
+    var out = $('#bf-area-out');
+    if (!out) { return; }
+    var v = picked();
+    out.innerHTML = T.areaWord + '\u00a0: ' + (v.area ? '<b>' + fmt(v.area, 1) + ' ' + T.sqm + '</b>' : '\u2014');
+  }
+
   function render(v) {
     var picks = choose(v);
     var list = $('#bf-results');
@@ -536,26 +595,35 @@ window.BF_WA = "21699578018";
     var usageText = usageEl ? usageEl.dataset.label : '';
     var styleText = styleEl ? styleEl.dataset.label : '';
     $('#bf-s-room').textContent = roomText;
-    $('#bf-s-area').textContent = v.area + ' ' + T.sqm;
+    $('#bf-s-area').textContent = measure(v);
     $('#bf-s-usage').textContent = usageText;
     $('#bf-s-style').textContent = styleText;
     $('#bf-s-photos').textContent = photos.length + ' / ' + MAX;
 
     var msg = T.waMessage
       .replace('{room}', roomText)
-      .replace('{area}', v.area)
+      .replace('{measure}', measure(v))
       .replace('{usage}', usageText)
       .replace('{style}', styleText)
       .replace('{photos}', photosText());
     $('#bf-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   }
 
+  ['#bf-len', '#bf-wid', '#bf-hgt'].forEach(function (s) {
+    var el = $(s);
+    if (el) { el.addEventListener('input', function () { drawArea(); clearErr(); }); }
+  });
+  drawArea();
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     clearErr();
     var v = picked();
     if (!photos.length) { showErr(T.needPhoto); return; }
-    if (!v.area || v.area < 4 || v.area > 3000) { showErr(T.needArea); return; }
+    if (!v.len || !v.wid) { showErr(T.needDims); return; }
+    if (v.len < 1 || v.len > 60 || v.wid < 1 || v.wid > 60) { showErr(T.needDims); return; }
+    if (v.area < 4 || v.area > 3000) { showErr(T.needArea); return; }
+    if (v.hgt && (v.hgt < 2 || v.hgt > 6)) { showErr(T.needHeight); return; }
     if (!v.room) { showErr(T.needRoom); return; }
     if (!v.usage) { showErr(T.needUsage); return; }
     if (!v.style) { showErr(T.needStyle); return; }

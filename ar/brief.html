@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بريف العميل — SK ATELIER</title>
-<meta name="description" content="صِف مساحتك في ثلاث دقائق: صور، المساحة، الغرفة والتوجّه. تستلم فوراً اتجاهاً أولياً مستمداً من مشاريع الأتيليه. صورك لا تُرفع إلى أي مكان: تنطلق في واتساب عند الخطوة الأخيرة.">
+<meta name="description" content="صِف مساحتك في ثلاث دقائق: صور، الأبعاد، الغرفة والتوجّه. تستلم فوراً اتجاهاً أولياً مستمداً من مشاريع الأتيليه. صورك لا تُرفع إلى أي مكان: تنطلق في واتساب عند الخطوة الأخيرة.">
 <meta name="theme-color" content="#1C3A2E">
 <link rel="canonical" href="https://yasserragab90.github.io/sk-atelier/ar/brief.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="بريف العميل — SK ATELIER">
-<meta property="og:description" content="صِف مساحتك في ثلاث دقائق: صور، المساحة، الغرفة والتوجّه. تستلم فوراً اتجاهاً أولياً مستمداً من مشاريع الأتيليه. لا يُرسل شيء، كل شيء يجري في متصفحك.">
+<meta property="og:description" content="صِف مساحتك في ثلاث دقائق: صور، الأبعاد، الغرفة والتوجّه. تستلم فوراً اتجاهاً أولياً مستمداً من مشاريع الأتيليه. لا يُرسل شيء، كل شيء يجري في متصفحك.">
 <!-- URL ABSOLUES PROVISOIRES — base : https://yasserragab90.github.io/sk-atelier/
      Le site est servi depuis ce sous-dossier GitHub Pages.
      À REMPLACER le jour où le domaine réel arrive : og:url, og:image et ses
@@ -170,6 +170,28 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
   .bf-send-item{padding:18px 16px;gap:12px}
   .bf-send-body h3{font-size:18px}
 }
+/* ===== dimensions : longueur x largeur x hauteur sur une ligne, surface calculée ===== */
+.bf-dims{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:start;max-width:520px}
+.bf-dim{display:flex;flex-direction:column;gap:7px;min-width:0}
+.bf-dim .in{display:flex;align-items:baseline;gap:4px;background:var(--white);border:1px solid rgba(30,30,28,.22);padding:10px 9px}
+.bf-dim .in:focus-within{outline:2px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
+.bf-dim input{width:100%;min-width:0;border:0;background:transparent;font-family:var(--sans);font-size:16px;font-weight:300;color:var(--ink);padding:0;-webkit-appearance:none;appearance:none}
+.bf-dim input:focus{outline:none}
+.bf-dim .u{flex:0 0 auto;font-size:12px;color:rgba(30,30,28,.55)}
+.bf-dim .lbl{font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);line-height:1.35}
+.bf-dim .lbl em{font-style:normal;color:rgba(30,30,28,.5);letter-spacing:.04em}
+.bf-dim--opt .in{border-style:dashed}
+.bf-x{font-size:13px;color:rgba(30,30,28,.4);padding-top:13px}
+.bf-area-out{margin:12px 0 0;font-size:13.5px;color:var(--forest)}
+.bf-area-out b{font-weight:500}
+[lang="ar"] .bf-dim .lbl{font-family:var(--arabic);letter-spacing:0;font-size:11px}
+[lang="ar"] .bf-area-out{font-family:var(--arabic);font-size:12.5px}
+@media (max-width:520px){
+  .bf-dims{gap:5px}
+  .bf-dim .in{padding:9px 7px}
+  .bf-dim input{font-size:15px}
+  .bf-dim .lbl{font-size:9px;letter-spacing:.1em}
+}
 </style>
 </head>
 <body>
@@ -210,7 +232,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
     <div class="wrap">
       <p class="eyebrow">بريف العميل</p>
       <h1>صِف مساحتك في ثلاث دقائق.</h1>
-      <p class="lead">حتى خمس صور، المساحة، نوع الغرفة والجوّ الذي تبحث عنه. تستلم فوراً اتجاهاً أولياً من مشاريعنا. صورك لا تُرفع إلى أي مكان: تنطلق في واتساب عند الخطوة الأخيرة.</p>
+      <p class="lead">حتى خمس صور، الأبعاد، نوع الغرفة والجوّ الذي تبحث عنه. تستلم فوراً اتجاهاً أولياً من مشاريعنا. صورك لا تُرفع إلى أي مكان: تنطلق في واتساب عند الخطوة الأخيرة.</p>
       <ol class="bf-stepper">
         <li data-step="1" aria-current="step"><span class="n">01</span><span>المكان</span></li>
         <li data-step="2"><span class="n">02</span><span>الاتجاه الأول</span></li>
@@ -239,11 +261,24 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
             <p class="bf-tip">صورة لكل زاوية، الغرفة كاملة، والضوء مضاء، بلا فلاتر.</p>
           </div>
           <div class="bf-field">
-            <label class="bf-label" for="bf-area">المساحة</label>
-            <div style="display:flex;align-items:center">
-              <input class="bf-input" id="bf-area" type="number" inputmode="decimal" min="4" max="3000" step="1" placeholder="مثال ٤٢">
-              <span class="bf-unit">م²</span>
+            <span class="bf-label">أبعاد الغرفة</span>
+            <div class="bf-dims">
+              <label class="bf-dim">
+                <span class="in"><input id="bf-len" type="number" inputmode="decimal" min="1" max="60" step="0.01" placeholder="4.20" aria-label="الطول بالمتر"><span class="u">m</span></span>
+                <span class="lbl">الطول</span>
+              </label>
+              <span class="bf-x" aria-hidden="true">×</span>
+              <label class="bf-dim">
+                <span class="in"><input id="bf-wid" type="number" inputmode="decimal" min="1" max="60" step="0.01" placeholder="3.50" aria-label="العرض بالمتر"><span class="u">m</span></span>
+                <span class="lbl">العرض</span>
+              </label>
+              <span class="bf-x" aria-hidden="true">×</span>
+              <label class="bf-dim bf-dim--opt">
+                <span class="in"><input id="bf-hgt" type="number" inputmode="decimal" min="2" max="6" step="0.01" placeholder="2.80" aria-label="الارتفاع حتى السقف بالمتر، اختياري"><span class="u">m</span></span>
+                <span class="lbl">الارتفاع <em>(اختياري)</em></span>
+              </label>
             </div>
+            <p class="bf-area-out" id="bf-area-out" aria-live="polite">المساحة: —</p>
           </div>
           <div class="bf-field">
             <label class="bf-label" for="bf-room">نوع الغرفة</label>
@@ -310,7 +345,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
         <p class="lead" style="margin-top:14px;font-size:16px">خطوتان في نفس محادثة واتساب: البريف المكتوب، ثم الصور. لا شيء يُرسل قبل أن تضغط إرسال.</p>
         <dl class="bf-summary">
           <div><dt>الغرفة</dt><dd id="bf-s-room"></dd></div>
-          <div><dt>المساحة</dt><dd id="bf-s-area"></dd></div>
+          <div><dt>الأبعاد</dt><dd id="bf-s-area"></dd></div>
           <div><dt>الاستعمال</dt><dd id="bf-s-usage"></dd></div>
           <div><dt>التوجّه</dt><dd id="bf-s-style"></dd></div>
           <div><dt>الصور</dt><dd id="bf-s-photos"></dd></div>
@@ -390,7 +425,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
   </div>
 </footer>
 <script>
-window.BF_T = {"sqm": "م²", "needPhoto": "أضف صورة واحدة على الأقل للمكان.", "needArea": "أدخل المساحة بالمتر المربع.", "needRoom": "اختر نوع الغرفة.", "needUsage": "قل لماذا الغرفة.", "needStyle": "اختر توجّهاً.", "maxPhotos": "خمس صور كحد أقصى. احذف صورة لتضيف أخرى.", "seeProject": "اطّلع على المشروع", "removePhoto": "احذف الصورة", "waMessage": "مرحباً، هذا بريفي من الموقع: {room}، {area} م²، {usage}، توجّه {style}. سأرسل صور المكان بعد هذه الرسالة مباشرة (العدد: {photos}).", "shareBtn": "أرسل صوري", "shareTitle": "بريف SK ATELIER — الصور", "shareDone": "تم إرسال الصور", "savePhoto": "احفظ الصورة"};
+window.BF_T = {"sqm": "م²", "needPhoto": "أضف صورة واحدة على الأقل للمكان.", "needArea": "يجب أن تكون المساحة بين 4 و3000 م².", "needRoom": "اختر نوع الغرفة.", "needUsage": "قل لماذا الغرفة.", "needStyle": "اختر توجّهاً.", "maxPhotos": "خمس صور كحد أقصى. احذف صورة لتضيف أخرى.", "seeProject": "اطّلع على المشروع", "removePhoto": "احذف الصورة", "waMessage": "مرحباً، هذا بريفي من الموقع: {room}، {measure}، {usage}، توجّه {style}. سأرسل صور المكان بعد هذه الرسالة مباشرة (العدد: {photos}).", "shareBtn": "أرسل صوري", "shareTitle": "بريف SK ATELIER — الصور", "shareDone": "تم إرسال الصور", "savePhoto": "احفظ الصورة", "unitM": "م", "sep": "، ", "heightWord": "الارتفاع", "areaWord": "المساحة", "needDims": "أدخل الطول والعرض بالمتر.", "needHeight": "يجب أن يكون الارتفاع بين 2 و6 أمتار."};
 window.BF_ITEMS = [{"img": "proj-sk-creativity-sm.jpg", "href": "projet-sk-creativity.html", "title": "SK Creativity — البساطة أولاً", "why": "قوس وجدار من الحجر يمنحان الصالون عمقاً دون ازدحام.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["salon"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-salon-nocturne-sm.jpg", "href": "projet-salon-nocturne.html", "title": "صالون ليلي", "why": "الإضاءة غير المباشرة والستائر الطويلة تقوم بالعمل، وما عداها يبقى هادئاً.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["salon"], "styles": ["contemporain", "minimal"]}, {"img": "proj-loft-maamoura-1-sm.jpg", "href": "projet-loft-maamoura.html", "title": "لوفت في المعمورة", "why": "أقواس ورخام وأخشاب: الغرفة نفسها متماسكة نهاراً وليلاً.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["salon", "hall"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-chambre-fille-sm.jpg", "href": "projet-chambre-fille.html", "title": "غرفة نوم", "why": "لوح سرير منجّد وإضاءة غير مباشرة: غرفة هادئة تبقى مرتبة.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["chambre"], "styles": ["intemporel", "minimal"]}, {"img": "proj-cuisine-luxueuse-sm.jpg", "href": "projet-cuisine-luxueuse.html", "title": "مطبخ فخم", "why": "الجزيرة المركزية وأعمدة الرخام تفصل المطبخ عن بقية الفضاء.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["cuisine"], "styles": ["contemporain", "intemporel"]}, {"img": "proj-hammam-oriental-sm.jpg", "href": "projet-hammam-oriental.html", "title": "حمّام شرقي", "why": "زليج وأقواس وإضاءة دافئة: يصبح الحمّام أهدأ مكان في المنزل.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["bain"], "styles": ["oriental", "intemporel"]}, {"img": "proj-hall-villa-sm.jpg", "href": "projet-hall-villa.html", "title": "مدخل فيلا بطابقين", "why": "السلّم المعلّق والثريا يمنحان المدخل ارتفاعه.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["hall"], "styles": ["intemporel", "contemporain"]}, {"img": "concept-villa-sm.jpg", "href": "portfolio.html", "title": "فيلا — مدخل", "why": "خامات قليلة وضوء كثير: يبقى المدخل بسيطاً ومرحّباً.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["hall", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "proj-terrasse-grombalia-sm.jpg", "href": "projet-terrasse-grombalia.html", "title": "تراس الفيلا، قرمبالية", "why": "يُرسم التراس كغرفة: جلسات وإضاءة منخفضة وإطلالة مفتوحة.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["terrasse"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-villa-tunis-1-sm.jpg", "href": "projet-villa-tunis.html", "title": "فيلا في تونس", "why": "انحناءات وتراس وحوض: الخارج يمدّ الصالون بدل أن يُضاف إليه.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["terrasse", "hall"], "styles": ["contemporain"]}, {"img": "concept-bureau-sm.jpg", "href": "portfolio.html", "title": "مكاتب — قاعة اجتماعات", "why": "طاولة وإضاءة ولا شيء آخر: يحتفظ الاجتماع بالانتباه.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["bureau", "pro"], "styles": ["minimal", "contemporain"]}, {"img": "concept-restaurant-sm.jpg", "href": "portfolio.html", "title": "مطعم ومقهى", "why": "مقاعد وأقواس نحو البار: فضاء يستقبل الناس بهدوء.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}, {"img": "concept-clinique-sm.jpg", "href": "portfolio.html", "title": "عيادة — استقبال", "why": "مقعد منحنٍ وطاولة من الحجر: الاستقبال يطمئن أولاً.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["pro", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "salon-02-sm.jpg", "href": "projet.html", "title": "صالون تجميل، بني خيار", "why": "فضاء منفّذ ومصوَّر في الموقع: ترى النتيجة الحقيقية لا صورة ثلاثية الأبعاد.", "labelText": "منفّذ · صورة فوتوغرافية", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}];
 window.BF_ASSETS = "../";
 window.BF_WA = "21699578018";
@@ -483,8 +518,11 @@ window.BF_WA = "21699578018";
     var room = $('#bf-room').value;
     var usage = ($('input[name="bf-usage"]:checked') || {}).value || '';
     var style = ($('input[name="bf-style"]:checked') || {}).value || '';
-    var area = parseFloat($('#bf-area').value);
-    return { room: room, usage: usage, style: style, area: area };
+    var len = parseFloat($('#bf-len').value);
+    var wid = parseFloat($('#bf-wid').value);
+    var hgt = parseFloat($('#bf-hgt').value);
+    var area = (len > 0 && wid > 0) ? Math.round(len * wid * 10) / 10 : 0;
+    return { room: room, usage: usage, style: style, len: len, wid: wid, hgt: hgt, area: area };
   }
 
   function choose(v) {
@@ -512,6 +550,27 @@ window.BF_WA = "21699578018";
     return n + (n === 1 ? ' photo' : ' photos');
   }
 
+  function lang2() { return (document.documentElement.lang || 'fr').slice(0, 2); }
+  function fmt(n, dec) {
+    if (!isFinite(n)) { return ''; }
+    var p = Math.pow(10, dec === undefined ? 2 : dec);
+    var s = String(Math.round(n * p) / p);
+    if (lang2() === 'fr') { s = s.replace('.', ','); }
+    return s;
+  }
+  function measure(v) {
+    if (!v.area) { return ''; }
+    var s = fmt(v.len) + ' \u00d7 ' + fmt(v.wid) + ' ' + T.unitM + ' (' + fmt(v.area, 1) + ' ' + T.sqm + ')';
+    if (v.hgt) { s += T.sep + T.heightWord + ' ' + fmt(v.hgt) + ' ' + T.unitM; }
+    return s;
+  }
+  function drawArea() {
+    var out = $('#bf-area-out');
+    if (!out) { return; }
+    var v = picked();
+    out.innerHTML = T.areaWord + '\u00a0: ' + (v.area ? '<b>' + fmt(v.area, 1) + ' ' + T.sqm + '</b>' : '\u2014');
+  }
+
   function render(v) {
     var picks = choose(v);
     var list = $('#bf-results');
@@ -536,26 +595,35 @@ window.BF_WA = "21699578018";
     var usageText = usageEl ? usageEl.dataset.label : '';
     var styleText = styleEl ? styleEl.dataset.label : '';
     $('#bf-s-room').textContent = roomText;
-    $('#bf-s-area').textContent = v.area + ' ' + T.sqm;
+    $('#bf-s-area').textContent = measure(v);
     $('#bf-s-usage').textContent = usageText;
     $('#bf-s-style').textContent = styleText;
     $('#bf-s-photos').textContent = photos.length + ' / ' + MAX;
 
     var msg = T.waMessage
       .replace('{room}', roomText)
-      .replace('{area}', v.area)
+      .replace('{measure}', measure(v))
       .replace('{usage}', usageText)
       .replace('{style}', styleText)
       .replace('{photos}', photosText());
     $('#bf-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   }
 
+  ['#bf-len', '#bf-wid', '#bf-hgt'].forEach(function (s) {
+    var el = $(s);
+    if (el) { el.addEventListener('input', function () { drawArea(); clearErr(); }); }
+  });
+  drawArea();
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     clearErr();
     var v = picked();
     if (!photos.length) { showErr(T.needPhoto); return; }
-    if (!v.area || v.area < 4 || v.area > 3000) { showErr(T.needArea); return; }
+    if (!v.len || !v.wid) { showErr(T.needDims); return; }
+    if (v.len < 1 || v.len > 60 || v.wid < 1 || v.wid > 60) { showErr(T.needDims); return; }
+    if (v.area < 4 || v.area > 3000) { showErr(T.needArea); return; }
+    if (v.hgt && (v.hgt < 2 || v.hgt > 6)) { showErr(T.needHeight); return; }
     if (!v.room) { showErr(T.needRoom); return; }
     if (!v.usage) { showErr(T.needUsage); return; }
     if (!v.style) { showErr(T.needStyle); return; }

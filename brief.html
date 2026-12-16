@@ -181,7 +181,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
 .bf-dim .lbl{font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);line-height:1.35}
 .bf-dim .lbl em{font-style:normal;color:rgba(30,30,28,.5);letter-spacing:.04em}
 .bf-dim--opt .in{border-style:dashed}
-.bf-x{font-size:13px;color:rgba(30,30,28,.4);padding-top:13px}
+.bf-x{font-size:14px;color:rgba(30,30,28,.5);padding-top:12px}
 .bf-area-out{margin:12px 0 0;font-size:13.5px;color:var(--forest)}
 .bf-area-out b{font-weight:500}
 [lang="ar"] .bf-dim .lbl{font-family:var(--arabic);letter-spacing:0;font-size:11px}
@@ -514,13 +514,18 @@ window.BF_WA = "21699578018";
   });
   drop.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) { addFiles(e.dataTransfer.files); } });
 
+  function numOf(sel) {
+    var el = $(sel);
+    if (!el) { return NaN; }
+    return parseFloat(String(el.value).replace(',', '.'));
+  }
   function picked() {
     var room = $('#bf-room').value;
     var usage = ($('input[name="bf-usage"]:checked') || {}).value || '';
     var style = ($('input[name="bf-style"]:checked') || {}).value || '';
-    var len = parseFloat($('#bf-len').value);
-    var wid = parseFloat($('#bf-wid').value);
-    var hgt = parseFloat($('#bf-hgt').value);
+    var len = numOf('#bf-len');
+    var wid = numOf('#bf-wid');
+    var hgt = numOf('#bf-hgt');
     var area = (len > 0 && wid > 0) ? Math.round(len * wid * 10) / 10 : 0;
     return { room: room, usage: usage, style: style, len: len, wid: wid, hgt: hgt, area: area };
   }

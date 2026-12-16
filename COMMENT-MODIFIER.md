@@ -11,11 +11,21 @@ Après chaque modification, la version en ligne se met à jour toute seule en un
 3. Corriger le texte entre les balises, sans toucher aux balises elles-mêmes (`<p>`, `<h2>`, `<strong>`…).
 4. Cliquer sur le bouton vert **Commit changes**.
 
-## Changer le nom du projet
+## Les pages projet et le portfolio sont fabriquées
 
-Le nom du projet livré (le salon de beauté) n'apparaît qu'à un seul endroit par langue :
-le grand titre de `projet.html` (français) et de `ar/projet.html` (arabe).
-Un commentaire juste au-dessus du titre le signale. Modifier cette ligne suffit.
+Les 14 pages projet, leurs versions anglaise et arabe, et les trois pages
+portfolio ne s'écrivent plus à la main : elles sont fabriquées par un programme
+à partir de `_data/projects.json`. Voir `BUILD.md`.
+
+- Pour changer le nom du projet livré (le salon de beauté), la ville, la date,
+  une légende de photo ou un texte : modifier l'entrée correspondante dans
+  `_data/projects.json`, puis relancer le build.
+- Ne pas corriger directement `projet.html`, `projet-*.html` ou `portfolio.html` :
+  la correction disparaîtrait au build suivant.
+- Les pages `services.html`, `processus.html` et `faq.html` viennent de
+  `_gen/c_fr.py`, `_gen/c_en.py` et `_gen/c_ar.py`.
+- `index.html`, `a-propos.html`, `contact.html` et `devis.html` restent écrites
+  à la main : c'est là que la modification au crayon reste la bonne méthode.
 
 ## Remplacer une image
 
@@ -27,8 +37,9 @@ Un commentaire juste au-dessus du titre le signale. Modifier cette ligne suffit.
 
 ## Règles à respecter
 
-- Chaque page existe en deux langues : la version française à la racine du dépôt,
-  la version arabe dans le dossier `ar/`. Une modification de texte doit être faite dans les deux.
+- Chaque page existe en trois langues : le français à la racine du dépôt,
+  l'anglais dans `en/`, l'arabe dans `ar/`. Une modification de texte doit être
+  faite dans les trois.
 - Ne pas renommer les fichiers, ne pas déplacer les dossiers, ne pas supprimer `assets/`.
 - Le téléphone, l'e-mail et le lien WhatsApp sont répétés dans chaque page : si l'un change,
   il faut le corriger partout (recherche du texte dans le dépôt).

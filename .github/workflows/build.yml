@@ -1,0 +1,70 @@
+name: Build et publication
+
+# Deux interrupteurs, à actionner seulement quand le passage à GitHub Actions
+# est décidé :
+#   1. dans Settings > Pages, choisir "GitHub Actions" comme source ;
+#   2. créer une variable de dépôt PAGES_DEPLOY = true (Settings > Secrets and
+#      variables > Actions > Variables).
+# Tant que la variable n'existe pas, le build tourne mais la publication est
+# sautée : la branche main continue d'être publiée comme aujourd'hui.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Construire le site
+        run: python3 _gen/build.py
+
+      - name: Vérifier que les pages du dépôt sont bien celles du build
+        continue-on-error: true
+        run: |
+          if git diff --quiet; then
+            echo "Les pages du dépôt correspondent au build."
+          else
+            echo "::warning::Le build produit des pages différentes de celles du dépôt : quelqu'un a modifié une page générée à la main, ou n'a pas relancé le build. Voir git diff."
+            git diff --stat
+          fi
+
+      - name: Préparer le dossier à publier
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '.git' --exclude '.github' --exclude '_site' \
+            --exclude '_gen' --exclude '_data' \
+            --exclude '*.md' \
+            ./ _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: vars.PAGES_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

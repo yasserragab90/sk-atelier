@@ -264,17 +264,17 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
             <span class="bf-label">أبعاد الغرفة</span>
             <div class="bf-dims">
               <label class="bf-dim">
-                <span class="in"><input id="bf-len" type="number" inputmode="decimal" min="1" max="60" step="0.01" placeholder="4.20" aria-label="الطول بالمتر"><span class="u">م</span></span>
+                <span class="in"><input id="bf-len" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="4.20" aria-label="الطول بالمتر"><span class="u">م</span></span>
                 <span class="lbl">الطول</span>
               </label>
               <span class="bf-x" aria-hidden="true">×</span>
               <label class="bf-dim">
-                <span class="in"><input id="bf-wid" type="number" inputmode="decimal" min="1" max="60" step="0.01" placeholder="3.50" aria-label="العرض بالمتر"><span class="u">م</span></span>
+                <span class="in"><input id="bf-wid" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="3.50" aria-label="العرض بالمتر"><span class="u">م</span></span>
                 <span class="lbl">العرض</span>
               </label>
               <span class="bf-x" aria-hidden="true">×</span>
               <label class="bf-dim bf-dim--opt">
-                <span class="in"><input id="bf-hgt" type="number" inputmode="decimal" min="2" max="6" step="0.01" placeholder="2.80" aria-label="الارتفاع حتى السقف بالمتر، اختياري"><span class="u">م</span></span>
+                <span class="in"><input id="bf-hgt" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="2.80" aria-label="الارتفاع حتى السقف بالمتر، اختياري"><span class="u">م</span></span>
                 <span class="lbl">الارتفاع <em>(اختياري)</em></span>
               </label>
             </div>
@@ -425,7 +425,7 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
   </div>
 </footer>
 <script>
-window.BF_T = {"sqm": "م²", "needPhoto": "أضف صورة واحدة على الأقل للمكان.", "needArea": "يجب أن تكون المساحة بين 4 و3000 م².", "needRoom": "اختر نوع الغرفة.", "needUsage": "قل لماذا الغرفة.", "needStyle": "اختر توجّهاً.", "maxPhotos": "خمس صور كحد أقصى. احذف صورة لتضيف أخرى.", "seeProject": "اطّلع على المشروع", "removePhoto": "احذف الصورة", "waMessage": "مرحباً، هذا بريفي من الموقع: {room}، {measure}، {usage}، توجّه {style}. سأرسل صور المكان بعد هذه الرسالة مباشرة (العدد: {photos}).", "shareBtn": "أرسل صوري", "shareTitle": "بريف SK ATELIER — الصور", "shareDone": "تم إرسال الصور", "savePhoto": "احفظ الصورة", "unitM": "م", "sep": "، ", "heightWord": "الارتفاع", "areaWord": "المساحة", "needDims": "أدخل الطول والعرض بالمتر.", "needHeight": "يجب أن يكون الارتفاع بين 2 و6 أمتار.", "areaSep": ": "};
+window.BF_T = {"sqm": "م²", "needPhoto": "أضف صورة واحدة على الأقل للمكان.", "needArea": "يجب أن تكون المساحة بين 4 و3000 م².", "needRoom": "اختر نوع الغرفة.", "needUsage": "اختر استعمال الغرفة: للسكن أو للاستقبال أو للعمل أو لاستقبال العملاء.", "needStyle": "اختر توجّهاً.", "maxPhotos": "خمس صور كحد أقصى. احذف صورة لتضيف أخرى.", "seeProject": "اطّلع على المشروع", "removePhoto": "احذف الصورة", "waMessage": "مرحباً، هذا بريفي من الموقع: {room}، {measure}، {usage}، توجّه {style}. سأرسل صور المكان بعد هذه الرسالة مباشرة (العدد: {photos}).", "shareBtn": "أرسل صوري", "shareTitle": "بريف SK ATELIER — الصور", "shareDone": "تم إرسال الصور", "savePhoto": "احفظ الصورة", "unitM": "م", "sep": "، ", "heightWord": "الارتفاع", "areaWord": "المساحة", "needDims": "أدخل الطول والعرض بالمتر.", "needHeight": "يجب أن يكون الارتفاع بين 2 و6 أمتار.", "areaSep": ": "};
 window.BF_ITEMS = [{"img": "proj-sk-creativity-sm.jpg", "href": "projet-sk-creativity.html", "title": "SK Creativity — البساطة أولاً", "why": "قوس وجدار من الحجر يمنحان الصالون عمقاً دون ازدحام.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["salon"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-salon-nocturne-sm.jpg", "href": "projet-salon-nocturne.html", "title": "صالون ليلي", "why": "الإضاءة غير المباشرة والستائر الطويلة تقوم بالعمل، وما عداها يبقى هادئاً.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["salon"], "styles": ["contemporain", "minimal"]}, {"img": "proj-loft-maamoura-1-sm.jpg", "href": "projet-loft-maamoura.html", "title": "لوفت في المعمورة", "why": "أقواس ورخام وأخشاب: الغرفة نفسها متماسكة نهاراً وليلاً.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["salon", "hall"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-chambre-fille-sm.jpg", "href": "projet-chambre-fille.html", "title": "غرفة نوم", "why": "لوح سرير منجّد وإضاءة غير مباشرة: غرفة هادئة تبقى مرتبة.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["chambre"], "styles": ["intemporel", "minimal"]}, {"img": "proj-cuisine-luxueuse-sm.jpg", "href": "projet-cuisine-luxueuse.html", "title": "مطبخ فخم", "why": "الجزيرة المركزية وأعمدة الرخام تفصل المطبخ عن بقية الفضاء.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["cuisine"], "styles": ["contemporain", "intemporel"]}, {"img": "proj-hammam-oriental-sm.jpg", "href": "projet-hammam-oriental.html", "title": "حمّام شرقي", "why": "زليج وأقواس وإضاءة دافئة: يصبح الحمّام أهدأ مكان في المنزل.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["bain"], "styles": ["oriental", "intemporel"]}, {"img": "proj-hall-villa-sm.jpg", "href": "projet-hall-villa.html", "title": "مدخل فيلا بطابقين", "why": "السلّم المعلّق والثريا يمنحان المدخل ارتفاعه.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["hall"], "styles": ["intemporel", "contemporain"]}, {"img": "concept-villa-sm.jpg", "href": "portfolio.html", "title": "فيلا — مدخل", "why": "خامات قليلة وضوء كثير: يبقى المدخل بسيطاً ومرحّباً.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["hall", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "proj-terrasse-grombalia-sm.jpg", "href": "projet-terrasse-grombalia.html", "title": "تراس الفيلا، قرمبالية", "why": "يُرسم التراس كغرفة: جلسات وإضاءة منخفضة وإطلالة مفتوحة.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["terrasse"], "styles": ["intemporel", "contemporain"]}, {"img": "proj-villa-tunis-1-sm.jpg", "href": "projet-villa-tunis.html", "title": "فيلا في تونس", "why": "انحناءات وتراس وحوض: الخارج يمدّ الصالون بدل أن يُضاف إليه.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["terrasse", "hall"], "styles": ["contemporain"]}, {"img": "concept-bureau-sm.jpg", "href": "portfolio.html", "title": "مكاتب — قاعة اجتماعات", "why": "طاولة وإضاءة ولا شيء آخر: يحتفظ الاجتماع بالانتباه.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["bureau", "pro"], "styles": ["minimal", "contemporain"]}, {"img": "concept-restaurant-sm.jpg", "href": "portfolio.html", "title": "مطعم ومقهى", "why": "مقاعد وأقواس نحو البار: فضاء يستقبل الناس بهدوء.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}, {"img": "concept-clinique-sm.jpg", "href": "portfolio.html", "title": "عيادة — استقبال", "why": "مقعد منحنٍ وطاولة من الحجر: الاستقبال يطمئن أولاً.", "labelText": "تصور ثلاثي الأبعاد · غير منفّذ", "rooms": ["pro", "bureau"], "styles": ["minimal", "contemporain"]}, {"img": "salon-02-sm.jpg", "href": "projet.html", "title": "صالون تجميل، بني خيار", "why": "فضاء منفّذ ومصوَّر في الموقع: ترى النتيجة الحقيقية لا صورة ثلاثية الأبعاد.", "labelText": "منفّذ · صورة فوتوغرافية", "rooms": ["pro"], "styles": ["contemporain", "intemporel"]}];
 window.BF_ASSETS = "../";
 window.BF_WA = "21699578018";
@@ -517,7 +517,9 @@ window.BF_WA = "21699578018";
   function numOf(sel) {
     var el = $(sel);
     if (!el) { return NaN; }
-    return parseFloat(String(el.value).replace(',', '.'));
+    var raw = String(el.value).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.');
+    if (!/^\d+(\.\d+)?$/.test(raw)) { return NaN; }
+    return parseFloat(raw);
   }
   function picked() {
     var room = $('#bf-room').value;

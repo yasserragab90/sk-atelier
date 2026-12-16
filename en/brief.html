@@ -264,17 +264,17 @@ body[data-step="2"] .bf-panel,body[data-step="3"] .bf-panel{padding-top:clamp(24
             <span class="bf-label">Room dimensions</span>
             <div class="bf-dims">
               <label class="bf-dim">
-                <span class="in"><input id="bf-len" type="number" inputmode="decimal" min="1" max="60" step="0.01" placeholder="4.20" aria-label="Length in metres"><span class="u">m</span></span>
+                <span class="in"><input id="bf-len" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="4.20" aria-label="Length in metres"><span class="u">m</span></span>
                 <span class="lbl">Length</span>
               </label>
               <span class="bf-x" aria-hidden="true">×</span>
               <label class="bf-dim">
-                <span class="in"><input id="bf-wid" type="number" inputmode="decimal" min="1" max="60" step="0.01" placeholder="3.50" aria-label="Width in metres"><span class="u">m</span></span>
+                <span class="in"><input id="bf-wid" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="3.50" aria-label="Width in metres"><span class="u">m</span></span>
                 <span class="lbl">Width</span>
               </label>
               <span class="bf-x" aria-hidden="true">×</span>
               <label class="bf-dim bf-dim--opt">
-                <span class="in"><input id="bf-hgt" type="number" inputmode="decimal" min="2" max="6" step="0.01" placeholder="2.80" aria-label="Ceiling height in metres, optional"><span class="u">m</span></span>
+                <span class="in"><input id="bf-hgt" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="2.80" aria-label="Ceiling height in metres, optional"><span class="u">m</span></span>
                 <span class="lbl">Ceiling <em>(optional)</em></span>
               </label>
             </div>
@@ -517,7 +517,9 @@ window.BF_WA = "21699578018";
   function numOf(sel) {
     var el = $(sel);
     if (!el) { return NaN; }
-    return parseFloat(String(el.value).replace(',', '.'));
+    var raw = String(el.value).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.');
+    if (!/^\d+(\.\d+)?$/.test(raw)) { return NaN; }
+    return parseFloat(raw);
   }
   function picked() {
     var room = $('#bf-room').value;

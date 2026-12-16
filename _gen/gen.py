@@ -4,7 +4,7 @@ la page 404, les sitemaps par langue, et applique les corrections techniques
 (canonical, hreflang complet, liens de pied de page) aux pages existantes."""
 import os, re, json, importlib.util, datetime, io
 
-ROOT = "/tmp/build"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://yasserragab90.github.io/sk-atelier/"
 TODAY = "2026-12-16"
 
@@ -442,7 +442,10 @@ def build_404():
 
 # ---------------------------------------------------------------- 6. sitemaps
 def build_sitemaps():
-    pages = [f for f in sorted(os.listdir(ROOT)) if f.endswith(".html") and f not in ("404.html", "brief.html")]
+    # brief.html et reply-kit.html sont des pages de travail, pas des pages
+    # publiques : elles restent hors du plan du site
+    pages = [f for f in sorted(os.listdir(ROOT))
+             if f.endswith(".html") and f not in ("404.html", "brief.html", "reply-kit.html")]
     def entry(slug, lang):
         d = LANGS[lang]["dir"]
         lines = ['  <url>', '    <loc>%s%s%s</loc>' % (BASE, d, slug), '    <lastmod>%s</lastmod>' % TODAY]

@@ -189,7 +189,7 @@ def render_prose(p):
             out.append('        <blockquote class="quote">%s%s</blockquote>' % (frag(b["quote"]), cite))
     return "\n".join(out)
 
-def render_aside(p):
+def render_aside(p, lang):
     out = []
     for b in p["aside"]:
         if "eyebrow" in b:
@@ -198,6 +198,11 @@ def render_aside(p):
         elif "note" in b:
             st = (' style="%s"' % b["style"]) if b.get("style") else ""
             out.append('        <p class="small"%s>%s</p>' % (st, frag(b["note"])))
+        elif "doc" in b:
+            L = LANGS[lang]
+            d = b["doc"]
+            out.append('        <p class="small"><a href="%s%s" target="_blank" rel="noopener noreferrer">%s</a></p>'
+                       % (L["prefix"], d["href"], txt(d["label"])))
         elif "process" in b:
             pr = b["process"]
             st = (' style="%s"' % pr["style"]) if pr.get("style") else ""
@@ -231,7 +236,7 @@ def render_project(proj, lang, data):
         hero.append('    <p class="notice" style="margin-top:clamp(24px,3vw,36px)">%s</p>' % txt(p["notice"]))
     hero += ['    <div class="split" style="margin-top:clamp(36px,4vw,60px)">',
              '      <div class="prose">', render_prose(p), '      </div>',
-             '      <div>', render_aside(p), '      </div>',
+             '      <div>', render_aside(p, lang), '      </div>',
              '    </div>',
              '  </div>\n</section>']
     parts.append("\n".join(hero))

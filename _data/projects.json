@@ -613,6 +613,12 @@
        "note": "Images transmises par l'atelier le 16 décembre 2026."
       },
       {
+       "doc": {
+        "href": "assets/pdf/plan-rdc-immeuble-beni-khiar.pdf",
+        "label": "Le plan du rez-de-chaussée est disponible : ouvrir le PDF (3,1 Mo)"
+       }
+      },
+      {
        "eyebrow": "À retenir",
        "style": "margin-top:clamp(30px,3.5vw,44px)"
       },
@@ -724,6 +730,12 @@
        "note": "Images sent by the studio on 16 December 2026."
       },
       {
+       "doc": {
+        "href": "assets/pdf/plan-rdc-immeuble-beni-khiar.pdf",
+        "label": "The ground-floor plan is available: open the PDF (3.1 MB)"
+       }
+      },
+      {
        "eyebrow": "Note",
        "style": "margin-top:clamp(30px,3.5vw,44px)"
       },
@@ -833,6 +845,12 @@
       },
       {
        "note": "صور أرسلتها الورشة في 16 ديسمبر 2026."
+      },
+      {
+       "doc": {
+        "href": "assets/pdf/plan-rdc-immeuble-beni-khiar.pdf",
+        "label": "مخطط الطابق الأرضي متوفر: افتح ملف PDF ‏(3.1 ميغابايت)"
+       }
       },
       {
        "eyebrow": "للتذكير",

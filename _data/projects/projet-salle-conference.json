@@ -1,0 +1,443 @@
+{
+ "order": 5,
+ "slug": "projet-salle-conference",
+ "card": {
+  "img": "assets/img/proj-salle-conference-1-sm.jpg",
+  "w": 800,
+  "h": 450,
+  "cats": [
+   "interieur",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "Salle de conférence",
+   "en": "Conference room",
+   "ar": "قاعة مؤتمرات"
+  },
+  "text": {
+   "fr": "La salle de conférence de l'école : tables rondes, estrade et écran.",
+   "en": "The school's conference room: round tables, a stage and a screen.",
+   "ar": "قاعة مؤتمرات المدرسة: طاولات مستديرة ومنصة وشاشة."
+  },
+  "alt": {
+   "fr": "Salle de conférence dressée : tables rondes nappées de bleu nuit, chaises blanches et roses blanches",
+   "en": "The conference room laid out: round tables in navy cloth, white chairs and white roses",
+   "ar": "قاعة المؤتمرات مجهّزة: طاولات مستديرة بأغطية كحلية وكراسي بيضاء وورود بيضاء"
+  }
+ },
+ "pages": {
+  "fr": {
+   "title": "Salle de conférence : aménagement et visualisation 3D | SK ATELIER",
+   "desc": "Visualisation 3D de la salle de conférence de l'école de commerce : tables rondes, estrade et écran. Concept de l'atelier SK ATELIER.",
+   "eyebrow": "Concept 3D · envoyé par l'atelier",
+   "h1": "Salle de conférence",
+   "lead": "La salle de conférence de l'école de commerce : tables rondes, estrade et écran, prêts pour recevoir.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Lieu",
+     "v": "École de commerce AFH, Nabeul"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Reçu",
+     "v": "16 décembre 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-salle-conference-1.jpg",
+    "alt": "Salle de conférence dressée : tables rondes nappées de bleu nuit, chaises blanches et roses blanches",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montrent les images",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "La salle est dressée pour recevoir : tables rondes nappées de bleu nuit, chaises blanches et chaises à motif, bouquets de roses blanches et verrerie cuivrée."
+    },
+    {
+     "type": "p",
+     "p": "Les murs alternent panneaux de bois éclairés en gorge, tentures claires et grandes toiles. Le plafond blanc porte des lignes de lumière froide ; au fond, un écran et une estrade."
+    },
+    {
+     "type": "p",
+     "p": "C'est la salle de conférence de l'école de commerce."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images transmises par l'atelier le 16 décembre 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-salle-conference-2.jpg",
+      "alt": "La salle de conférence vers l'écran et l'estrade, panneaux de bois éclairés en gorge",
+      "w": 1600,
+      "h": 900,
+      "label": "Concept 3D · non réalisé",
+      "title": "Vers l'écran et l'estrade"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-ecole-commerce-afh.html",
+      "img": "assets/img/proj-ecole-commerce-afh-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "Concept 3D",
+      "title": "Extension de l'école de commerce, AFH Nabeul",
+      "text": "L'extension de l'école : bâtiment blanc, terrasse plantée et terrain de sport.",
+      "alt": "Extension de l'école de commerce vue de haut : volume blanc, terrasse plantée, portique d'entrée et terrain de sport rouge"
+     },
+     {
+      "href": "projet-salle-polyvalente.html",
+      "img": "assets/img/proj-salle-polyvalente-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "Concept 3D",
+      "title": "Salle polyvalente",
+      "text": "Une salle polyvalente : postes de travail, salle de réunion et coin détente.",
+      "alt": "Salle polyvalente : poste de travail courbe, plafond bleu portant un rideau de feuillage et cloisons vitrées"
+     },
+     {
+      "href": "projet-complexe-el-wafa.html",
+      "img": "assets/img/proj-complexe-el-wafa-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "Concept 3D",
+      "title": "Complexe résidentiel à El Wafa, Nabeul",
+      "text": "Un complexe à El Wafa : commerces en bas, logements au-dessus, balcons plantés.",
+      "alt": "Complexe résidentiel à El Wafa : volumes blancs sur soubassement de pierre, balcons plantés et entrée en double hauteur"
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "nav_current": null,
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "Conference room: layout and 3D visualisation | SK ATELIER",
+   "desc": "3D visualisation of the business school's conference room: round tables, a stage and a screen. A concept by the studio SK ATELIER.",
+   "eyebrow": "3D concept · sent by the studio",
+   "h1": "Conference room",
+   "lead": "The business school's conference room: round tables, a stage and a screen, ready to receive.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Location",
+     "v": "AFH business school, Nabeul"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Received",
+     "v": "16 December 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-salle-conference-1.jpg",
+    "alt": "The conference room laid out: round tables in navy cloth, white chairs and white roses",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the images show",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "The room is laid out to receive: round tables in navy cloth, white chairs and patterned chairs, bunches of white roses and copper-toned glassware."
+    },
+    {
+     "type": "p",
+     "p": "The walls alternate backlit wood panels, pale hangings and large canvases. The white ceiling carries lines of cool light; at the far end, a screen and a stage."
+    },
+    {
+     "type": "p",
+     "p": "This is the business school's conference room."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or delivery date is announced for this project."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images sent by the studio on 16 December 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-salle-conference-2.jpg",
+      "alt": "The conference room towards the screen and the stage, with backlit wood panels",
+      "w": 1600,
+      "h": 900,
+      "label": "3D concept · not built",
+      "title": "Towards the screen and the stage"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-ecole-commerce-afh.html",
+      "img": "assets/img/proj-ecole-commerce-afh-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "3D concept",
+      "title": "Business school extension, AFH Nabeul",
+      "text": "The school extension: a white building, a planted terrace and a sports court.",
+      "alt": "The business school extension seen from above: white volume, planted terrace, entrance portico and a red sports court"
+     },
+     {
+      "href": "projet-salle-polyvalente.html",
+      "img": "assets/img/proj-salle-polyvalente-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "3D concept",
+      "title": "Multipurpose hall",
+      "text": "A multipurpose hall: workstations, a meeting room and a lounge corner.",
+      "alt": "Multipurpose hall: a curved workstation, a blue ceiling under a curtain of foliage and glass partitions"
+     },
+     {
+      "href": "projet-complexe-el-wafa.html",
+      "img": "assets/img/proj-complexe-el-wafa-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "3D concept",
+      "title": "Residential complex in El Wafa, Nabeul",
+      "text": "A complex in El Wafa: shops below, housing above, planted balconies.",
+      "alt": "Residential complex in El Wafa: white volumes on a stone base, planted balconies and a double-height entrance"
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "nav_current": null,
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "قاعة مؤتمرات: تهيئة وتصور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لقاعة مؤتمرات مدرسة إدارة الأعمال: طاولات مستديرة ومنصة وشاشة. تصور من الورشة SK ATELIER.",
+   "eyebrow": "تصور ثلاثي الأبعاد · مُرسل من الورشة",
+   "h1": "قاعة مؤتمرات",
+   "lead": "قاعة مؤتمرات مدرسة إدارة الأعمال: طاولات مستديرة ومنصة وشاشة، جاهزة للاستقبال.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "المكان",
+     "v": "مدرسة إدارة الأعمال <span class=\"ltr\">AFH</span>، نابل"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "الاستلام",
+     "v": "16 ديسمبر 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-salle-conference-1.jpg",
+    "alt": "قاعة المؤتمرات مجهّزة: طاولات مستديرة بأغطية كحلية وكراسي بيضاء وورود بيضاء",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصور",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "القاعة مجهّزة للاستقبال: طاولات مستديرة بأغطية كحلية، وكراسي بيضاء وأخرى بنقش، وباقات ورد أبيض وزجاج نحاسي اللون."
+    },
+    {
+     "type": "p",
+     "p": "تتناوب الجدران ألواح خشبية مضاءة من الأعلى وأقمشة فاتحة ولوحات كبيرة. السقف الأبيض يحمل خطوط ضوء بارد؛ وفي الصدر شاشة ومنصة."
+    },
+    {
+     "type": "p",
+     "p": "هذه قاعة مؤتمرات مدرسة إدارة الأعمال."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما تم التحقق منه: لا مساحة ولا ميزانية ولا موعد تسليم يُعلن عن هذا المشروع."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "المصدر"
+    },
+    {
+     "type": "note",
+     "note": "صور أرسلتها الورشة في 16 ديسمبر 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-salle-conference-2.jpg",
+      "alt": "قاعة المؤتمرات باتجاه الشاشة والمنصة، مع ألواح خشبية مضاءة",
+      "w": 1600,
+      "h": 900,
+      "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+      "title": "باتجاه الشاشة والمنصة"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-ecole-commerce-afh.html",
+      "img": "assets/img/proj-ecole-commerce-afh-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "توسعة مدرسة إدارة الأعمال، <span class=\"ltr\">AFH</span> نابل",
+      "text": "توسعة المدرسة: مبنى أبيض وتراس مشجّر وملعب.",
+      "alt": "توسعة مدرسة إدارة الأعمال من الأعلى: كتلة بيضاء وتراس مشجّر ورواق للدخول وملعب رياضي أحمر"
+     },
+     {
+      "href": "projet-salle-polyvalente.html",
+      "img": "assets/img/proj-salle-polyvalente-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "قاعة متعددة الاستخدامات",
+      "text": "قاعة متعددة الاستخدامات: مساحات عمل وقاعة اجتماعات وركن استراحة.",
+      "alt": "قاعة متعددة الاستخدامات: مكتب منحنٍ وسقف أزرق يحمل ستارة من الأوراق وقواطع زجاجية"
+     },
+     {
+      "href": "projet-complexe-el-wafa.html",
+      "img": "assets/img/proj-complexe-el-wafa-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "مجمع سكني في الوفاء، نابل",
+      "text": "مجمع في الوفاء: محلات في الأسفل وسكن في الأعلى وشرفات مشجّرة.",
+      "alt": "مجمع سكني في الوفاء: كتل بيضاء على قاعدة من الحجر، وشرفات مشجّرة ومدخل بارتفاع طابقين"
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "nav_current": null,
+   "cta_variant": "a"
+  }
+ }
+}

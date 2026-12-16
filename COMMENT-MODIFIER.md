@@ -13,13 +13,14 @@ Après chaque modification, la version en ligne se met à jour toute seule en un
 
 ## Les pages projet et le portfolio sont fabriquées
 
-Les 14 pages projet, leurs versions anglaise et arabe, et les trois pages
+Les 57 pages projet, leurs versions anglaise et arabe, et les trois pages
 portfolio ne s'écrivent plus à la main : elles sont fabriquées par un programme
-à partir de `_data/projects.json`. Voir `BUILD.md`.
+à partir de `_data/`. Voir `BUILD.md`.
 
-- Pour changer le nom du projet livré (le salon de beauté), la ville, la date,
-  une légende de photo ou un texte : modifier l'entrée correspondante dans
-  `_data/projects.json`, puis relancer le build.
+- Pour changer un projet, une légende de photo ou un texte : passer par
+  l'éditeur, `https://yasserragab90.github.io/sk-atelier/admin/` (mode d'emploi
+  dans `admin/README.md`). À la main, c'est le fichier du projet dans
+  `_data/projects/`, puis relancer le build.
 - Ne pas corriger directement `projet.html`, `projet-*.html` ou `portfolio.html` :
   la correction disparaîtrait au build suivant.
 - Les pages `services.html`, `processus.html` et `faq.html` viennent de

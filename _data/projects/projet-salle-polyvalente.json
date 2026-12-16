@@ -1,0 +1,455 @@
+{
+ "order": 4,
+ "slug": "projet-salle-polyvalente",
+ "card": {
+  "img": "assets/img/proj-salle-polyvalente-1-sm.jpg",
+  "w": 800,
+  "h": 450,
+  "cats": [
+   "interieur",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "Salle polyvalente",
+   "en": "Multipurpose hall",
+   "ar": "قاعة متعددة الاستخدامات"
+  },
+  "text": {
+   "fr": "Une salle polyvalente : postes de travail, salle de réunion et coin détente.",
+   "en": "A multipurpose hall: workstations, a meeting room and a lounge corner.",
+   "ar": "قاعة متعددة الاستخدامات: مساحات عمل وقاعة اجتماعات وركن استراحة."
+  },
+  "alt": {
+   "fr": "Salle polyvalente : poste de travail courbe, plafond bleu portant un rideau de feuillage et cloisons vitrées",
+   "en": "Multipurpose hall: a curved workstation, a blue ceiling under a curtain of foliage and glass partitions",
+   "ar": "قاعة متعددة الاستخدامات: مكتب منحنٍ وسقف أزرق يحمل ستارة من الأوراق وقواطع زجاجية"
+  }
+ },
+ "pages": {
+  "fr": {
+   "title": "Salle polyvalente : aménagement et visualisation 3D | SK ATELIER",
+   "desc": "Visualisation 3D d'une salle polyvalente : postes de travail, salle de réunion et coin détente. Concept de l'atelier SK ATELIER.",
+   "eyebrow": "Concept 3D · envoyé par l'atelier",
+   "h1": "Salle polyvalente",
+   "lead": "Une salle polyvalente : des postes de travail, une salle de réunion et un coin détente dans un même volume.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Reçu",
+     "v": "16 décembre 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-salle-polyvalente-1.jpg",
+    "alt": "Salle polyvalente : poste de travail courbe, plafond bleu portant un rideau de feuillage et cloisons vitrées",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montrent les images",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "La salle se partage entre un poste de travail courbe, une salle de réunion fermée et un coin détente. Le sol en pierre traversant et les cloisons vitrées laissent lire les trois usages d'un seul regard."
+    },
+    {
+     "type": "p",
+     "p": "Le plafond bleu de l'espace de travail porte un rideau de feuillage ; ailleurs, les luminaires ronds et les spots noirs font le reste. Le bois du comptoir et de la porte réchauffe l'ensemble."
+    },
+    {
+     "type": "p",
+     "p": "Les images montrent les postes de travail, la salle de réunion et le coin détente."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images transmises par l'atelier le 16 décembre 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-salle-polyvalente-2.jpg",
+      "alt": "La salle de réunion : table en bois clair, écran mural, bibliothèque orange et comptoir le long des fenêtres",
+      "w": 1600,
+      "h": 900,
+      "label": "Concept 3D · non réalisé",
+      "title": "La salle de réunion"
+     },
+     {
+      "img": "assets/img/proj-salle-polyvalente-3.jpg",
+      "alt": "Le coin détente : quatre poufs sur un tapis rayé, face aux postes de travail",
+      "w": 1600,
+      "h": 900,
+      "label": "Concept 3D · non réalisé",
+      "title": "Le coin détente"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-salle-conference.html",
+      "img": "assets/img/proj-salle-conference-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "Concept 3D",
+      "title": "Salle de conférence",
+      "text": "La salle de conférence de l'école : tables rondes, estrade et écran.",
+      "alt": "Salle de conférence dressée : tables rondes nappées de bleu nuit, chaises blanches et roses blanches"
+     },
+     {
+      "href": "projet-ecole-commerce-afh.html",
+      "img": "assets/img/proj-ecole-commerce-afh-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "Concept 3D",
+      "title": "Extension de l'école de commerce, AFH Nabeul",
+      "text": "L'extension de l'école : bâtiment blanc, terrasse plantée et terrain de sport.",
+      "alt": "Extension de l'école de commerce vue de haut : volume blanc, terrasse plantée, portique d'entrée et terrain de sport rouge"
+     },
+     {
+      "href": "projet-hall-villa.html",
+      "img": "assets/img/proj-hall-villa-sm.jpg",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Hall d'accueil d'une villa en R+1",
+      "text": "Le hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre au centre.",
+      "alt": "Le hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre au centre."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "nav_current": null,
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "Multipurpose hall: layout and 3D visualisation | SK ATELIER",
+   "desc": "3D visualisation of a multipurpose hall: workstations, a meeting room and a lounge corner. A concept by the studio SK ATELIER.",
+   "eyebrow": "3D concept · sent by the studio",
+   "h1": "Multipurpose hall",
+   "lead": "A multipurpose hall: workstations, a meeting room and a lounge corner in one volume.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Received",
+     "v": "16 December 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-salle-polyvalente-1.jpg",
+    "alt": "Multipurpose hall: a curved workstation, a blue ceiling under a curtain of foliage and glass partitions",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the images show",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "The hall divides between a curved workstation, a closed meeting room and a lounge corner. The stone floor runs through, and the glass partitions let the three uses be read at a glance."
+    },
+    {
+     "type": "p",
+     "p": "The blue ceiling over the work area carries a curtain of foliage; elsewhere round fittings and black spots do the rest. The wood of the counter and the door warms the whole."
+    },
+    {
+     "type": "p",
+     "p": "The images show the workstations, the meeting room and the lounge corner."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or delivery date is announced for this project."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images sent by the studio on 16 December 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-salle-polyvalente-2.jpg",
+      "alt": "The meeting room: pale wood table, wall screen, orange shelving and a counter along the windows",
+      "w": 1600,
+      "h": 900,
+      "label": "3D concept · not built",
+      "title": "The meeting room"
+     },
+     {
+      "img": "assets/img/proj-salle-polyvalente-3.jpg",
+      "alt": "The lounge corner: four bean bags on a striped rug, facing the workstations",
+      "w": 1600,
+      "h": 900,
+      "label": "3D concept · not built",
+      "title": "The lounge corner"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-salle-conference.html",
+      "img": "assets/img/proj-salle-conference-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "3D concept",
+      "title": "Conference room",
+      "text": "The school's conference room: round tables, a stage and a screen.",
+      "alt": "The conference room laid out: round tables in navy cloth, white chairs and white roses"
+     },
+     {
+      "href": "projet-ecole-commerce-afh.html",
+      "img": "assets/img/proj-ecole-commerce-afh-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "3D concept",
+      "title": "Business school extension, AFH Nabeul",
+      "text": "The school extension: a white building, a planted terrace and a sports court.",
+      "alt": "The business school extension seen from above: white volume, planted terrace, entrance portico and a red sports court"
+     },
+     {
+      "href": "projet-hall-villa.html",
+      "img": "assets/img/proj-hall-villa-sm.jpg",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Entrance hall of a two-storey villa",
+      "text": "The hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre.",
+      "alt": "The hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "nav_current": null,
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "قاعة متعددة الاستخدامات: تهيئة وتصور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لقاعة متعددة الاستخدامات: مساحات عمل وقاعة اجتماعات وركن استراحة. تصور من الورشة SK ATELIER.",
+   "eyebrow": "تصور ثلاثي الأبعاد · مُرسل من الورشة",
+   "h1": "قاعة متعددة الاستخدامات",
+   "lead": "قاعة متعددة الاستخدامات: مساحات عمل وقاعة اجتماعات وركن استراحة في فضاء واحد.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "الاستلام",
+     "v": "16 ديسمبر 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-salle-polyvalente-1.jpg",
+    "alt": "قاعة متعددة الاستخدامات: مكتب منحنٍ وسقف أزرق يحمل ستارة من الأوراق وقواطع زجاجية",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصور",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "تنقسم القاعة بين مكتب عمل منحنٍ وقاعة اجتماعات مغلقة وركن استراحة. الأرضية الحجرية الممتدة والقواطع الزجاجية تتيح قراءة الاستخدامات الثلاثة بنظرة واحدة."
+    },
+    {
+     "type": "p",
+     "p": "السقف الأزرق فوق مساحة العمل يحمل ستارة من الأوراق؛ وفي بقية الفضاء تقوم الوحدات المستديرة والكشافات السوداء بالمهمة. خشب المنضدة والباب يدفئ المجموع."
+    },
+    {
+     "type": "p",
+     "p": "تُظهر الصور مساحات العمل وقاعة الاجتماعات وركن الاستراحة."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما تم التحقق منه: لا مساحة ولا ميزانية ولا موعد تسليم يُعلن عن هذا المشروع."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "المصدر"
+    },
+    {
+     "type": "note",
+     "note": "صور أرسلتها الورشة في 16 ديسمبر 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-salle-polyvalente-2.jpg",
+      "alt": "قاعة الاجتماعات: طاولة من الخشب الفاتح وشاشة على الحائط ورفوف برتقالية ومنضدة على طول النوافذ",
+      "w": 1600,
+      "h": 900,
+      "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+      "title": "قاعة الاجتماعات"
+     },
+     {
+      "img": "assets/img/proj-salle-polyvalente-3.jpg",
+      "alt": "ركن الاستراحة: أربع مساند على سجادة مخططة، مقابل مساحات العمل",
+      "w": 1600,
+      "h": 900,
+      "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+      "title": "ركن الاستراحة"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-salle-conference.html",
+      "img": "assets/img/proj-salle-conference-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "قاعة مؤتمرات",
+      "text": "قاعة مؤتمرات المدرسة: طاولات مستديرة ومنصة وشاشة.",
+      "alt": "قاعة المؤتمرات مجهّزة: طاولات مستديرة بأغطية كحلية وكراسي بيضاء وورود بيضاء"
+     },
+     {
+      "href": "projet-ecole-commerce-afh.html",
+      "img": "assets/img/proj-ecole-commerce-afh-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "توسعة مدرسة إدارة الأعمال، <span class=\"ltr\">AFH</span> نابل",
+      "text": "توسعة المدرسة: مبنى أبيض وتراس مشجّر وملعب.",
+      "alt": "توسعة مدرسة إدارة الأعمال من الأعلى: كتلة بيضاء وتراس مشجّر ورواق للدخول وملعب رياضي أحمر"
+     },
+     {
+      "href": "projet-hall-villa.html",
+      "img": "assets/img/proj-hall-villa-sm.jpg",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "مدخل فيلا بطابقين",
+      "text": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط.",
+      "alt": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "nav_current": null,
+   "cta_variant": "a"
+  }
+ }
+}

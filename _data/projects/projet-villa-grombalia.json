@@ -1,0 +1,408 @@
+{
+ "order": 10,
+ "slug": "projet-villa-grombalia",
+ "pages": {
+  "fr": {
+   "title": "Villa à Grombalia : concept 3D et aménagement | SK ATELIER",
+   "desc": "Visualisation 3D d'une villa à Grombalia : façade, bassin et jardin. Concept de l'atelier SK ATELIER, Nabeul et Tunis.",
+   "og_title": "Villa à Grombalia : concept 3D et aménagement | SK ATELIER",
+   "og_desc": "Visualisation 3D d'une villa à Grombalia : façade, bassin et jardin. Concept de l'atelier SK ATELIER, Nabeul et Tunis.",
+   "nav_current": null,
+   "eyebrow": "Concept 3D · publié sur Instagram",
+   "h1": "Villa sise à Grombalia",
+   "lead": "Une villa à Grombalia : la façade, le bassin et le jardin.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Lieu",
+     "v": "Grombalia"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Publication",
+     "v": "2 septembre 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-villa-grombalia.jpg",
+    "alt": "Villa à Grombalia : façade blanche, bassin et palmiers",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montre l'image",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "La vue prend la villa de trois quarts : volumes blancs découpés, bassin au premier plan, palmiers et oliviers autour."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    },
+    {
+     "type": "quote",
+     "quote": "Villa sise à Grombalia #architecture #archilovers #design #renovation #arquitectura",
+     "cite": "Légende d'origine — <a href=\"https://www.instagram.com/reel/DczGjpdof_U/\" target=\"_blank\" rel=\"noopener noreferrer\">voir la publication</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Sur Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Publié le 2 septembre 2026 par <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/DczGjpdof_U/\" target=\"_blank\" rel=\"noopener noreferrer\">Voir la publication d'origine</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-terrasse-grombalia.html",
+      "img": "assets/img/proj-terrasse-grombalia-sm.jpg",
+      "alt": "Terrasse d'une villa à Grombalia au crépuscule : bassin, pergola éclairée et palmiers",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Terrasse de la villa, Grombalia",
+      "text": "Un extrait de la terrasse de la villa de Grombalia, au crépuscule."
+     },
+     {
+      "href": "projet-concept-villa.html",
+      "img": "assets/img/proj-concept-villa-sm.jpg",
+      "alt": "Façade d'une villa vue depuis la rue : volumes blancs, mur bas et jardin",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Nouveau concept de villa",
+      "text": "Une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin."
+     },
+     {
+      "href": "projet-cuisine-luxueuse.html",
+      "img": "assets/img/proj-cuisine-luxueuse-sm.jpg",
+      "alt": "Cuisine luxueuse : îlot central en marbre, colonnes et façades laquées",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Cuisine luxueuse",
+      "text": "Une cuisine luxueuse : îlot central, colonnes en marbre, façades laquées et lumière sous les meubles."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "Villa in Grombalia: 3D concept and layout | SK ATELIER",
+   "desc": "3D visualisation of a villa in Grombalia: façade, pool and garden. A concept by SK ATELIER, Nabeul and Tunis.",
+   "og_title": "Villa in Grombalia: 3D concept and layout | SK ATELIER",
+   "og_desc": "3D visualisation of a villa in Grombalia: façade, pool and garden. A concept by SK ATELIER, Nabeul and Tunis.",
+   "nav_current": null,
+   "eyebrow": "3D concept · published on Instagram",
+   "h1": "Villa in Grombalia",
+   "lead": "A villa in Grombalia: the façade, the pool and the garden.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Location",
+     "v": "Grombalia"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Published",
+     "v": "2 September 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-villa-grombalia.jpg",
+    "alt": "Villa in Grombalia: white façade, pool and palms",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the image shows",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "The view takes the villa at three-quarters: cut white volumes, pool in the foreground, palms and olives around."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or completion date is claimed for this project."
+    },
+    {
+     "type": "quote",
+     "quote": "Villa sise à Grombalia #architecture #archilovers #design #renovation #arquitectura",
+     "cite": "Original caption — <a href=\"https://www.instagram.com/reel/DczGjpdof_U/\" target=\"_blank\" rel=\"noopener noreferrer\">view the post</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "On Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Published 2 September 2026 by <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/DczGjpdof_U/\" target=\"_blank\" rel=\"noopener noreferrer\">View the original post</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-terrasse-grombalia.html",
+      "img": "assets/img/proj-terrasse-grombalia-sm.jpg",
+      "alt": "Terrace of a villa in Grombalia at dusk: pool, lit pergola and palms",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Villa terrace, Grombalia",
+      "text": "A glimpse of the Grombalia villa terrace at dusk."
+     },
+     {
+      "href": "projet-concept-villa.html",
+      "img": "assets/img/proj-concept-villa-sm.jpg",
+      "alt": "A villa façade seen from the street: white volumes, low wall and garden",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "New villa concept",
+      "text": "A villa façade seen from the street: simple volumes, pale stone and garden."
+     },
+     {
+      "href": "projet-cuisine-luxueuse.html",
+      "img": "assets/img/proj-cuisine-luxueuse-sm.jpg",
+      "alt": "Luxury kitchen: marble central island, columns and lacquered fronts",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Luxury kitchen",
+      "text": "A luxury kitchen: central island, marble columns, lacquered fronts and light beneath the units."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "فيلا في قرمبالية: تصور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لفيلا في قرمبالية: الواجهة، الحوض والحديقة.",
+   "og_title": "فيلا في قرمبالية: تصور ثلاثي الأبعاد | SK ATELIER",
+   "og_desc": "تصور ثلاثي الأبعاد لفيلا في قرمبالية: الواجهة، الحوض والحديقة.",
+   "nav_current": null,
+   "eyebrow": "تصور ثلاثي الأبعاد · منشور على إنستغرام",
+   "h1": "فيلا في قرمبالية",
+   "lead": "فيلا في قرمبالية: الواجهة والحوض والحديقة.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "المكان",
+     "v": "قرمبالية"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "النشر",
+     "v": "2 سبتمبر 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-villa-grombalia.jpg",
+    "alt": "فيلا في قرمبالية: واجهة بيضاء وحوض ونخيل",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصورة",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "اللقطة تأخذ الفيلا من زاوية: كتل بيضاء متكسّرة، وحوض في المقدمة، ونخيل وزيتون حولها."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما هو مؤكد: لا مساحات ولا ميزانيات ولا تواريخ تسليم تُعلن لهذا المشروع."
+    },
+    {
+     "type": "quote",
+     "quote": "<span dir=\"ltr\" style=\"display:block;text-align:left\">Villa sise à Grombalia #architecture #archilovers #design #renovation #arquitectura</span>",
+     "cite": "النص الأصلي — <a href=\"https://www.instagram.com/reel/DczGjpdof_U/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة على إنستغرام</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "على إنستغرام"
+    },
+    {
+     "type": "note",
+     "note": "نُشر في 2 سبتمبر 2026 من حساب <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/DczGjpdof_U/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة الأصلية</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-terrasse-grombalia.html",
+      "img": "assets/img/proj-terrasse-grombalia-sm.jpg",
+      "alt": "تراس فيلا في قرمبالية عند المغيب: حوض ومظلة مضاءة ونخيل",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "تراس فيلا في قرمبالية",
+      "text": "مقتطف من تراس فيلا قرمبالية عند المغيب."
+     },
+     {
+      "href": "projet-concept-villa.html",
+      "img": "assets/img/proj-concept-villa-sm.jpg",
+      "alt": "واجهة فيلا من الشارع: كتل بيضاء وجدار منخفض وحديقة",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "تصور جديد لفيلا",
+      "text": "واجهة فيلا من الشارع: كتل بسيطة وحجر فاتح."
+     },
+     {
+      "href": "projet-cuisine-luxueuse.html",
+      "img": "assets/img/proj-cuisine-luxueuse-sm.jpg",
+      "alt": "مطبخ فخم: جزيرة مركزية من الرخام وأعمدة وواجهات مطلية",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "مطبخ فخم",
+      "text": "مطبخ فخم: جزيرة مركزية وأعمدة من الرخام وإضاءة تحت الخزائن."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "cta_variant": "a"
+  }
+ },
+ "card": {
+  "img": "assets/img/proj-villa-grombalia-sm.jpg",
+  "w": 760,
+  "h": 570,
+  "cats": [
+   "residentiel",
+   "architecture",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "Villa sise à Grombalia",
+   "en": "Villa in Grombalia",
+   "ar": "فيلا في قرمبالية"
+  },
+  "text": {
+   "fr": "Une villa à Grombalia : la façade, le bassin et le jardin.",
+   "en": "A villa in Grombalia: the façade, the pool and the garden.",
+   "ar": "فيلا في قرمبالية: الواجهة والحوض والحديقة."
+  },
+  "alt": {
+   "fr": "Une villa à Grombalia : la façade, le bassin et le jardin.",
+   "en": "A villa in Grombalia: the façade, the pool and the garden.",
+   "ar": "فيلا في قرمبالية: الواجهة والحوض والحديقة."
+  }
+ }
+}

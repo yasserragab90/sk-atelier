@@ -1,0 +1,571 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# SK ATELIER - editeur du site.
+# Ce fichier ne sert qu'a l'editeur en ligne (admin/). Le site lui-meme est
+# fabrique par _gen/build.py a partir de _data/.
+#
+# Chaque projet est un fichier de _data/projects/. L'ordre du portfolio vient
+# du champ `order` : 0 passe en tete.
+
+backend:
+  name: github
+  repo: yasserragab90/sk-atelier
+  branch: main
+  auth_type: additions
+  # A renseigner avec l'adresse du Worker Sveltia CMS Additions, une fois
+  # deploye sur le compte Cloudflare de l'atelier (voir admin/README.md).
+  base_url: https://REMPLACER-PAR-LE-WORKER.workers.dev
+
+# Les photos vivent dans assets/img, partagees par tout le site. Le chemin
+# enregistre dans la donnee doit rester "assets/img/x.jpg" : le build ajoute
+# lui-meme le prefixe de langue (../ en anglais et en arabe).
+media_folder: /assets/img
+public_folder: /sk-atelier/assets/img
+
+collections:
+  - name: projets
+    label: Projets
+    label_singular: Projet
+    description: >-
+      Un projet = une fiche en trois langues (francais, anglais, arabe) et ses
+      photos. Enregistrer met le site a jour tout seul en une minute.
+    folder: _data/projects
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    summary: "{{slug}}"
+    fields:
+      - name: order
+        label: Position dans le portfolio
+        widget: number
+        default: 0
+        hint: "0 met le projet en tete. Les projets existants vont de 1 a 19."
+      - name: slug
+        label: Adresse de la page
+        widget: string
+        pattern:
+          - "^[a-z0-9-]+$"
+          - "Minuscules, chiffres et tirets seulement, sans accents."
+        hint: "Donne l'adresse : projet-<slug>.html. Ne pas changer sur un projet deja publie."
+      - name: video
+        label: Video
+        widget: object
+        required: false
+        hint: "Un lien YouTube ou Vimeo suffit : la page affiche le lecteur. Laisser vide s'il n'y a pas de video."
+        fields:
+          - {name: url, label: "Lien de la video", widget: string, required: false}
+          - name: caption
+            label: "Legende de la video"
+            widget: object
+            required: false
+            fields:
+              - {name: fr, label: Français, widget: string}
+              - {name: en, label: English, widget: string}
+              - {name: ar, label: العربية, widget: string}
+      - name: card
+        label: Carte du portfolio
+        widget: object
+        required: false
+        hint: "La vignette du projet dans la grille du portfolio. Laisser de cote pour le projet livre (il est dans la galerie du haut)."
+        fields:
+          - {name: img, label: Image, widget: image}
+          - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+          - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+          - name: cats
+            label: Filtres du portfolio
+            widget: list
+            required: false
+            hint: "residentiel, commercial, interieur, architecture, concept"
+
+          - name: label
+            label: "Etiquette de la carte (Concept 3D...)"
+            widget: object
+            fields:
+              - {name: fr, label: Français, widget: string}
+              - {name: en, label: English, widget: string}
+              - {name: ar, label: العربية, widget: string}
+          - name: title
+            label: "Titre de la carte"
+            widget: object
+            fields:
+              - {name: fr, label: Français, widget: string}
+              - {name: en, label: English, widget: string}
+              - {name: ar, label: العربية, widget: string}
+          - name: text
+            label: "Texte de la carte"
+            widget: object
+            fields:
+              - {name: fr, label: Français, widget: string}
+              - {name: en, label: English, widget: string}
+              - {name: ar, label: العربية, widget: string}
+          - name: alt
+            label: "Texte alternatif de l'image"
+            widget: object
+            fields:
+              - {name: fr, label: Français, widget: string}
+              - {name: en, label: English, widget: string}
+              - {name: ar, label: العربية, widget: string}
+      - name: pages
+        label: Trois langues
+        widget: object
+        fields:
+          - name: fr
+            label: Français
+            widget: object
+            fields:
+              - {name: title, label: "Titre de l'onglet", widget: string}
+              - {name: desc, label: "Description pour la recherche et le partage", widget: text}
+              - {name: og_title, label: "Titre de partage (seulement s'il diffère)", widget: string, required: false}
+              - {name: og_desc, label: "Description de partage (seulement si elle diffère)", widget: text, required: false}
+              - {name: eyebrow, label: "Sur-titre", widget: string}
+              - {name: h1, label: "Titre de la page", widget: string}
+              - {name: lead, label: "Chapeau", widget: text}
+              - name: meta
+                label: "Fiche : type, lieu, statut, date"
+                widget: list
+                label_singular: Ligne
+                summary: "{{fields.k}} : {{fields.v}}"
+                fields:
+                  - {name: k, label: Intitulé, widget: string}
+                  - {name: v, label: Valeur, widget: string}
+                  - {name: vcls, label: "Classe CSS (laisser vide)", widget: string, required: false}
+                  - {name: vdir, label: "Sens du texte : rtl (laisser vide sauf besoin)", widget: string, required: false}
+              - {name: meta_cls, label: "Disposition de la fiche (laisser vide sauf besoin)", widget: string, required: false}
+              - name: hero
+                label: "Image d'ouverture"
+                widget: object
+                fields:
+                  - {name: img, label: Image, widget: image}
+                  - {name: alt, label: "Texte alternatif (pour les lecteurs d'écran)", widget: string}
+                  - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+                  - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+              - {name: chip, label: "Pastille sur l'image (Réalisé, Concept 3D...)", widget: string}
+              - {name: notice, label: "Note sous l'image", widget: text, required: false}
+              - name: prose
+                label: "Texte principal"
+                widget: list
+                label_singular: Bloc
+                types:
+                  - name: h2
+                    label: "Sous-titre"
+                    widget: object
+                    fields:
+                      - {name: h2, label: Texte, widget: string}
+                      - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                  - name: p
+                    label: Paragraphe
+                    widget: object
+                    fields:
+                      - {name: p, label: Texte, widget: text}
+                  - name: quote
+                    label: Citation
+                    widget: object
+                    fields:
+                      - {name: quote, label: Citation, widget: text}
+                      - {name: cite, label: "Source (facultatif)", widget: string, required: false}
+              - name: aside
+                label: "Colonne de droite"
+                widget: list
+                label_singular: Bloc
+                types:
+                  - name: eyebrow
+                    label: "Sur-titre de colonne"
+                    widget: object
+                    fields:
+                      - {name: eyebrow, label: Texte, widget: string}
+                      - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                  - name: note
+                    label: Note
+                    widget: object
+                    fields:
+                      - {name: note, label: Texte, widget: text}
+                      - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                  - name: doc
+                    label: "Lien vers un document"
+                    widget: object
+                    fields:
+                      - name: doc
+                        label: Document
+                        widget: object
+                        fields:
+                          - {name: href, label: "Chemin du fichier (assets/pdf/...)", widget: string}
+                          - {name: label, label: "Texte du lien", widget: string}
+                  - name: process
+                    label: "Étapes numérotées"
+                    widget: object
+                    fields:
+                      - name: process
+                        label: Étapes
+                        widget: object
+                        fields:
+                          - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                          - name: steps
+                            label: Étapes
+                            widget: list
+                            label_singular: Étape
+                            fields:
+                              - {name: h, label: Titre, widget: string}
+                              - {name: p, label: Texte, widget: text}
+              - name: gallery
+                label: "Galerie de photos"
+                widget: object
+                required: false
+                fields:
+                  - {name: num, label: "Numéro de section", widget: string, required: false}
+                  - {name: h2, label: Titre de section, widget: string, required: false}
+                  - {name: lead, label: "Chapeau de section", widget: text, required: false}
+                  - {name: tone, label: "Fond (ivory ou beige)", widget: string, required: false}
+                  - {name: cls, label: "Disposition (gallery...)", widget: string, required: false}
+                  - name: figures
+                    label: Photos
+                    widget: list
+                    label_singular: Photo
+                    summary: "{{fields.title}}"
+                    thumbnail: img
+                    fields:
+                      - {name: img, label: Image, widget: image}
+                      - {name: alt, label: "Texte alternatif", widget: string}
+                      - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+                      - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+                      - {name: cats, label: "Filtres du portfolio (residentiel, commercial...)", widget: list, required: false}
+                      - {name: label, label: "Étiquette (Réalisé, Concept 3D...)", widget: string}
+                      - {name: title, label: Légende, widget: string}
+                      - {name: cap, label: "Légende longue (facultatif)", widget: string, required: false}
+              - name: next
+                label: "Bloc « autres projets »"
+                widget: object
+                fields:
+                  - {name: eyebrow, label: Sur-titre, widget: string}
+                  - {name: h2, label: Titre, widget: string}
+                  - {name: style, label: "Classe CSS des cartes", widget: string, required: false}
+                  - name: cards
+                    label: Cartes
+                    widget: list
+                    label_singular: Carte
+                    summary: "{{fields.title}}"
+                    thumbnail: img
+                    fields:
+                      - {name: href, label: "Page cible (projet-....html)", widget: string}
+                      - {name: img, label: Image, widget: image}
+                      - {name: alt, label: "Texte alternatif", widget: string}
+                      - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+                      - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+                      - {name: cats, label: "Filtres du portfolio", widget: list, required: false}
+                      - {name: label, label: Étiquette, widget: string}
+                      - {name: title, label: Titre, widget: string}
+                      - {name: text, label: Texte, widget: text}
+              - name: cta
+                label: "Bandeau de contact en bas de page"
+                widget: object
+                fields:
+                  - {name: h2, label: Titre, widget: string}
+                  - {name: p, label: Texte, widget: text}
+              - {name: cta_variant, label: "Variante du bandeau (a, b, c)", widget: string, required: false}
+              - {name: nav_current, label: "Page du menu à marquer (laisser vide)", widget: string, required: false}
+          - name: en
+            label: English
+            widget: object
+            fields:
+              - {name: title, label: "Titre de l'onglet", widget: string}
+              - {name: desc, label: "Description pour la recherche et le partage", widget: text}
+              - {name: og_title, label: "Titre de partage (seulement s'il diffère)", widget: string, required: false}
+              - {name: og_desc, label: "Description de partage (seulement si elle diffère)", widget: text, required: false}
+              - {name: eyebrow, label: "Sur-titre", widget: string}
+              - {name: h1, label: "Titre de la page", widget: string}
+              - {name: lead, label: "Chapeau", widget: text}
+              - name: meta
+                label: "Fiche : type, lieu, statut, date"
+                widget: list
+                label_singular: Ligne
+                summary: "{{fields.k}} : {{fields.v}}"
+                fields:
+                  - {name: k, label: Intitulé, widget: string}
+                  - {name: v, label: Valeur, widget: string}
+                  - {name: vcls, label: "Classe CSS (laisser vide)", widget: string, required: false}
+                  - {name: vdir, label: "Sens du texte : rtl (laisser vide sauf besoin)", widget: string, required: false}
+              - {name: meta_cls, label: "Disposition de la fiche (laisser vide sauf besoin)", widget: string, required: false}
+              - name: hero
+                label: "Image d'ouverture"
+                widget: object
+                fields:
+                  - {name: img, label: Image, widget: image}
+                  - {name: alt, label: "Texte alternatif (pour les lecteurs d'écran)", widget: string}
+                  - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+                  - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+              - {name: chip, label: "Pastille sur l'image (Réalisé, Concept 3D...)", widget: string}
+              - {name: notice, label: "Note sous l'image", widget: text, required: false}
+              - name: prose
+                label: "Texte principal"
+                widget: list
+                label_singular: Bloc
+                types:
+                  - name: h2
+                    label: "Sous-titre"
+                    widget: object
+                    fields:
+                      - {name: h2, label: Texte, widget: string}
+                      - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                  - name: p
+                    label: Paragraphe
+                    widget: object
+                    fields:
+                      - {name: p, label: Texte, widget: text}
+                  - name: quote
+                    label: Citation
+                    widget: object
+                    fields:
+                      - {name: quote, label: Citation, widget: text}
+                      - {name: cite, label: "Source (facultatif)", widget: string, required: false}
+              - name: aside
+                label: "Colonne de droite"
+                widget: list
+                label_singular: Bloc
+                types:
+                  - name: eyebrow
+                    label: "Sur-titre de colonne"
+                    widget: object
+                    fields:
+                      - {name: eyebrow, label: Texte, widget: string}
+                      - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                  - name: note
+                    label: Note
+                    widget: object
+                    fields:
+                      - {name: note, label: Texte, widget: text}
+                      - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                  - name: doc
+                    label: "Lien vers un document"
+                    widget: object
+                    fields:
+                      - name: doc
+                        label: Document
+                        widget: object
+                        fields:
+                          - {name: href, label: "Chemin du fichier (assets/pdf/...)", widget: string}
+                          - {name: label, label: "Texte du lien", widget: string}
+                  - name: process
+                    label: "Étapes numérotées"
+                    widget: object
+                    fields:
+                      - name: process
+                        label: Étapes
+                        widget: object
+                        fields:
+                          - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                          - name: steps
+                            label: Étapes
+                            widget: list
+                            label_singular: Étape
+                            fields:
+                              - {name: h, label: Titre, widget: string}
+                              - {name: p, label: Texte, widget: text}
+              - name: gallery
+                label: "Galerie de photos"
+                widget: object
+                required: false
+                fields:
+                  - {name: num, label: "Numéro de section", widget: string, required: false}
+                  - {name: h2, label: Titre de section, widget: string, required: false}
+                  - {name: lead, label: "Chapeau de section", widget: text, required: false}
+                  - {name: tone, label: "Fond (ivory ou beige)", widget: string, required: false}
+                  - {name: cls, label: "Disposition (gallery...)", widget: string, required: false}
+                  - name: figures
+                    label: Photos
+                    widget: list
+                    label_singular: Photo
+                    summary: "{{fields.title}}"
+                    thumbnail: img
+                    fields:
+                      - {name: img, label: Image, widget: image}
+                      - {name: alt, label: "Texte alternatif", widget: string}
+                      - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+                      - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+                      - {name: cats, label: "Filtres du portfolio (residentiel, commercial...)", widget: list, required: false}
+                      - {name: label, label: "Étiquette (Réalisé, Concept 3D...)", widget: string}
+                      - {name: title, label: Légende, widget: string}
+                      - {name: cap, label: "Légende longue (facultatif)", widget: string, required: false}
+              - name: next
+                label: "Bloc « autres projets »"
+                widget: object
+                fields:
+                  - {name: eyebrow, label: Sur-titre, widget: string}
+                  - {name: h2, label: Titre, widget: string}
+                  - {name: style, label: "Classe CSS des cartes", widget: string, required: false}
+                  - name: cards
+                    label: Cartes
+                    widget: list
+                    label_singular: Carte
+                    summary: "{{fields.title}}"
+                    thumbnail: img
+                    fields:
+                      - {name: href, label: "Page cible (projet-....html)", widget: string}
+                      - {name: img, label: Image, widget: image}
+                      - {name: alt, label: "Texte alternatif", widget: string}
+                      - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+                      - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+                      - {name: cats, label: "Filtres du portfolio", widget: list, required: false}
+                      - {name: label, label: Étiquette, widget: string}
+                      - {name: title, label: Titre, widget: string}
+                      - {name: text, label: Texte, widget: text}
+              - name: cta
+                label: "Bandeau de contact en bas de page"
+                widget: object
+                fields:
+                  - {name: h2, label: Titre, widget: string}
+                  - {name: p, label: Texte, widget: text}
+              - {name: cta_variant, label: "Variante du bandeau (a, b, c)", widget: string, required: false}
+              - {name: nav_current, label: "Page du menu à marquer (laisser vide)", widget: string, required: false}
+          - name: ar
+            label: العربية
+            widget: object
+            fields:
+              - {name: title, label: "Titre de l'onglet", widget: string}
+              - {name: desc, label: "Description pour la recherche et le partage", widget: text}
+              - {name: og_title, label: "Titre de partage (seulement s'il diffère)", widget: string, required: false}
+              - {name: og_desc, label: "Description de partage (seulement si elle diffère)", widget: text, required: false}
+              - {name: eyebrow, label: "Sur-titre", widget: string}
+              - {name: h1, label: "Titre de la page", widget: string}
+              - {name: lead, label: "Chapeau", widget: text}
+              - name: meta
+                label: "Fiche : type, lieu, statut, date"
+                widget: list
+                label_singular: Ligne
+                summary: "{{fields.k}} : {{fields.v}}"
+                fields:
+                  - {name: k, label: Intitulé, widget: string}
+                  - {name: v, label: Valeur, widget: string}
+                  - {name: vcls, label: "Classe CSS (laisser vide)", widget: string, required: false}
+                  - {name: vdir, label: "Sens du texte : rtl (laisser vide sauf besoin)", widget: string, required: false}
+              - {name: meta_cls, label: "Disposition de la fiche (laisser vide sauf besoin)", widget: string, required: false}
+              - name: hero
+                label: "Image d'ouverture"
+                widget: object
+                fields:
+                  - {name: img, label: Image, widget: image}
+                  - {name: alt, label: "Texte alternatif (pour les lecteurs d'écran)", widget: string}
+                  - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+                  - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+              - {name: chip, label: "Pastille sur l'image (Réalisé, Concept 3D...)", widget: string}
+              - {name: notice, label: "Note sous l'image", widget: text, required: false}
+              - name: prose
+                label: "Texte principal"
+                widget: list
+                label_singular: Bloc
+                types:
+                  - name: h2
+                    label: "Sous-titre"
+                    widget: object
+                    fields:
+                      - {name: h2, label: Texte, widget: string}
+                      - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                  - name: p
+                    label: Paragraphe
+                    widget: object
+                    fields:
+                      - {name: p, label: Texte, widget: text}
+                  - name: quote
+                    label: Citation
+                    widget: object
+                    fields:
+                      - {name: quote, label: Citation, widget: text}
+                      - {name: cite, label: "Source (facultatif)", widget: string, required: false}
+              - name: aside
+                label: "Colonne de droite"
+                widget: list
+                label_singular: Bloc
+                types:
+                  - name: eyebrow
+                    label: "Sur-titre de colonne"
+                    widget: object
+                    fields:
+                      - {name: eyebrow, label: Texte, widget: string}
+                      - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                  - name: note
+                    label: Note
+                    widget: object
+                    fields:
+                      - {name: note, label: Texte, widget: text}
+                      - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                  - name: doc
+                    label: "Lien vers un document"
+                    widget: object
+                    fields:
+                      - name: doc
+                        label: Document
+                        widget: object
+                        fields:
+                          - {name: href, label: "Chemin du fichier (assets/pdf/...)", widget: string}
+                          - {name: label, label: "Texte du lien", widget: string}
+                  - name: process
+                    label: "Étapes numérotées"
+                    widget: object
+                    fields:
+                      - name: process
+                        label: Étapes
+                        widget: object
+                        fields:
+                          - {name: style, label: "Style en ligne (laisser vide sauf besoin)", widget: string, required: false}
+                          - name: steps
+                            label: Étapes
+                            widget: list
+                            label_singular: Étape
+                            fields:
+                              - {name: h, label: Titre, widget: string}
+                              - {name: p, label: Texte, widget: text}
+              - name: gallery
+                label: "Galerie de photos"
+                widget: object
+                required: false
+                fields:
+                  - {name: num, label: "Numéro de section", widget: string, required: false}
+                  - {name: h2, label: Titre de section, widget: string, required: false}
+                  - {name: lead, label: "Chapeau de section", widget: text, required: false}
+                  - {name: tone, label: "Fond (ivory ou beige)", widget: string, required: false}
+                  - {name: cls, label: "Disposition (gallery...)", widget: string, required: false}
+                  - name: figures
+                    label: Photos
+                    widget: list
+                    label_singular: Photo
+                    summary: "{{fields.title}}"
+                    thumbnail: img
+                    fields:
+                      - {name: img, label: Image, widget: image}
+                      - {name: alt, label: "Texte alternatif", widget: string}
+                      - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+                      - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+                      - {name: cats, label: "Filtres du portfolio (residentiel, commercial...)", widget: list, required: false}
+                      - {name: label, label: "Étiquette (Réalisé, Concept 3D...)", widget: string}
+                      - {name: title, label: Légende, widget: string}
+                      - {name: cap, label: "Légende longue (facultatif)", widget: string, required: false}
+              - name: next
+                label: "Bloc « autres projets »"
+                widget: object
+                fields:
+                  - {name: eyebrow, label: Sur-titre, widget: string}
+                  - {name: h2, label: Titre, widget: string}
+                  - {name: style, label: "Classe CSS des cartes", widget: string, required: false}
+                  - name: cards
+                    label: Cartes
+                    widget: list
+                    label_singular: Carte
+                    summary: "{{fields.title}}"
+                    thumbnail: img
+                    fields:
+                      - {name: href, label: "Page cible (projet-....html)", widget: string}
+                      - {name: img, label: Image, widget: image}
+                      - {name: alt, label: "Texte alternatif", widget: string}
+                      - {name: w, label: "Largeur en pixels (facultatif)", widget: number, required: false}
+                      - {name: h, label: "Hauteur en pixels (facultatif)", widget: number, required: false}
+                      - {name: cats, label: "Filtres du portfolio", widget: list, required: false}
+                      - {name: label, label: Étiquette, widget: string}
+                      - {name: title, label: Titre, widget: string}
+                      - {name: text, label: Texte, widget: text}
+              - name: cta
+                label: "Bandeau de contact en bas de page"
+                widget: object
+                fields:
+                  - {name: h2, label: Titre, widget: string}
+                  - {name: p, label: Texte, widget: text}
+              - {name: cta_variant, label: "Variante du bandeau (a, b, c)", widget: string, required: false}
+              - {name: nav_current, label: "Page du menu à marquer (laisser vide)", widget: string, required: false}

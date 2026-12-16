@@ -297,6 +297,7 @@ strong{font-weight:500}
 .split--media{align-items:center}
 .media-frame{position:relative;overflow:hidden;background:var(--beige);aspect-ratio:4/3}
 .media-frame img{width:100%;height:100%;object-fit:cover}
+.media-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--beige)}
 .media-frame--tall{aspect-ratio:3/4}
 
 /* liste des services */

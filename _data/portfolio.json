@@ -1,0 +1,512 @@
+{
+ "fr": {
+  "title": "Portfolio — réalisation et concepts 3D | SK ATELIER",
+  "desc": "Réalisation livrée et photographiée à Béni Khiar, près de Nabeul, et études de conception en 3D. Chaque visuel est identifié : photographie d'un espace livré, ou visualisation 3D.",
+  "og_title": "Portfolio — réalisation et concepts 3D | SK ATELIER",
+  "og_desc": "Réalisation livrée et photographiée à Béni Khiar, près de Nabeul, et études de conception en 3D. Chaque visuel est identifié : photographie d'un espace livré, ou visualisation 3D.",
+  "eyebrow": "Design intérieur · Électricité & éclairage · Plomberie · Réalisation · Construction",
+  "h1": "Réalisations et concepts.",
+  "lead": "Une réalisation livrée, photographiée sur place, et des études de conception en 3D. Chaque image est identifiée : photographie d'un espace livré, ou visualisation 3D.",
+  "filters_label": "Filtrer les projets",
+  "filters": [
+   {
+    "key": "all",
+    "label": "Tout",
+    "pressed": "true"
+   },
+   {
+    "key": "realise",
+    "label": "Réalisé",
+    "pressed": "false"
+   },
+   {
+    "key": "residentiel",
+    "label": "Résidentiel",
+    "pressed": "false"
+   },
+   {
+    "key": "commercial",
+    "label": "Commercial",
+    "pressed": "false"
+   },
+   {
+    "key": "interieur",
+    "label": "Design intérieur",
+    "pressed": "false"
+   },
+   {
+    "key": "architecture",
+    "label": "Architecture",
+    "pressed": "false"
+   },
+   {
+    "key": "concept",
+    "label": "Concepts 3D",
+    "pressed": "false"
+   }
+  ],
+  "realised": {
+   "num": "01",
+   "h2": "Réalisé — salon de beauté",
+   "lead": "Béni Khiar, Nabeul. Salon de beauté livré, photographié sur place.",
+   "tone": "ivory",
+   "cls": "gallery",
+   "cta_href": "projet.html",
+   "cta_label": "Voir le projet",
+   "figures": [
+    {
+     "img": "assets/img/salon-04.jpg",
+     "alt": "Les trois miroirs cintrés et leurs globes lumineux, fauteuil ivoire et vase de fleurs au premier plan",
+     "w": 969,
+     "h": 1212,
+     "label": "Réalisé · photographie",
+     "title": "Les trois miroirs et les globes",
+     "cap": "Réalisé — le mur des miroirs"
+    },
+    {
+     "img": "assets/img/salon-06.jpg",
+     "alt": "Le mur courbe éclairé en gorge derrière l'écran mural, horloge dorée à droite, sol en marbre",
+     "w": 1165,
+     "h": 874,
+     "label": "Réalisé · photographie",
+     "title": "Le mur courbe et l'écran",
+     "cap": "Réalisé — le mur courbe et l'écran"
+    },
+    {
+     "img": "assets/img/salon-02.jpg",
+     "alt": "La salle vue depuis l'entrée : banquette au fond sous l'arche au monogramme, miroirs cintrés à droite, sol en marbre",
+     "w": 1240,
+     "h": 930,
+     "label": "Réalisé · photographie",
+     "title": "La salle, depuis l'entrée",
+     "cap": "Réalisé — la salle depuis l'entrée"
+    }
+   ]
+  },
+  "concepts": {
+   "num": "02",
+   "h2": "Concepts 3D — dix-huit projets",
+   "lead": "Dix-huit études de conception de l'atelier : villas, loft, cuisine, hall, chambre, hammam, salon, immeuble commercial, école de commerce, salles. Les projets repris d'Instagram gardent la légende d'origine, sans rien y ajouter.",
+   "tone": "beige",
+   "notice": "Toutes les images de cette section sont des images de synthèse (3D). Aucune ne représente un espace livré, et aucune ne doit être présentée comme telle.",
+   "notice_style": "margin-bottom:clamp(28px,3.5vw,48px)"
+  },
+  "extras": {
+   "num": "03",
+   "h2": "Autres concepts 3D",
+   "lead": "D'autres études de l'atelier, sans publication dédiée sur Instagram.",
+   "tone": "ivory",
+   "cls": "gallery gallery--two",
+   "figures": [
+    {
+     "img": "assets/img/concept-villa.jpg",
+     "alt": "Hall d'accueil d'une villa : marbre au sol, escalier suspendu et lustre de cristal",
+     "w": 1486,
+     "h": 991,
+     "label": "Concept 3D · non réalisé",
+     "title": "Villa — hall d'accueil",
+     "cats": [
+      "residentiel",
+      "architecture",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/concept-restaurant.jpg",
+     "alt": "Salle de restaurant : banquettes vertes, tables en marbre et arche vers le bar",
+     "w": 1600,
+     "h": 1067,
+     "label": "Concept 3D · non réalisé",
+     "title": "Restaurant & café",
+     "cats": [
+      "commercial",
+      "interieur",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/concept-bureau.jpg",
+     "alt": "Salle de réunion, table en noyer et chaises vert forêt",
+     "w": 819,
+     "h": 1200,
+     "label": "Concept 3D · non réalisé",
+     "title": "Bureaux — salle de réunion",
+     "cats": [
+      "commercial",
+      "interieur",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/concept-clinique.jpg",
+     "alt": "Espace d'accueil d'un cabinet : banquette courbe, console en pierre et lumière indirecte",
+     "w": 819,
+     "h": 1200,
+     "label": "Concept 3D · non réalisé",
+     "title": "Clinique — accueil",
+     "cats": [
+      "commercial",
+      "interieur",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/ig-etude.jpg",
+     "alt": "Plafond en courbes, mur de pierre et écran : étude de lumière",
+     "w": 459,
+     "h": 458,
+     "label": "Concept 3D · non réalisé",
+     "title": "Étude — plafond et lumière",
+     "cats": [
+      "interieur",
+      "concept"
+     ]
+    }
+   ]
+  },
+  "cta": {
+   "h2": "Un projet en tête ?",
+   "p": "Envoyez-nous le plan, les photos du lieu, ou simplement l'idée."
+  }
+ },
+ "en": {
+  "title": "Portfolio — completed work and 3D concepts | SK ATELIER",
+  "desc": "A completed project, photographed in Béni Khiar near Nabeul, and design studies in 3D. Every image is identified: a photograph of a completed space, or a 3D visualisation.",
+  "og_title": "Portfolio — completed work and 3D concepts | SK ATELIER",
+  "og_desc": "A completed project, photographed in Béni Khiar near Nabeul, and design studies in 3D. Every image is identified: a photograph of a completed space, or a 3D visualisation.",
+  "eyebrow": "Interior design · Electrical & lighting · Plumbing · Build · Construction",
+  "h1": "Completed work and concepts.",
+  "lead": "One completed project, photographed on site, and design studies in 3D. Every image is identified: a photograph of a completed space, or a 3D visualisation.",
+  "filters_label": "Filter projects",
+  "filters": [
+   {
+    "key": "all",
+    "label": "All",
+    "pressed": "true"
+   },
+   {
+    "key": "realise",
+    "label": "Completed",
+    "pressed": "false"
+   },
+   {
+    "key": "residentiel",
+    "label": "Residential",
+    "pressed": "false"
+   },
+   {
+    "key": "commercial",
+    "label": "Commercial",
+    "pressed": "false"
+   },
+   {
+    "key": "interieur",
+    "label": "Interior design",
+    "pressed": "false"
+   },
+   {
+    "key": "architecture",
+    "label": "Architecture",
+    "pressed": "false"
+   },
+   {
+    "key": "concept",
+    "label": "3D concepts",
+    "pressed": "false"
+   }
+  ],
+  "realised": {
+   "num": "01",
+   "h2": "Built — beauty salon",
+   "lead": "Béni Khiar, Nabeul. A completed beauty salon, photographed on site.",
+   "tone": "ivory",
+   "cls": "gallery",
+   "cta_href": "projet.html",
+   "cta_label": "View the project",
+   "figures": [
+    {
+     "img": "assets/img/salon-04.jpg",
+     "alt": "The three arched mirrors and their lit globes, ivory armchair and vase of flowers in the foreground",
+     "w": 969,
+     "h": 1212,
+     "label": "Built · photograph",
+     "title": "The three mirrors and their globes",
+     "cap": "Built — the mirror wall"
+    },
+    {
+     "img": "assets/img/salon-06.jpg",
+     "alt": "The curved wall washed with cove light behind the wall screen, gilt clock on the right, marble floor",
+     "w": 1165,
+     "h": 874,
+     "label": "Built · photograph",
+     "title": "The curved wall and the screen",
+     "cap": "Built — the curved wall and the screen"
+    },
+    {
+     "img": "assets/img/salon-02.jpg",
+     "alt": "The room seen from the entrance: bench beyond, under the arch with the monogram, arched mirrors on the right, marble floor",
+     "w": 1240,
+     "h": 930,
+     "label": "Built · photograph",
+     "title": "The room, from the entrance",
+     "cap": "Built — the room from the entrance"
+    }
+   ]
+  },
+  "concepts": {
+   "num": "02",
+   "h2": "3D concepts — eighteen projects",
+   "lead": "Eighteen design studies by the studio: villas, a loft, a kitchen, an entrance hall, a bedroom, a hammam, a living room, a commercial building, a business school, halls. Projects taken from Instagram keep their original caption, with nothing added.",
+   "tone": "beige",
+   "notice": "Every image in this section is computer-generated (3D). None shows a completed space, and none may be presented as one.",
+   "notice_style": "margin-bottom:clamp(28px,3.5vw,48px)"
+  },
+  "extras": {
+   "num": "03",
+   "h2": "Other 3D concepts",
+   "lead": "Further studies by the studio, without a dedicated Instagram post.",
+   "tone": "ivory",
+   "cls": "gallery gallery--two",
+   "figures": [
+    {
+     "img": "assets/img/concept-villa.jpg",
+     "alt": "Villa entrance hall: marble floor, suspended stair and crystal chandelier",
+     "w": 1486,
+     "h": 991,
+     "label": "3D concept · not built",
+     "title": "Villa — entrance hall",
+     "cats": [
+      "residentiel",
+      "architecture",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/concept-restaurant.jpg",
+     "alt": "Restaurant room: green banquettes, marble tables and arch through to the bar",
+     "w": 1600,
+     "h": 1067,
+     "label": "3D concept · not built",
+     "title": "Restaurant & café",
+     "cats": [
+      "commercial",
+      "interieur",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/concept-bureau.jpg",
+     "alt": "Meeting room, walnut table and forest green chairs",
+     "w": 819,
+     "h": 1200,
+     "label": "3D concept · not built",
+     "title": "Offices — meeting room",
+     "cats": [
+      "commercial",
+      "interieur",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/concept-clinique.jpg",
+     "alt": "Reception area of a practice: curved bench, stone console and indirect light",
+     "w": 819,
+     "h": 1200,
+     "label": "3D concept · not built",
+     "title": "Clinique — accueil",
+     "cats": [
+      "commercial",
+      "interieur",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/ig-etude.jpg",
+     "alt": "Curved ceiling, stone wall and screen: a study in light",
+     "w": 459,
+     "h": 458,
+     "label": "3D concept · not built",
+     "title": "Study — ceiling and light",
+     "cats": [
+      "interieur",
+      "concept"
+     ]
+    }
+   ]
+  },
+  "cta": {
+   "h2": "A project in mind?",
+   "p": "Send us the plan, photographs of the place, or just the idea."
+  }
+ },
+ "ar": {
+  "title": "أعمالنا — إنجاز وتصورات ثلاثية الأبعاد | SK ATELIER",
+  "desc": "إنجاز منفّذ صُوّر في بني خيار قرب نابل، ودراسات تصميم ثلاثية الأبعاد. كل صورة محدّدة: صورة فوتوغرافية لمساحة منفّذة، أو تصور ثلاثي الأبعاد.",
+  "og_title": "أعمالنا — إنجاز وتصورات ثلاثية الأبعاد | SK ATELIER",
+  "og_desc": "إنجاز منفّذ صُوّر في بني خيار قرب نابل، ودراسات تصميم ثلاثية الأبعاد. كل صورة محدّدة: صورة فوتوغرافية لمساحة منفّذة، أو تصور ثلاثي الأبعاد.",
+  "eyebrow": "التصميم الداخلي · الكهرباء والإضاءة · السباكة · التنفيذ · التشطيبات والمقاولات",
+  "h1": "إنجازات وتصورات.",
+  "lead": "إنجاز منفّذ صُوّر في عين المكان، ودراسات تصميم ثلاثية الأبعاد. كل صورة محدّدة: صورة فوتوغرافية لمساحة منفّذة، أو تصور ثلاثي الأبعاد.",
+  "filters_label": "تصفية المشاريع",
+  "filters": [
+   {
+    "key": "all",
+    "label": "الكل",
+    "pressed": "true"
+   },
+   {
+    "key": "realise",
+    "label": "منفّذ",
+    "pressed": "false"
+   },
+   {
+    "key": "residentiel",
+    "label": "سكني",
+    "pressed": "false"
+   },
+   {
+    "key": "commercial",
+    "label": "تجاري",
+    "pressed": "false"
+   },
+   {
+    "key": "interieur",
+    "label": "تصميم داخلي",
+    "pressed": "false"
+   },
+   {
+    "key": "architecture",
+    "label": "معماري",
+    "pressed": "false"
+   },
+   {
+    "key": "concept",
+    "label": "تصورات ثلاثية الأبعاد",
+    "pressed": "false"
+   }
+  ],
+  "realised": {
+   "num": "01",
+   "h2": "منفّذ — صالون نسائي",
+   "lead": "بني خيار، نابل. صالون تجميل منفّذ، صُوّر في عين المكان.",
+   "tone": "ivory",
+   "cls": "gallery",
+   "cta_href": "projet.html",
+   "cta_label": "اكتشف المشروع",
+   "figures": [
+    {
+     "img": "assets/img/salon-04.jpg",
+     "alt": "المرايا الثلاث المقوّسة وكراتها الضوئية، وكرسي عاجي ومزهرية في المقدّمة",
+     "w": 969,
+     "h": 1212,
+     "label": "منفّذ · فوتوغرافيا",
+     "title": "المرايا الثلاث والكرات الضوئية",
+     "cap": "منفّذ — جدار المرايا"
+    },
+    {
+     "img": "assets/img/salon-06.jpg",
+     "alt": "الجدار المنحني المضاء من أعلاه خلف الشاشة المعلّقة، وساعة ذهبية على اليمين، وأرض رخامية",
+     "w": 1165,
+     "h": 874,
+     "label": "منفّذ · فوتوغرافيا",
+     "title": "الجدار المنحني والشاشة",
+     "cap": "منفّذ — الجدار المنحني والشاشة"
+    },
+    {
+     "img": "assets/img/salon-02.jpg",
+     "alt": "القاعة من المدخل: أريكة في العمق تحت القوس الحامل للشعار، ومرايا مقوّسة على اليمين، وأرض رخامية",
+     "w": 1240,
+     "h": 930,
+     "label": "منفّذ · فوتوغرافيا",
+     "title": "القاعة من المدخل",
+     "cap": "منفّذ — القاعة من المدخل"
+    }
+   ]
+  },
+  "concepts": {
+   "num": "02",
+   "h2": "تصورات ثلاثية الأبعاد — ثمانية عشر مشروعاً",
+   "lead": "ثماني عشرة دراسة تصميم للورشة: فلل، لوفت، مطبخ، مدخل، غرفة، حمّام، صالون، مبنى تجاري، مدرسة إدارة أعمال، قاعات. والمشاريع المأخوذة من إنستغرام تحتفظ بالنص الأصلي دون إضافة.",
+   "tone": "beige",
+   "notice": "كل صور هذا القسم تصورات ثلاثية الأبعاد. لا تمثّل أي منها مساحة منفّذة، ولا يجوز تقديمها على أنها كذلك.",
+   "notice_style": "margin-bottom:clamp(28px,3.5vw,48px)"
+  },
+  "extras": {
+   "num": "03",
+   "h2": "تصورات أخرى",
+   "lead": "دراسات أخرى للورشة، دون نشر خاص على إنستغرام.",
+   "tone": "ivory",
+   "cls": "gallery gallery--two",
+   "figures": [
+    {
+     "img": "assets/img/concept-villa.jpg",
+     "alt": "قاعة استقبال فيلا: رخام في الأرض ودرج معلق وثريا كريستال",
+     "w": 1486,
+     "h": 991,
+     "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+     "title": "فيلا — قاعة الاستقبال",
+     "cats": [
+      "residentiel",
+      "architecture",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/concept-restaurant.jpg",
+     "alt": "قاعة مطعم: مقاعد خضراء وطاولات رخام وقوس نحو البار",
+     "w": 1600,
+     "h": 1067,
+     "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+     "title": "مطعم ومقهى",
+     "cats": [
+      "commercial",
+      "interieur",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/concept-bureau.jpg",
+     "alt": "قاعة اجتماعات: طاولة من الجوز وكراسي خضراء",
+     "w": 819,
+     "h": 1200,
+     "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+     "title": "مكاتب — قاعة الاجتماعات",
+     "cats": [
+      "commercial",
+      "interieur",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/concept-clinique.jpg",
+     "alt": "فضاء استقبال عيادة: أريكة منحنية وكونسول من الحجر",
+     "w": 819,
+     "h": 1200,
+     "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+     "title": "عيادة — الاستقبال",
+     "cats": [
+      "commercial",
+      "interieur",
+      "concept"
+     ]
+    },
+    {
+     "img": "assets/img/ig-etude.jpg",
+     "alt": "سقف منحنٍ وجدار من الحجر وشاشة: دراسة للضوء",
+     "w": 459,
+     "h": 458,
+     "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+     "title": "دراسة — السقف والضوء",
+     "cats": [
+      "interieur",
+      "concept"
+     ]
+    }
+   ]
+  },
+  "cta": {
+   "h2": "لديك مشروع في بالك؟",
+   "p": "أرسل لنا المخطط، أو صور المكان، أو الفكرة فقط."
+  }
+ }
+}

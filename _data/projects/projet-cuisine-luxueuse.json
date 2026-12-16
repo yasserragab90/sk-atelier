@@ -1,0 +1,410 @@
+{
+ "order": 13,
+ "slug": "projet-cuisine-luxueuse",
+ "pages": {
+  "fr": {
+   "title": "Cuisine luxueuse : aménagement et décoration 3D | SK ATELIER",
+   "desc": "Visualisation 3D d'une cuisine luxueuse : îlot central, marbre et façades laquées. Concept 3D de SK ATELIER.",
+   "og_title": "Cuisine luxueuse : aménagement et décoration 3D | SK ATELIER",
+   "og_desc": "Visualisation 3D d'une cuisine luxueuse : îlot central, marbre et façades laquées. Concept 3D de SK ATELIER.",
+   "nav_current": null,
+   "eyebrow": "Concept 3D · publié sur Instagram",
+   "h1": "Cuisine luxueuse",
+   "lead": "Une cuisine luxueuse : îlot central, colonnes en marbre, façades laquées et lumière sous les meubles.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Plateforme",
+     "v": "3ds Max + V-Ray 5"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Publication",
+     "v": "7 décembre 2024"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-cuisine-luxueuse.jpg",
+    "alt": "Cuisine luxueuse : îlot central en marbre, colonnes et façades laquées",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montre l'image",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "L'îlot occupe le centre, en marbre veiné, avec des tabourets hauts. Les meubles bas filent d'un mur à l'autre ; les colonnes en marbre encadrent la zone de travail. La lumière tombe des plafonniers et court sous les meubles."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    },
+    {
+     "type": "quote",
+     "quote": "Projet: Aménagement + décoration d'une cuisine luxueux<br>Platforme: 3ds max +vray5<br>Réaliser par : SK creativity (siwar kabbous)",
+     "cite": "Légende d'origine — <a href=\"https://www.instagram.com/reel/DDSPVihIuz4/\" target=\"_blank\" rel=\"noopener noreferrer\">voir la publication</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Sur Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Publié le 7 décembre 2024 par <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/DDSPVihIuz4/\" target=\"_blank\" rel=\"noopener noreferrer\">Voir la publication d'origine</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-hall-villa.html",
+      "img": "assets/img/proj-hall-villa-sm.jpg",
+      "alt": "Hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre central",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Hall d'accueil d'une villa en R+1",
+      "text": "Le hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre au centre."
+     },
+     {
+      "href": "projet-sk-creativity.html",
+      "img": "assets/img/proj-sk-creativity-sm.jpg",
+      "alt": "Salon : arche dans un mur de pierre, cheminée allumée et canapé clair",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "SK Creativity — keep it simple",
+      "text": "Un salon : arche, cheminée, mur de pierre et lumière douce."
+     },
+     {
+      "href": "projet-chambre-fille.html",
+      "img": "assets/img/proj-chambre-fille-sm.jpg",
+      "alt": "Chambre de fille : lit central, panneau mural texturé et rangements",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Chambre fille",
+      "text": "Une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "Luxury kitchen: 3D layout and decoration | SK ATELIER",
+   "desc": "3D visualisation of a luxury kitchen: central island, marble and lacquered fronts. A 3D concept by SK ATELIER.",
+   "og_title": "Luxury kitchen: 3D layout and decoration | SK ATELIER",
+   "og_desc": "3D visualisation of a luxury kitchen: central island, marble and lacquered fronts. A 3D concept by SK ATELIER.",
+   "nav_current": null,
+   "eyebrow": "3D concept · published on Instagram",
+   "h1": "Luxury kitchen",
+   "lead": "A luxury kitchen: central island, marble columns, lacquered fronts and light beneath the units.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Platform",
+     "v": "3ds Max + V-Ray 5"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Published",
+     "v": "7 December 2024"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-cuisine-luxueuse.jpg",
+    "alt": "Luxury kitchen: marble central island, columns and lacquered fronts",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the image shows",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "The island holds the centre, in veined marble, with tall stools. Low units run from wall to wall; marble columns frame the working zone. Light falls from ceiling fittings and runs beneath the units."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or completion date is claimed for this project."
+    },
+    {
+     "type": "quote",
+     "quote": "Project: layout and decoration of a luxury kitchen<br>Platform: 3ds max + vray5<br>Made by: SK creativity (siwar kabbous)",
+     "cite": "Original caption — <a href=\"https://www.instagram.com/reel/DDSPVihIuz4/\" target=\"_blank\" rel=\"noopener noreferrer\">view the post</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "On Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Published 7 December 2024 by <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/DDSPVihIuz4/\" target=\"_blank\" rel=\"noopener noreferrer\">View the original post</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-hall-villa.html",
+      "img": "assets/img/proj-hall-villa-sm.jpg",
+      "alt": "Hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Entrance hall of a two-storey villa",
+      "text": "The hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre."
+     },
+     {
+      "href": "projet-sk-creativity.html",
+      "img": "assets/img/proj-sk-creativity-sm.jpg",
+      "alt": "Living room: arch in a stone wall, lit fireplace and pale sofa",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "SK Creativity — keep it simple",
+      "text": "A living room: arch, fireplace, stone wall and soft light."
+     },
+     {
+      "href": "projet-chambre-fille.html",
+      "img": "assets/img/proj-chambre-fille-sm.jpg",
+      "alt": "Girl's bedroom: central bed, textured wall panel and storage",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Girl's bedroom",
+      "text": "A girl's bedroom: upholstered headboard, indirect light and storage."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "مطبخ فخم: تجهيز وديكور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لمطبخ فخم: جزيرة مركزية، رخام وواجهات مطلية.",
+   "og_title": "مطبخ فخم: تجهيز وديكور ثلاثي الأبعاد | SK ATELIER",
+   "og_desc": "تصور ثلاثي الأبعاد لمطبخ فخم: جزيرة مركزية، رخام وواجهات مطلية.",
+   "nav_current": null,
+   "eyebrow": "تصور ثلاثي الأبعاد · منشور على إنستغرام",
+   "h1": "مطبخ فخم",
+   "lead": "مطبخ فخم: جزيرة مركزية وأعمدة من الرخام وإضاءة تحت الخزائن.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "البرنامج",
+     "v": "3ds Max + V-Ray 5",
+     "vcls": "v ltr",
+     "vdir": "ltr"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "النشر",
+     "v": "7 ديسمبر 2024"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-cuisine-luxueuse.jpg",
+    "alt": "مطبخ فخم: جزيرة مركزية من الرخام وأعمدة وواجهات مطلية",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصورة",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "الجزيرة تحتلّ الوسط، من الرخام المعرّق، مع كراسي عالية. والخزائن المنخفضة تمتد من جدار إلى آخر؛ وأعمدة الرخام تؤطّر منطقة العمل. والضوء ينزل من السقف ويمرّ تحت الخزائن."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما هو مؤكد: لا مساحات ولا ميزانيات ولا تواريخ تسليم تُعلن لهذا المشروع."
+    },
+    {
+     "type": "quote",
+     "quote": "<span dir=\"ltr\" style=\"display:block;text-align:left\">Projet: Aménagement + décoration d'une cuisine luxueux<br>Platforme: 3ds max +vray5<br>Réaliser par : SK creativity (siwar kabbous)</span>",
+     "cite": "النص الأصلي — <a href=\"https://www.instagram.com/reel/DDSPVihIuz4/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة على إنستغرام</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "على إنستغرام"
+    },
+    {
+     "type": "note",
+     "note": "نُشر في 7 ديسمبر 2024 من حساب <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/DDSPVihIuz4/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة الأصلية</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-hall-villa.html",
+      "img": "assets/img/proj-hall-villa-sm.jpg",
+      "alt": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "مدخل فيلا بطابقين",
+      "text": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط."
+     },
+     {
+      "href": "projet-sk-creativity.html",
+      "img": "assets/img/proj-sk-creativity-sm.jpg",
+      "alt": "صالون: قوس في جدار حجري ومدفأة وأريكة فاتحة",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "SK Creativity — البساطة أولاً",
+      "text": "صالون: قوس ومدفأة وجدار من الحجر وضوء هادئ."
+     },
+     {
+      "href": "projet-chambre-fille.html",
+      "img": "assets/img/proj-chambre-fille-sm.jpg",
+      "alt": "غرفة فتاة: سرير في الوسط ولوح جدار منقّش وخزائن",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "غرفة فتاة",
+      "text": "غرفة فتاة: جدار منجّد وإضاءة غير مباشرة وخزائن."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "cta_variant": "a"
+  }
+ },
+ "card": {
+  "img": "assets/img/proj-cuisine-luxueuse-sm.jpg",
+  "w": 760,
+  "h": 570,
+  "cats": [
+   "residentiel",
+   "interieur",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "Cuisine luxueuse",
+   "en": "Luxury kitchen",
+   "ar": "مطبخ فخم"
+  },
+  "text": {
+   "fr": "Une cuisine luxueuse : îlot central, colonnes en marbre, façades laquées et lumière sous les meubles.",
+   "en": "A luxury kitchen: central island, marble columns, lacquered fronts and light beneath the units.",
+   "ar": "مطبخ فخم: جزيرة مركزية وأعمدة من الرخام وإضاءة تحت الخزائن."
+  },
+  "alt": {
+   "fr": "Une cuisine luxueuse : îlot central, colonnes en marbre, façades laquées et lumière sous les meubles.",
+   "en": "A luxury kitchen: central island, marble columns, lacquered fronts and light beneath the units.",
+   "ar": "مطبخ فخم: جزيرة مركزية وأعمدة من الرخام وإضاءة تحت الخزائن."
+  }
+ }
+}

@@ -15,7 +15,10 @@ Ce que le build ecrit, et rien d'autre :
 Ce que le build ne touche pas : index, a-propos, contact, devis, brief,
 reply-kit. Ces pages restent ecrites a la main.
 
-Les donnees des projets sont dans _data/projects.json.
+Les donnees sont dans _data/ : site.json (langues, date), portfolio.json
+(la page portfolio) et projects/ (un fichier par projet). Un fichier par
+projet parce que l'editeur en ligne (admin/) ecrit un projet a la fois : une
+faute de saisie ne peut abimer qu'un projet, pas les dix-neuf.
 L'ossature des pages (head, en-tete, pied de page, bandeau de contact) est
 dans _gen/templates/.
 """
@@ -24,7 +27,33 @@ import io, json, os, re, sys, html, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TPL_DIR = os.path.join(HERE, "templates")
-DATA_FILE = os.path.join(ROOT, "_data", "projects.json")
+DATA_DIR = os.path.join(ROOT, "_data")
+SITE_FILE = os.path.join(DATA_DIR, "site.json")
+PORTFOLIO_FILE = os.path.join(DATA_DIR, "portfolio.json")
+PROJECTS_DIR = os.path.join(DATA_DIR, "projects")
+
+# Le site est servi depuis un sous-dossier GitHub Pages. L'editeur en ligne
+# ecrit des chemins absolus (public_folder de admin/config.yml) ; ici on les
+# ramene a la forme relative utilisee partout : assets/img/x.jpg, que le
+# prefixe de langue complete ensuite.
+BASE_PATH = "/sk-atelier/"
+
+def load_json(path):
+    with io.open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+def load_data():
+    """site.json + portfolio.json + un fichier par projet.
+
+    L'ordre du portfolio vient du champ `order` de chaque projet (0 passe en
+    tete, ce qui met un projet neuf devant), puis du slug a egalite.
+    """
+    projects = [load_json(os.path.join(PROJECTS_DIR, n))
+                for n in sorted(os.listdir(PROJECTS_DIR)) if n.endswith(".json")]
+    projects.sort(key=lambda p: (p.get("order", 0), p["slug"]))
+    return {"site": load_json(SITE_FILE),
+            "portfolio": load_json(PORTFOLIO_FILE),
+            "projects": projects}
 
 # ------------------------------------------------------------------ gen.py
 def _load_gen():
@@ -62,6 +91,60 @@ def txt(s):
         return ""
     s = str(s)
     return frag(s) if "<" in s else esc(s)
+
+def media(path):
+    """chemin d'image ramene a la forme du site : assets/img/x.jpg"""
+    if not path:
+        return ""
+    p = str(path)
+    if p.startswith(BASE_PATH):
+        return p[len(BASE_PATH):]
+    return p[1:] if p.startswith("/") else p
+
+def img_size(rel):
+    """Largeur et hauteur lues dans le fichier image, sans dependance : un
+    JPEG (marqueur SOFn) ou un PNG (bloc IHDR). Sert quand la donnee ne les
+    porte pas, pour que l'editeur en ligne n'ait pas a les saisir."""
+    try:
+        with io.open(os.path.join(ROOT, media(rel)), "rb") as f:
+            head = f.read(32)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                return (int.from_bytes(head[16:20], "big"),
+                        int.from_bytes(head[20:24], "big"))
+            if head[:2] != b"\xff\xd8":
+                return None
+            f.seek(2)
+            while True:
+                if f.read(1) != b"\xff":
+                    continue
+                marker = f.read(1)
+                while marker == b"\xff":
+                    marker = f.read(1)
+                if not marker:
+                    return None
+                m = marker[0]
+                if m == 0xd8 or m == 0x01 or 0xd0 <= m <= 0xd7:
+                    continue
+                length = int.from_bytes(f.read(2), "big")
+                if 0xc0 <= m <= 0xcf and m not in (0xc4, 0xc8, 0xcc):
+                    f.read(1)  # precision
+                    h = int.from_bytes(f.read(2), "big")
+                    w = int.from_bytes(f.read(2), "big")
+                    return w, h
+                f.seek(length - 2, 1)
+    except (IOError, OSError):
+        return None
+
+def dims(obj):
+    """(largeur, hauteur) : la donnee d'abord, le fichier image ensuite."""
+    w, h = obj.get("w"), obj.get("h")
+    if w and h:
+        return w, h
+    got = img_size(obj.get("img"))
+    if not got:
+        raise SystemExit("Dimensions introuvables pour %s : renseigner w et h."
+                         % obj.get("img"))
+    return got
 
 def read_tpl(name):
     with io.open(os.path.join(TPL_DIR, name), encoding="utf-8") as f:
@@ -150,15 +233,17 @@ def page(lang, slug, head_html, body_html, current=None):
 # ------------------------------------------------------------------ briques
 def render_card(lang, c):
     L = LANGS[lang]
+    w, h = dims(c)
     cat = (' data-cat="%s"' % " ".join(c["cats"])) if c.get("cats") else ""
     return ('<a class="card" href="%s"%s>\n'
             '  <div class="card-media"><img src="%s%s" alt="%s" loading="lazy" width="%d" height="%d"></div>\n'
             '  <div class="card-body"><span class="card-label">%s</span><h3>%s</h3><p>%s</p></div>\n'
-            '</a>') % (c["href"], cat, L["prefix"], c["img"], esc(c["alt"]),
-                       c["w"], c["h"], txt(c["label"]), txt(c["title"]), txt(c["text"]))
+            '</a>') % (c["href"], cat, L["prefix"], media(c["img"]), esc(c["alt"]),
+                       w, h, txt(c["label"]), txt(c["title"]), txt(c["text"]))
 
 def render_figure(lang, f):
     L = LANGS[lang]
+    w, h = dims(f)
     cat = (' data-cat="%s"' % " ".join(f["cats"])) if f.get("cats") else ""
     cap = f.get("cap") or (f["label"] + " \u2014 " + f["title"])
     return ('<figure%s>\n'
@@ -166,14 +251,60 @@ def render_figure(lang, f):
             '    <img src="%s%s" alt="%s" loading="lazy" width="%d" height="%d">\n'
             '  </button>\n'
             '  <figcaption><span class="g-label">%s</span><span class="g-title">%s</span></figcaption>\n'
-            '</figure>') % (cat, L["prefix"], f["img"], esc(f["alt"]), esc(cap),
-                            L["prefix"], f["img"], esc(f["alt"]), f["w"], f["h"],
+            '</figure>') % (cat, L["prefix"], media(f["img"]), esc(f["alt"]), esc(cap),
+                            L["prefix"], media(f["img"]), esc(f["alt"]), w, h,
                             txt(f["label"]), txt(f["title"]))
 
 def section_head(num, h2, lead, extra=""):
     lead_html = ('<p class="lead" style="margin-top:14px">%s</p>' % txt(lead)) if lead else ""
     num_html = ('<p class="eyebrow"><span class="num">%s</span></p>' % num) if num else ""
     return '<div class="section-head"><div>%s<h2>%s</h2>%s</div>%s</div>' % (num_html, txt(h2), lead_html, extra)
+
+# ------------------------------------------------------------------ video
+def video_src(url):
+    """YouTube ou Vimeo -> (adresse d'integration, None).
+    Tout autre lien -> (None, le lien tel quel) : on n'integre que ce qu'on
+    sait integrer, le reste s'ouvre dans un onglet."""
+    u = (url or "").strip()
+    m = re.match(r"^https?://(?:www\.)?(?:youtube\.com/watch\?(?:[^#]*&)?v=|"
+                 r"youtu\.be/|youtube\.com/shorts/|youtube\.com/embed/)"
+                 r"([A-Za-z0-9_-]{6,})", u)
+    if m:
+        return "https://www.youtube-nocookie.com/embed/%s" % m.group(1), None
+    m = re.match(r"^https?://(?:www\.)?vimeo\.com/(?:video/)?(\d+)", u)
+    if m:
+        return "https://player.vimeo.com/video/%s?dnt=1" % m.group(1), None
+    return None, u
+
+VIDEO_LABEL = {"fr": "Vid\u00e9o", "en": "Video", "ar": "\u0641\u064a\u062f\u064a\u0648"}
+VIDEO_LINK = {"fr": "Voir la vid\u00e9o", "en": "Watch the video",
+              "ar": "\u0634\u0627\u0647\u062f \u0627\u0644\u0641\u064a\u062f\u064a\u0648"}
+
+def render_video(proj, lang):
+    """Bloc video du projet, s'il y en a une. Un projet sans video ne rend
+    rien du tout : la page reste exactement celle d'aujourd'hui."""
+    v = proj.get("video") or {}
+    url = (v.get("url") or "").strip()
+    if not url:
+        return ""
+    cap = ((v.get("caption") or {}).get(lang) or "").strip()
+    src, plain = video_src(url)
+    if src:
+        inner = ('<div class="media-frame" style="aspect-ratio:16/9">\n'
+                 '      <iframe src="%s" title="%s" loading="lazy" allowfullscreen\n'
+                 '        allow="accelerometer; autoplay; clipboard-write; encrypted-media; '
+                 'gyroscope; picture-in-picture; web-share"\n'
+                 '        referrerpolicy="strict-origin-when-cross-origin"></iframe>\n'
+                 '    </div>' % (esc(src), esc(cap or VIDEO_LABEL[lang])))
+        note = ('\n    <p class="small" style="margin-top:14px">%s</p>' % txt(cap)) if cap else ""
+    else:
+        inner = ('<p><a class="btn" href="%s" target="_blank" rel="noopener noreferrer">'
+                 '%s <span class="arrow">\u2192</span></a></p>'
+                 % (esc(plain), esc(cap or VIDEO_LINK[lang])))
+        note = ""
+    return ('<section class="section section--ivory" style="padding-top:0">\n  <div class="wrap">\n'
+            '    <p class="eyebrow">%s</p>\n    %s%s\n  </div>\n</section>'
+            % (txt(VIDEO_LABEL[lang]), inner, note))
 
 # ------------------------------------------------------------------ pages projet
 def render_prose(p):
@@ -202,7 +333,7 @@ def render_aside(p, lang):
             L = LANGS[lang]
             d = b["doc"]
             out.append('        <p class="small"><a href="%s%s" target="_blank" rel="noopener noreferrer">%s</a></p>'
-                       % (L["prefix"], d["href"], txt(d["label"])))
+                       % (L["prefix"], media(d["href"]), txt(d["label"])))
         elif "process" in b:
             pr = b["process"]
             st = (' style="%s"' % pr["style"]) if pr.get("style") else ""
@@ -229,7 +360,8 @@ def render_project(proj, lang, data):
             '    <div class="%s">%s</div>' % (p.get("meta_cls", "meta meta--four"), meta),
             '    <div class="media-frame" style="aspect-ratio:16/10">',
             '      <img src="%s%s" alt="%s" width="%d" height="%d">'
-            % (L["prefix"], p["hero"]["img"], esc(p["hero"]["alt"]), p["hero"]["w"], p["hero"]["h"]),
+            % ((L["prefix"], media(p["hero"]["img"]), esc(p["hero"]["alt"]))
+               + dims(p["hero"])),
             '      <span class="chip chip--gold">%s</span>' % txt(p["chip"]),
             '    </div>']
     if p.get("notice"):
@@ -240,6 +372,10 @@ def render_project(proj, lang, data):
              '    </div>',
              '  </div>\n</section>']
     parts.append("\n".join(hero))
+
+    vid = render_video(proj, lang)
+    if vid:
+        parts.append(vid)
 
     g = p.get("gallery")
     if g and g.get("figures"):
@@ -321,7 +457,7 @@ def wire_gen(out_dir):
     """gen.py ecrit les pages service, le 404 et les sitemaps. On lui donne les
     gabarits communs pour qu'il n'y ait qu'une seule source d'en-tete."""
     gen.OUT = out_dir
-    gen.TODAY = json.load(io.open(DATA_FILE, encoding="utf-8"))["site"]["lastmod"]
+    gen.TODAY = load_json(SITE_FILE)["lastmod"]
 
     def _write(p, s):
         write_file(out_dir, p, s)
@@ -345,7 +481,7 @@ def wire_gen(out_dir):
     gen.build_head = _build_head
 
 def build(out_dir):
-    data = json.load(io.open(DATA_FILE, encoding="utf-8"))
+    data = load_data()
     written = []
     print("== pages projet ==")
     for proj in data["projects"]:

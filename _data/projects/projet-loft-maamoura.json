@@ -1,0 +1,466 @@
+{
+ "order": 6,
+ "slug": "projet-loft-maamoura",
+ "pages": {
+  "fr": {
+   "title": "Loft à Maamoura : réaménagement, visualisation 3D | SK ATELIER",
+   "desc": "Visualisation 3D du réaménagement d'un loft à Maamoura, près de Nabeul : arches, marbre, boiseries, du salon à la chambre. Concept de l'atelier SK ATELIER.",
+   "og_desc": "Visualisation 3D du réaménagement d'un loft à Maamoura, près de Nabeul : arches, marbre, boiseries, du salon à la chambre. Concept de l'atelier SK ATELIER.",
+   "nav_current": null,
+   "eyebrow": "Concept 3D · envoyé par l'atelier",
+   "h1": "Loft à Maamoura",
+   "lead": "Le réaménagement d'un loft à Maamoura : arches, marbre au sol et boiseries, du salon à la chambre.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Lieu",
+     "v": "Maamoura, Nabeul"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Reçu",
+     "v": "15 décembre 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-loft-maamoura-1.jpg",
+    "alt": "Loft à Maamoura : salon sous arches, sol en marbre, chaises bordeaux et chambre au fond",
+    "w": 1365,
+    "h": 768
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montrent les images",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "Le loft est présenté en trois vues : le salon depuis la chambre, le mur de télévision, puis la chambre sous sa niche cintrée."
+    },
+    {
+     "type": "p",
+     "p": "Les arches, le marbre au sol et les boiseries tiennent l'ensemble ; la lumière indirecte souligne les courbes et laisse les volumes se lire d'un seul regard."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images transmises par l'atelier le 15 décembre 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-loft-maamoura-2.jpg",
+      "alt": "Loft à Maamoura : mur de télévision, panneaux de bois, appliques et lustre",
+      "w": 1023,
+      "h": 1024,
+      "label": "Concept 3D · non réalisé",
+      "title": "Le mur de télévision",
+      "cap": "Concept 3D · non réalisé"
+     },
+     {
+      "img": "assets/img/proj-loft-maamoura-3.jpg",
+      "alt": "Loft à Maamoura : chambre sous une niche cintrée, lit centré et lumière indirecte",
+      "w": 1600,
+      "h": 905,
+      "label": "Concept 3D · non réalisé",
+      "title": "La chambre",
+      "cap": "Concept 3D · non réalisé"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-villa-maamoura.html",
+      "img": "assets/img/proj-villa-maamoura-1-sm.jpg",
+      "alt": "Une villa à Maamoura : volumes blancs, pierre claire et palmiers.",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Villa à Maamoura",
+      "text": "Une villa à Maamoura : volumes blancs, bandeaux de pierre et jardin."
+     },
+     {
+      "href": "projet-ariana-2.html",
+      "img": "assets/img/proj-ariana-2-1-sm.jpg",
+      "alt": "Une villa à l'Ariana : façade néoclassique, baies courbes et balustrades.",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Villa à l'Ariana — variante",
+      "text": "Une villa néoclassique à l'Ariana, de jour puis éclairée de nuit."
+     },
+     {
+      "href": "projet-villa-tunis.html",
+      "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+      "alt": "Une villa à Tunis, vue de nuit puis de jour : volumes en courbes, terrasse et bassin.",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Villa sise à Tunis",
+      "text": "Une villa à Tunis, vue de nuit puis de jour : volumes en courbes, terrasse et bassin."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "Loft in Maamoura: refurbishment, 3D visualisation | SK ATELIER",
+   "desc": "3D visualisation of a loft refurbishment in Maamoura, near Nabeul: arches, marble, wood panelling, from living room to bedroom.",
+   "og_title": "Loft in Maamoura: refurbishment, 3D visualisation | SK ATELIER",
+   "og_desc": "3D visualisation of a loft refurbishment in Maamoura, near Nabeul: arches, marble, wood panelling, from living room to bedroom.",
+   "nav_current": null,
+   "eyebrow": "3D concept · sent by the studio",
+   "h1": "Loft in Maamoura",
+   "lead": "The refurbishment of a loft in Maamoura: arches, marble underfoot and wood panelling, from living room to bedroom.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Location",
+     "v": "Maamoura, Nabeul"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Received",
+     "v": "15 December 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-loft-maamoura-1.jpg",
+    "alt": "Loft in Maamoura: living room under arches, marble floor, burgundy chairs and bedroom beyond",
+    "w": 1365,
+    "h": 768
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the images show",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "The loft is shown in three views: the living room from the bedroom, the television wall, then the bedroom under its arched niche."
+    },
+    {
+     "type": "p",
+     "p": "Arches, marble floor and wood panelling hold the whole together; indirect light picks out the curves and lets the volumes read at a glance."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or completion date is claimed for this project."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images sent by the studio on 15 December 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-loft-maamoura-2.jpg",
+      "alt": "Loft in Maamoura: television wall, wood panels, sconces and chandelier",
+      "w": 1023,
+      "h": 1024,
+      "label": "3D concept · not built",
+      "title": "The television wall",
+      "cap": "3D concept · not built"
+     },
+     {
+      "img": "assets/img/proj-loft-maamoura-3.jpg",
+      "alt": "Loft in Maamoura: bedroom under an arched niche, centred bed and indirect light",
+      "w": 1600,
+      "h": 905,
+      "label": "3D concept · not built",
+      "title": "The bedroom",
+      "cap": "3D concept · not built"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-villa-maamoura.html",
+      "img": "assets/img/proj-villa-maamoura-1-sm.jpg",
+      "alt": "A villa in Maamoura: white volumes, pale stone and palms.",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Villa in Maamoura",
+      "text": "A villa in Maamoura: white volumes, bands of stone and garden."
+     },
+     {
+      "href": "projet-ariana-2.html",
+      "img": "assets/img/proj-ariana-2-1-sm.jpg",
+      "alt": "A villa in Ariana: neoclassical façade, curved bays and balustrades.",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Villa in Ariana — variant",
+      "text": "A neoclassical villa in Ariana, by day then lit at night."
+     },
+     {
+      "href": "projet-villa-tunis.html",
+      "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+      "alt": "A villa in Tunis, seen by night then by day: curved volumes, terrace and pool.",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Villa in Tunis",
+      "text": "A villa in Tunis, seen by night then by day: curved volumes, terrace and pool."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "لوفت في المعمورة: إعادة تهيئة وتصور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لإعادة تهيئة لوفت في المعمورة قرب نابل: أقواس، رخام وأخشاب، من الصالون إلى غرفة النوم.",
+   "og_desc": "تصور ثلاثي الأبعاد لإعادة تهيئة لوفت في المعمورة قرب نابل: أقواس، رخام وأخشاب، من الصالون إلى غرفة النوم.",
+   "nav_current": null,
+   "eyebrow": "تصور ثلاثي الأبعاد · مُرسل من الورشة",
+   "h1": "لوفت في المعمورة",
+   "lead": "إعادة تهيئة لوفت في المعمورة: أقواس ورخام في الأرض وأخشاب، من الصالون إلى غرفة النوم.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "المكان",
+     "v": "المعمورة، نابل"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "الاستلام",
+     "v": "15 ديسمبر 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-loft-maamoura-1.jpg",
+    "alt": "لوفت في المعمورة: صالون تحت أقواس، أرض رخامية وكراسي بلون نبيذي وغرفة نوم في الخلف",
+    "w": 1365,
+    "h": 768
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصور",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "يُعرض اللوفت في ثلاث لقطات: الصالون من جهة غرفة النوم، جدار التلفاز، ثم غرفة النوم تحت نيشها المقوّس."
+    },
+    {
+     "type": "p",
+     "p": "الأقواس والرخام في الأرض والأخشاب هي التي تحمل المشهد؛ والإضاءة غير المباشرة تُبرز الانحناءات وتترك الكتل تُقرأ بنظرة واحدة."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما هو مؤكد: لا مساحات ولا ميزانيات ولا تواريخ تسليم تُعلن لهذا المشروع."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "المصدر"
+    },
+    {
+     "type": "note",
+     "note": "صور أرسلتها الورشة في 15 ديسمبر 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-loft-maamoura-2.jpg",
+      "alt": "لوفت في المعمورة: جدار التلفاز وألواح خشبية وإضاءة جانبية وثريا",
+      "w": 1023,
+      "h": 1024,
+      "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+      "title": "جدار التلفاز",
+      "cap": "تصور ثلاثي الأبعاد · غير منفّذ"
+     },
+     {
+      "img": "assets/img/proj-loft-maamoura-3.jpg",
+      "alt": "لوفت في المعمورة: غرفة نوم تحت نيش مقوّس، سرير في الوسط وإضاءة غير مباشرة",
+      "w": 1600,
+      "h": 905,
+      "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+      "title": "غرفة النوم",
+      "cap": "تصور ثلاثي الأبعاد · غير منفّذ"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-villa-maamoura.html",
+      "img": "assets/img/proj-villa-maamoura-1-sm.jpg",
+      "alt": "فيلا في المعمورة: كتل بيضاء وحجر فاتح ونخيل.",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "فيلا في المعمورة",
+      "text": "فيلا في المعمورة: كتل بيضاء وأشرطة من الحجر والحديقة."
+     },
+     {
+      "href": "projet-ariana-2.html",
+      "img": "assets/img/proj-ariana-2-1-sm.jpg",
+      "alt": "فيلا في أريانة: واجهة كلاسيكية وفتحات منحنية ودرابزين.",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "فيلا في أريانة — نسخة",
+      "text": "فيلا كلاسيكية جديدة في أريانة، نهاراً وليلاً."
+     },
+     {
+      "href": "projet-villa-tunis.html",
+      "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+      "alt": "فيلا في تونس، ليلاً ونهاراً: كتل منحنية وتراس وحوض.",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "فيلا في تونس",
+      "text": "فيلا في تونس، ليلاً ونهاراً: كتل منحنية وتراس وحوض."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "cta_variant": "b"
+  }
+ },
+ "card": {
+  "img": "assets/img/proj-loft-maamoura-1-sm.jpg",
+  "w": 760,
+  "h": 570,
+  "cats": [
+   "residentiel",
+   "interieur",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "Loft à Maamoura",
+   "en": "Loft in Maamoura",
+   "ar": "لوفت في المعمورة"
+  },
+  "text": {
+   "fr": "Un loft à Maamoura : arches, marbre et boiseries, du salon à la chambre.",
+   "en": "A loft in Maamoura: arches, marble and wood panelling, from living room to bedroom.",
+   "ar": "لوفت في المعمورة: أقواس ورخام وأخشاب، من الصالون إلى غرفة النوم."
+  },
+  "alt": {
+   "fr": "Un loft à Maamoura : salon sous arches, marbre et boiseries.",
+   "en": "A loft in Maamoura: living room under arches, marble and wood panelling.",
+   "ar": "لوفت في المعمورة: صالون تحت أقواس ورخام وأخشاب."
+  }
+ }
+}

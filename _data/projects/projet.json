@@ -1,0 +1,630 @@
+{
+ "order": 19,
+ "slug": "projet",
+ "pages": {
+  "fr": {
+   "title": "Réalisation — salon de beauté | SK ATELIER",
+   "desc": "Salon de beauté livré à Béni Khiar, près de Nabeul : marbre blanc, miroirs cintrés à cadre doré, mur courbe éclairé, monogramme de la maison. Sept photographies de l'espace livré.",
+   "og_title": "Réalisation — salon de beauté | SK ATELIER",
+   "og_desc": "Salon de beauté livré à Béni Khiar, près de Nabeul : marbre blanc, miroirs cintrés à cadre doré, mur courbe éclairé, monogramme de la maison.",
+   "nav_current": "projet",
+   "eyebrow": "Réalisé · Béni Khiar",
+   "h1": "Réaménagement du beauty center Grain de Beauté",
+   "lead": "Un salon de beauté livré à Béni Khiar, près de Nabeul : marbre blanc au sol, trois miroirs cintrés à cadre doré, un mur courbe éclairé en gorge, et le monogramme de la maison au fond. Les sept photographies de cette page ont été prises dans l'espace livré.",
+   "meta": [
+    {
+     "k": "Client",
+     "v": "Grain de Beauté — Meriem"
+    },
+    {
+     "k": "Lieu",
+     "v": "Avenue Habib Bourguiba, Béni Khiar, Nabeul"
+    },
+    {
+     "k": "Statut",
+     "v": "Réalisé"
+    },
+    {
+     "k": "Prestations",
+     "v": "Design intérieur, aménagement, décoration, suivi de chantier"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/salon-01.jpg",
+    "alt": "Le salon livré : fauteuils et banquette ivoire devant la niche cintrée au monogramme doré, sol en marbre blanc veiné",
+    "w": 1260,
+    "h": 787
+   },
+   "chip": "Réalisé · photographie",
+   "notice": "Toutes les images de cette page sont des photographies prises sur place, dans l'espace livré. Aucune n'est une image de synthèse.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "L'espace",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "Le beauty center occupe un plateau à Béni Khiar. Le réaménagement le reprend d'un seul tenant : l'accueil, la zone des miroirs et le coin d'attente se lisent ensemble, sans cloison."
+    },
+    {
+     "type": "p",
+     "p": "Le sol en marbre blanc veiné, posé en grands carreaux, donne l'unité. Les murs restent clairs, et le doré ne revient que par touches : cadres des miroirs, suspensions, monogramme."
+    },
+    {
+     "type": "h2",
+     "h2": "Les matières"
+    },
+    {
+     "type": "p",
+     "p": "Trois miroirs cintrés à cadre doré rythment le mur de travail, chacun sous son globe de verre. Entre deux niches cintrées, un panneau de marbre cannelé sert de fond aux consoles et de respiration dans le mur."
+    },
+    {
+     "type": "h2",
+     "h2": "La lumière"
+    },
+    {
+     "type": "p",
+     "p": "La lumière indirecte fait l'essentiel : une gorge lumineuse dessine la courbe du mur derrière l'écran, les niches sont soulignées de la même façon. Le soir, l'espace reste doux, sans ombre dure."
+    },
+    {
+     "type": "h2",
+     "h2": "Le monogramme"
+    },
+    {
+     "type": "p",
+     "p": "Au fond, une arche éclairée porte le monogramme GB de la maison, au-dessus de la banquette : c'est le point de vue qui accueille en entrant."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "La méthode"
+    },
+    {
+     "type": "note",
+     "note": "Ce projet a suivi le parcours de l'atelier, de la première rencontre à la livraison.",
+     "style": "margin-bottom:20px"
+    },
+    {
+     "type": "process",
+     "process": {
+      "steps": [
+       {
+        "h": "Rencontre et brief",
+        "p": "Écoute du lieu, des usages et du budget."
+       },
+       {
+        "h": "Étude et conception",
+        "p": "Plans, aménagement, choix des matières."
+       },
+       {
+        "h": "Visualisation 3D",
+        "p": "Voir l'espace avant de le construire."
+       },
+       {
+        "h": "Devis et planning",
+        "p": "Prestations, matières et étapes, chiffrées et datées."
+       },
+       {
+        "h": "Réalisation et suivi",
+        "p": "Corps de métier coordonnés, chantier visité et contrôlé."
+       },
+       {
+        "h": "Livraison",
+        "p": "Remise de l'espace fini, et levée des derniers points."
+       }
+      ],
+      "style": "grid-template-columns:1fr"
+     }
+    }
+   ],
+   "gallery": {
+    "num": "02",
+    "h2": "Le salon en sept photographies",
+    "lead": "Prises sur place, dans l'espace livré. Cliquez sur une image pour l'agrandir.",
+    "tone": "beige",
+    "cls": "gallery",
+    "figures": [
+     {
+      "img": "assets/img/salon-02.jpg",
+      "alt": "La salle vue depuis l'entrée : banquette au fond sous l'arche au monogramme, miroirs cintrés à droite, sol en marbre",
+      "w": 1240,
+      "h": 930,
+      "label": "Réalisé · photographie",
+      "title": "La salle, depuis l'entrée"
+     },
+     {
+      "img": "assets/img/salon-03.jpg",
+      "alt": "Le mur des miroirs : trois miroirs cintrés à cadre doré, suspensions à globe de verre, fauteuils et tables rondes",
+      "w": 1240,
+      "h": 930,
+      "label": "Réalisé · photographie",
+      "title": "Le mur des miroirs"
+     },
+     {
+      "img": "assets/img/salon-04.jpg",
+      "alt": "Les trois miroirs cintrés et leurs globes lumineux, fauteuil ivoire et vase de fleurs au premier plan",
+      "w": 969,
+      "h": 1212,
+      "label": "Réalisé · photographie",
+      "title": "Les trois miroirs et les globes"
+     },
+     {
+      "img": "assets/img/salon-05.jpg",
+      "alt": "Le panneau de marbre cannelé entre deux niches cintrées, consoles à pieds fins et bouquets",
+      "w": 930,
+      "h": 1162,
+      "label": "Réalisé · photographie",
+      "title": "Le panneau cannelé"
+     },
+     {
+      "img": "assets/img/salon-06.jpg",
+      "alt": "Le mur courbe éclairé en gorge derrière l'écran mural, horloge dorée à droite, sol en marbre",
+      "w": 1165,
+      "h": 874,
+      "label": "Réalisé · photographie",
+      "title": "Le mur courbe et l'écran"
+     },
+     {
+      "img": "assets/img/salon-07.jpg",
+      "alt": "L'accueil : miroirs cintrés à gauche, mur courbe et écran au fond, sol en marbre blanc",
+      "w": 1197,
+      "h": 898,
+      "label": "Réalisé · photographie",
+      "title": "L'accueil"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "<span class=\"num\">03</span>",
+    "h2": "Autres projets et concepts",
+    "style": "cards--two",
+    "cards": [
+     {
+      "href": "portfolio.html",
+      "img": "assets/img/concept-restaurant.jpg",
+      "alt": "Salle de restaurant : banquettes vertes, tables rondes en marbre et arche vers le bar",
+      "w": 1600,
+      "h": 1067,
+      "label": "Concept 3D",
+      "title": "Restaurant & café",
+      "text": "Des salles qui se vivent le jour et le soir : assises confortables, acoustique douce, lumière réglée comme une scène."
+     },
+     {
+      "href": "portfolio.html",
+      "img": "assets/img/concept-bureau.jpg",
+      "alt": "Salle de réunion avec table en noyer et baies vitrées sur la ville",
+      "w": 819,
+      "h": 1200,
+      "label": "Concept 3D",
+      "title": "Bureaux",
+      "text": "Des espaces de travail où l'on se sent attendu : clarté, calme, matières qui rassurent."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "cta_variant": "b"
+  },
+  "en": {
+   "title": "Completed work — beauty salon | SK ATELIER",
+   "desc": "A beauty salon completed in Béni Khiar, near Nabeul: white marble, arched mirrors with gilt frames, a curved lit wall, the house monogram. Seven photographs of the completed space.",
+   "og_title": "Completed work — beauty salon | SK ATELIER",
+   "og_desc": "A beauty salon completed in Béni Khiar, near Nabeul: white marble, arched mirrors with gilt frames, a curved lit wall, the house monogram. Seven photographs of the completed space.",
+   "nav_current": "projet",
+   "eyebrow": "Built · Béni Khiar",
+   "h1": "Refurbishment of the Grain de Beauté beauty centre",
+   "lead": "A beauty salon completed in Béni Khiar, near Nabeul: white marble underfoot, three arched mirrors with gilt frames, a curved wall washed with cove light, and the house monogram at the far end. The seven photographs on this page were taken in the completed space.",
+   "meta": [
+    {
+     "k": "Client",
+     "v": "Grain de Beauté — Meriem"
+    },
+    {
+     "k": "Location",
+     "v": "Avenue Habib Bourguiba, Béni Khiar, Nabeul"
+    },
+    {
+     "k": "Status",
+     "v": "Built"
+    },
+    {
+     "k": "Scope of work",
+     "v": "Interior design, space planning, decoration, site supervision"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/salon-01.jpg",
+    "alt": "The completed salon: ivory armchairs and bench before the arched niche with the gilt monogram, veined white marble floor",
+    "w": 1260,
+    "h": 787
+   },
+   "chip": "Built · photograph",
+   "notice": "Every image on this page is a photograph taken on site, in the completed space. None is computer-generated.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "The space",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "The beauty centre occupies a floor plate in Béni Khiar. The refurbishment takes it as one whole: reception, the mirror area and the waiting corner read together, without partitions."
+    },
+    {
+     "type": "p",
+     "p": "The veined white marble floor, laid in large tiles, gives the space its unity. Walls stay pale, and gold returns only in touches: mirror frames, pendants, the monogram."
+    },
+    {
+     "type": "h2",
+     "h2": "The materials"
+    },
+    {
+     "type": "p",
+     "p": "Three arched mirrors with gilt frames pace the working wall, each under its own glass globe. Between two arched niches, a fluted marble panel backs the consoles and gives the wall room to breathe."
+    },
+    {
+     "type": "h2",
+     "h2": "Light"
+    },
+    {
+     "type": "p",
+     "p": "Indirect light does most of the work: a lit cove draws the curve of the wall behind the screen, and the niches are underlined the same way. In the evening the space stays soft, with no hard shadow."
+    },
+    {
+     "type": "h2",
+     "h2": "The monogram"
+    },
+    {
+     "type": "p",
+     "p": "At the far end, a lit arch carries the house GB monogram above the bench: it is the view that greets you as you come in."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Method"
+    },
+    {
+     "type": "note",
+     "note": "This project followed the studio's own path, from the first meeting to handover.",
+     "style": "margin-bottom:20px"
+    },
+    {
+     "type": "process",
+     "process": {
+      "steps": [
+       {
+        "h": "Meeting and brief",
+        "p": "Listening to the place, the uses and the budget."
+       },
+       {
+        "h": "Study and design",
+        "p": "Plans, space planning, material selection."
+       },
+       {
+        "h": "3D visualisation",
+        "p": "See the space before it is built."
+       },
+       {
+        "h": "Quote and schedule",
+        "p": "Scope, materials and stages, priced and dated."
+       },
+       {
+        "h": "Build and supervision",
+        "p": "Trades coordinated, site visited and checked."
+       },
+       {
+        "h": "Handover",
+        "p": "The finished space handed over, last items closed out."
+       }
+      ],
+      "style": "grid-template-columns:1fr"
+     }
+    }
+   ],
+   "gallery": {
+    "num": "02",
+    "h2": "The salon in seven photographs",
+    "lead": "Taken on site, in the completed space. Click an image to enlarge it.",
+    "tone": "beige",
+    "cls": "gallery",
+    "figures": [
+     {
+      "img": "assets/img/salon-02.jpg",
+      "alt": "The room seen from the entrance: bench beyond, under the arch with the monogram, arched mirrors on the right, marble floor",
+      "w": 1240,
+      "h": 930,
+      "label": "Built · photograph",
+      "title": "The room, from the entrance"
+     },
+     {
+      "img": "assets/img/salon-03.jpg",
+      "alt": "The mirror wall: three arched mirrors with gilt frames, glass globe pendants, armchairs and round tables",
+      "w": 1240,
+      "h": 930,
+      "label": "Built · photograph",
+      "title": "The mirror wall"
+     },
+     {
+      "img": "assets/img/salon-04.jpg",
+      "alt": "The three arched mirrors and their lit globes, ivory armchair and vase of flowers in the foreground",
+      "w": 969,
+      "h": 1212,
+      "label": "Built · photograph",
+      "title": "The three mirrors and their globes"
+     },
+     {
+      "img": "assets/img/salon-05.jpg",
+      "alt": "The fluted marble panel between two arched niches, slim-legged consoles and bouquets",
+      "w": 930,
+      "h": 1162,
+      "label": "Built · photograph",
+      "title": "The fluted panel"
+     },
+     {
+      "img": "assets/img/salon-06.jpg",
+      "alt": "The curved wall washed with cove light behind the wall screen, gilt clock on the right, marble floor",
+      "w": 1165,
+      "h": 874,
+      "label": "Built · photograph",
+      "title": "The curved wall and the screen"
+     },
+     {
+      "img": "assets/img/salon-07.jpg",
+      "alt": "Reception: arched mirrors on the left, curved wall and screen beyond, white marble floor",
+      "w": 1197,
+      "h": 898,
+      "label": "Built · photograph",
+      "title": "Reception"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "<span class=\"num\">03</span>",
+    "h2": "Other projects and concepts",
+    "style": "cards--two",
+    "cards": [
+     {
+      "href": "portfolio.html",
+      "img": "assets/img/concept-restaurant.jpg",
+      "alt": "Restaurant room: green banquettes, round marble tables and arch through to the bar",
+      "w": 1600,
+      "h": 1067,
+      "label": "3D concept",
+      "title": "Restaurant & café",
+      "text": "Rooms that work by day and by night: comfortable seating, soft acoustics, light set like a stage."
+     },
+     {
+      "href": "portfolio.html",
+      "img": "assets/img/concept-bureau.jpg",
+      "alt": "Meeting room with walnut table and glazing onto the city",
+      "w": 819,
+      "h": 1200,
+      "label": "3D concept",
+      "title": "Offices",
+      "text": "Workplaces where you feel expected: clarity, calm, materials that reassure."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "cta_variant": "b"
+  },
+  "ar": {
+   "title": "إنجاز — صالون نسائي | SK ATELIER",
+   "desc": "صالون تجميل منفّذ في بني خيار قرب نابل: رخام أبيض، مرايا مقوّسة بإطار ذهبي، جدار منحنٍ مضاء، وشعار الدار. سبع صور للمساحة المنفّذة.",
+   "og_title": "إنجاز — صالون نسائي | SK ATELIER",
+   "og_desc": "صالون تجميل منفّذ في بني خيار قرب نابل: رخام أبيض، مرايا مقوّسة بإطار ذهبي، جدار منحنٍ مضاء، وشعار الدار.",
+   "nav_current": "projet",
+   "eyebrow": "منفّذ · بني خيار",
+   "h1": "إعادة تهيئة مركز التجميل <span class=\"ltr\">Grain de Beauté</span>",
+   "lead": "صالون تجميل منفّذ في بني خيار قرب نابل: رخام أبيض في الأرض، ثلاث مرايا مقوّسة بإطار ذهبي، جدار منحنٍ مضاء في أعلاه، وشعار الدار في العمق. الصور السبع في هذه الصفحة التُقطت داخل المساحة المنفّذة.",
+   "meta": [
+    {
+     "k": "العميل",
+     "v": "<span class=\"ltr\">Grain de Beauté</span> — مريم"
+    },
+    {
+     "k": "المكان",
+     "v": "شارع الحبيب بورقيبة، بني خيار، نابل"
+    },
+    {
+     "k": "الحالة",
+     "v": "منفّذ"
+    },
+    {
+     "k": "الخدمات",
+     "v": "تصميم داخلي، تجهيز، ديكور، متابعة الورش"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/salon-01.jpg",
+    "alt": "الصالون المنفّذ: كراسي وأريكة بلون العاج أمام القوس المجوّف الذي يحمل الشعار الذهبي، وأرض من الرخام الأبيض المعرّق",
+    "w": 1260,
+    "h": 787
+   },
+   "chip": "منفّذ · فوتوغرافيا",
+   "notice": "كل الصور في هذه الصفحة فوتوغرافية، التُقطت في عين المكان داخل المساحة المنفّذة. لا يوجد فيها أي تصور رقمي.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "المساحة",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "يشغل المركز طابقًا في بني خيار. تعيد إعادة التهيئة أخذه ككتلة واحدة: الاستقبال، ومنطقة المرايا، وركن الانتظار تُقرأ معًا، دون فواصل."
+    },
+    {
+     "type": "p",
+     "p": "الأرض من الرخام الأبيض المعرّق، مرصوفة ببلاطات كبيرة، وهي التي تمنح الوحدة. تبقى الجدران فاتحة، ولا يعود الذهبي إلا بلمسات: إطارات المرايا، التعليقات، الشعار."
+    },
+    {
+     "type": "h2",
+     "h2": "المواد"
+    },
+    {
+     "type": "p",
+     "p": "ثلاث مرايا مقوّسة بإطار ذهبي تُوزّع إيقاع جدار العمل، كل واحدة تحت كرتها الزجاجية. وبين قوسين مجوّفين، يشكّل لوح من الرخام المضلّع خلفية للكونسولات وفسحة في الجدار."
+    },
+    {
+     "type": "h2",
+     "h2": "الضوء"
+    },
+    {
+     "type": "p",
+     "p": "الإضاءة غير المباشرة تقوم بالجوهر: شريط ضوئي يرسم انحناء الجدار خلف الشاشة، ويُضاء القوسان بالطريقة نفسها. وفي المساء تبقى المساحة هادئة، دون ظلال قاسية."
+    },
+    {
+     "type": "h2",
+     "h2": "الشعار"
+    },
+    {
+     "type": "p",
+     "p": "في العمق، يحمل قوس مضاء شعار <span class=\"ltr\">GB</span> الخاص بالدار، فوق الأريكة: وهو المنظر الذي يستقبل الزائر عند الدخول."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "المنهج"
+    },
+    {
+     "type": "note",
+     "note": "اتبع هذا المشروع مسار الورشة، من اللقاء الأول إلى التسليم.",
+     "style": "margin-bottom:20px"
+    },
+    {
+     "type": "process",
+     "process": {
+      "steps": [
+       {
+        "h": "اللقاء والموجز",
+        "p": "الاستماع إلى المكان والاستخدامات والميزانية."
+       },
+       {
+        "h": "الدراسة والتصميم",
+        "p": "المخططات، توزيع المساحات، واختيار المواد."
+       },
+       {
+        "h": "التصور ثلاثي الأبعاد",
+        "p": "رؤية المساحة قبل تنفيذها."
+       },
+       {
+        "h": "العرض والجدول الزمني",
+        "p": "الأعمال والمواد والمراحل، مسعّرة وموقوتة."
+       },
+       {
+        "h": "التنفيذ والمتابعة",
+        "p": "تنسيق الحرف، وزيارة الورش ومراقبته."
+       },
+       {
+        "h": "التسليم",
+        "p": "تسليم المساحة منتهية، وإغلاق الملاحظات الأخيرة."
+       }
+      ],
+      "style": "grid-template-columns:1fr"
+     }
+    }
+   ],
+   "gallery": {
+    "num": "02",
+    "h2": "الصالون في سبع صور",
+    "lead": "التُقطت في عين المكان داخل المساحة المنفّذة. اضغط على صورة لتكبيرها.",
+    "tone": "beige",
+    "cls": "gallery",
+    "figures": [
+     {
+      "img": "assets/img/salon-02.jpg",
+      "alt": "القاعة من المدخل: أريكة في العمق تحت القوس الحامل للشعار، ومرايا مقوّسة على اليمين، وأرض رخامية",
+      "w": 1240,
+      "h": 930,
+      "label": "منفّذ · فوتوغرافيا",
+      "title": "القاعة من المدخل"
+     },
+     {
+      "img": "assets/img/salon-03.jpg",
+      "alt": "جدار المرايا: ثلاث مرايا مقوّسة بإطار ذهبي، وتعليقات بكرة زجاجية، وكراسي وطاولات مستديرة",
+      "w": 1240,
+      "h": 930,
+      "label": "منفّذ · فوتوغرافيا",
+      "title": "جدار المرايا"
+     },
+     {
+      "img": "assets/img/salon-04.jpg",
+      "alt": "المرايا الثلاث المقوّسة وكراتها الضوئية، وكرسي عاجي ومزهرية في المقدّمة",
+      "w": 969,
+      "h": 1212,
+      "label": "منفّذ · فوتوغرافيا",
+      "title": "المرايا الثلاث والكرات الضوئية"
+     },
+     {
+      "img": "assets/img/salon-05.jpg",
+      "alt": "لوح الرخام المضلّع بين قوسين مجوّفين، وكونسولات بأرجل رفيعة وباقات زهور",
+      "w": 930,
+      "h": 1162,
+      "label": "منفّذ · فوتوغرافيا",
+      "title": "اللوح المضلّع"
+     },
+     {
+      "img": "assets/img/salon-06.jpg",
+      "alt": "الجدار المنحني المضاء من أعلاه خلف الشاشة المعلّقة، وساعة ذهبية على اليمين، وأرض رخامية",
+      "w": 1165,
+      "h": 874,
+      "label": "منفّذ · فوتوغرافيا",
+      "title": "الجدار المنحني والشاشة"
+     },
+     {
+      "img": "assets/img/salon-07.jpg",
+      "alt": "الاستقبال: مرايا مقوّسة على اليسار، والجدار المنحني والشاشة في العمق، وأرض رخام بيضاء",
+      "w": 1197,
+      "h": 898,
+      "label": "منفّذ · فوتوغرافيا",
+      "title": "الاستقبال"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "<span class=\"num\">03</span>",
+    "h2": "مشاريع وتصورات أخرى",
+    "style": "cards--two",
+    "cards": [
+     {
+      "href": "portfolio.html",
+      "img": "assets/img/concept-restaurant.jpg",
+      "alt": "قاعة مطعم: مقاعد خضراء، طاولات رخام، وقوس نحو البار",
+      "w": 1600,
+      "h": 1067,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "مطعم ومقهى",
+      "text": "قاعات تُعاش نهارًا ومساءً: جلسات مريحة، صوت هادئ، وإضاءة مضبوطة كالمسرح."
+     },
+     {
+      "href": "portfolio.html",
+      "img": "assets/img/concept-bureau.jpg",
+      "alt": "قاعة اجتماعات بطاولة من الجوز ونوافذ كبيرة على المدينة",
+      "w": 819,
+      "h": 1200,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "مكاتب",
+      "text": "مساحات عمل يشعر فيها الزائر أنه متوقع: وضوح، سكون، ومواد تبعث الطمأنينة."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والمناطق المجاورة."
+   },
+   "cta_variant": "c"
+  }
+ }
+}

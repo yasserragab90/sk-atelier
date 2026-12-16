@@ -1,0 +1,396 @@
+{
+ "order": 15,
+ "slug": "projet-sk-creativity",
+ "pages": {
+  "fr": {
+   "title": "SK Creativity, keep it simple : concept 3D | SK ATELIER",
+   "desc": "Visualisation 3D d'un salon : arche, cheminée et mur de pierre. Étude de l'atelier SK ATELIER.",
+   "og_title": "SK Creativity, keep it simple : concept 3D | SK ATELIER",
+   "og_desc": "Visualisation 3D d'un salon : arche, cheminée et mur de pierre. Étude de l'atelier SK ATELIER.",
+   "nav_current": null,
+   "eyebrow": "Concept 3D · publié sur Instagram",
+   "h1": "SK Creativity — keep it simple",
+   "lead": "Un salon : arche, cheminée, mur de pierre et lumière douce.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Publication",
+     "v": "28 février 2024"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-sk-creativity.jpg",
+    "alt": "Salon : arche dans un mur de pierre, cheminée allumée et canapé clair",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montre l'image",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "Une arche ouvre le mur de pierre, une cheminée s'allume au ras du sol, et la lumière du plafonnier tombe en douceur sur le canapé. C'est l'étude que l'atelier a publiée sous la phrase « Keep it simple, but don't forget your basics »."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    },
+    {
+     "type": "quote",
+     "quote": "SK Creativity<br>\"Keep it simple, but don't forget your basics\"<br>By Siwar Kabbous",
+     "cite": "Légende d'origine — <a href=\"https://www.instagram.com/p/C35Lp2bNWpN/\" target=\"_blank\" rel=\"noopener noreferrer\">voir la publication</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Sur Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Publié le 28 février 2024 par <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/p/C35Lp2bNWpN/\" target=\"_blank\" rel=\"noopener noreferrer\">Voir la publication d'origine</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-chambre-fille.html",
+      "img": "assets/img/proj-chambre-fille-sm.jpg",
+      "alt": "Chambre de fille : lit central, panneau mural texturé et rangements",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Chambre fille",
+      "text": "Une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements."
+     },
+     {
+      "href": "projet-hammam-oriental.html",
+      "img": "assets/img/proj-hammam-oriental-sm.jpg",
+      "alt": "Hammam oriental : arcs festonnés, zellige vert et blanc, lanternes",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Hammam oriental",
+      "text": "Un hammam oriental : arcs, zellige et lumière chaude."
+     },
+     {
+      "href": "projet-salon-nocturne.html",
+      "img": "assets/img/proj-salon-nocturne-sm.jpg",
+      "alt": "Salon de nuit : canapé blanc, étagères éclairées et longs rideaux",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Salon nocturne",
+      "text": "Un salon de nuit : canapé blanc, étagères éclairées et longs rideaux."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "SK Creativity, keep it simple: 3D concept | SK ATELIER",
+   "desc": "3D visualisation of a living room: arch, fireplace and stone wall. A study by SK ATELIER.",
+   "og_title": "SK Creativity, keep it simple: 3D concept | SK ATELIER",
+   "og_desc": "3D visualisation of a living room: arch, fireplace and stone wall. A study by SK ATELIER.",
+   "nav_current": null,
+   "eyebrow": "3D concept · published on Instagram",
+   "h1": "SK Creativity — keep it simple",
+   "lead": "A living room: arch, fireplace, stone wall and soft light.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Published",
+     "v": "28 February 2024"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-sk-creativity.jpg",
+    "alt": "Living room: arch in a stone wall, lit fireplace and pale sofa",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the image shows",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "An arch opens the stone wall, a fireplace lights at floor level, and the ceiling light falls softly on the sofa. It is the study the studio published under the line “Keep it simple, but don't forget your basics”."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or completion date is claimed for this project."
+    },
+    {
+     "type": "quote",
+     "quote": "SK Creativity<br>\"Keep it simple, but don't forget your basics\"<br>By Siwar Kabbous",
+     "cite": "Original caption — <a href=\"https://www.instagram.com/p/C35Lp2bNWpN/\" target=\"_blank\" rel=\"noopener noreferrer\">view the post</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "On Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Published 28 February 2024 by <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/p/C35Lp2bNWpN/\" target=\"_blank\" rel=\"noopener noreferrer\">View the original post</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-chambre-fille.html",
+      "img": "assets/img/proj-chambre-fille-sm.jpg",
+      "alt": "Girl's bedroom: central bed, textured wall panel and storage",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Girl's bedroom",
+      "text": "A girl's bedroom: upholstered headboard, indirect light and storage."
+     },
+     {
+      "href": "projet-hammam-oriental.html",
+      "img": "assets/img/proj-hammam-oriental-sm.jpg",
+      "alt": "Oriental hammam: scalloped arches, green and white zellige, lanterns",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Oriental hammam",
+      "text": "An oriental hammam: arches, zellige and warm light."
+     },
+     {
+      "href": "projet-salon-nocturne.html",
+      "img": "assets/img/proj-salon-nocturne-sm.jpg",
+      "alt": "Living room at night: white sofa, lit shelves and long curtains",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Evening living room",
+      "text": "A living room at night: white sofa, lit shelves and long curtains."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "SK Creativity، البساطة أولاً: تصور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لصالون: قوس، مدفأة وجدار من الحجر.",
+   "og_title": "SK Creativity، البساطة أولاً: تصور ثلاثي الأبعاد | SK ATELIER",
+   "og_desc": "تصور ثلاثي الأبعاد لصالون: قوس، مدفأة وجدار من الحجر.",
+   "nav_current": null,
+   "eyebrow": "تصور ثلاثي الأبعاد · منشور على إنستغرام",
+   "h1": "SK Creativity — البساطة أولاً",
+   "lead": "صالون: قوس ومدفأة وجدار من الحجر وضوء هادئ.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "النشر",
+     "v": "28 فبراير 2024"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-sk-creativity.jpg",
+    "alt": "صالون: قوس في جدار حجري ومدفأة وأريكة فاتحة",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصورة",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "قوس يفتح الجدار الحجري، ومدفأة تشتعل عند الأرض، وضوء السقف ينزل بهدوء على الأريكة. وهي الدراسة التي نشرتها الورشة تحت عبارة «Keep it simple, but don't forget your basics»."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما هو مؤكد: لا مساحات ولا ميزانيات ولا تواريخ تسليم تُعلن لهذا المشروع."
+    },
+    {
+     "type": "quote",
+     "quote": "<span dir=\"ltr\" style=\"display:block;text-align:left\">SK Creativity<br>\"Keep it simple, but don't forget your basics\"<br>By Siwar Kabbous</span>",
+     "cite": "النص الأصلي — <a href=\"https://www.instagram.com/p/C35Lp2bNWpN/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة على إنستغرام</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "على إنستغرام"
+    },
+    {
+     "type": "note",
+     "note": "نُشر في 28 فبراير 2024 من حساب <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/p/C35Lp2bNWpN/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة الأصلية</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-chambre-fille.html",
+      "img": "assets/img/proj-chambre-fille-sm.jpg",
+      "alt": "غرفة فتاة: سرير في الوسط ولوح جدار منقّش وخزائن",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "غرفة فتاة",
+      "text": "غرفة فتاة: جدار منجّد وإضاءة غير مباشرة وخزائن."
+     },
+     {
+      "href": "projet-hammam-oriental.html",
+      "img": "assets/img/proj-hammam-oriental-sm.jpg",
+      "alt": "حمّام شرقي: أقواس مسنّنة وزليج أخضر وأبيض وفوانيس",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "حمّام شرقي",
+      "text": "حمّام شرقي: أقواس وزليج وضوء دافئ."
+     },
+     {
+      "href": "projet-salon-nocturne.html",
+      "img": "assets/img/proj-salon-nocturne-sm.jpg",
+      "alt": "صالون ليلي: أريكة بيضاء ورفوف مضاءة وستائر طويلة",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "صالون ليلي",
+      "text": "صالون ليلي: أريكة بيضاء ورفوف مضاءة وستائر طويلة."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "cta_variant": "a"
+  }
+ },
+ "card": {
+  "img": "assets/img/proj-sk-creativity-sm.jpg",
+  "w": 760,
+  "h": 570,
+  "cats": [
+   "residentiel",
+   "interieur",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "SK Creativity — keep it simple",
+   "en": "SK Creativity — keep it simple",
+   "ar": "SK Creativity — البساطة أولاً"
+  },
+  "text": {
+   "fr": "Un salon : arche, cheminée, mur de pierre et lumière douce.",
+   "en": "A living room: arch, fireplace, stone wall and soft light.",
+   "ar": "صالون: قوس ومدفأة وجدار من الحجر وضوء هادئ."
+  },
+  "alt": {
+   "fr": "Un salon : arche, cheminée, mur de pierre et lumière douce.",
+   "en": "A living room: arch, fireplace, stone wall and soft light.",
+   "ar": "صالون: قوس ومدفأة وجدار من الحجر وضوء هادئ."
+  }
+ }
+}

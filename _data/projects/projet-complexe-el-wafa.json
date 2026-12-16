@@ -1,0 +1,396 @@
+{
+ "order": 2,
+ "slug": "projet-complexe-el-wafa",
+ "card": {
+  "img": "assets/img/proj-complexe-el-wafa-1-sm.jpg",
+  "w": 800,
+  "h": 450,
+  "cats": [
+   "residentiel",
+   "architecture",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "Complexe résidentiel à El Wafa, Nabeul",
+   "en": "Residential complex in El Wafa, Nabeul",
+   "ar": "مجمع سكني في الوفاء، نابل"
+  },
+  "text": {
+   "fr": "Un complexe à El Wafa : commerces en bas, logements au-dessus, balcons plantés.",
+   "en": "A complex in El Wafa: shops below, housing above, planted balconies.",
+   "ar": "مجمع في الوفاء: محلات في الأسفل وسكن في الأعلى وشرفات مشجّرة."
+  },
+  "alt": {
+   "fr": "Complexe résidentiel à El Wafa : volumes blancs sur soubassement de pierre, balcons plantés et entrée en double hauteur",
+   "en": "Residential complex in El Wafa: white volumes on a stone base, planted balconies and a double-height entrance",
+   "ar": "مجمع سكني في الوفاء: كتل بيضاء على قاعدة من الحجر، وشرفات مشجّرة ومدخل بارتفاع طابقين"
+  }
+ },
+ "pages": {
+  "fr": {
+   "title": "Complexe résidentiel à El Wafa, Nabeul : visualisation 3D | SK ATELIER",
+   "desc": "Visualisation 3D d'un complexe résidentiel à El Wafa, près de Nabeul : commerces au rez-de-chaussée, logements au-dessus. Concept de l'atelier SK ATELIER.",
+   "eyebrow": "Concept 3D · envoyé par l'atelier",
+   "h1": "Complexe résidentiel à El Wafa, Nabeul",
+   "lead": "Un complexe résidentiel à El Wafa, près de Nabeul : des commerces au rez-de-chaussée et des logements au-dessus.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Lieu",
+     "v": "El Wafa, Nabeul"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Reçu",
+     "v": "16 décembre 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-complexe-el-wafa-1.jpg",
+    "alt": "Complexe résidentiel à El Wafa : volumes blancs sur soubassement de pierre, balcons plantés et entrée en double hauteur",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montre l'image",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "Le complexe se lit comme un empilement de volumes blancs posés sur un soubassement de pierre claire. Les balcons sont plantés, les fenêtres encadrées de noir, et l'entrée s'enfonce en double hauteur derrière ses poteaux."
+    },
+    {
+     "type": "p",
+     "p": "La lumière du matin sépare les plans ; des bandeaux lumineux verticaux marquent le hall. Le végétal monte jusqu'aux terrasses, où les palmiers dépassent des acrotères."
+    },
+    {
+     "type": "p",
+     "p": "Le rez-de-chaussée est commercial, les logements occupent les étages."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images transmises par l'atelier le 16 décembre 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-immeuble-beni-khiar.html",
+      "img": "assets/img/proj-immeuble-beni-khiar-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "Concept 3D",
+      "title": "Immeuble commercial à Béni Khiar",
+      "text": "Un immeuble de rapport à Béni Khiar : showroom, espace de loisirs pour enfants et salon de thé.",
+      "alt": "Immeuble commercial à Béni Khiar : façade d'angle en blanc cassé, rideau de verre à l'étage, écran ajouré et loggia plantée au dernier niveau"
+     },
+     {
+      "href": "projet-salle-polyvalente.html",
+      "img": "assets/img/proj-salle-polyvalente-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "Concept 3D",
+      "title": "Salle polyvalente",
+      "text": "Une salle polyvalente : postes de travail, salle de réunion et coin détente.",
+      "alt": "Salle polyvalente : poste de travail courbe, plafond bleu portant un rideau de feuillage et cloisons vitrées"
+     },
+     {
+      "href": "projet-loft-maamoura.html",
+      "img": "assets/img/proj-loft-maamoura-1-sm.jpg",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Loft à Maamoura",
+      "text": "Un loft à Maamoura : arches, marbre et boiseries, du salon à la chambre.",
+      "alt": "Un loft à Maamoura : salon sous arches, marbre et boiseries."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "nav_current": null,
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "Residential complex in El Wafa, Nabeul: 3D visualisation | SK ATELIER",
+   "desc": "3D visualisation of a residential complex in El Wafa, near Nabeul: shops at ground level, housing above. A concept by the studio SK ATELIER.",
+   "eyebrow": "3D concept · sent by the studio",
+   "h1": "Residential complex in El Wafa, Nabeul",
+   "lead": "A residential complex in El Wafa, near Nabeul: shops at ground level and housing above.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Location",
+     "v": "El Wafa, Nabeul"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Received",
+     "v": "16 December 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-complexe-el-wafa-1.jpg",
+    "alt": "Residential complex in El Wafa: white volumes on a stone base, planted balconies and a double-height entrance",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the image shows",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "The complex reads as a stack of white volumes set on a pale stone base. The balconies are planted, the windows framed in black, and the entrance recesses into a double-height void behind its columns."
+    },
+    {
+     "type": "p",
+     "p": "Morning light separates the planes; vertical strips of light mark the hall. Planting climbs to the terraces, where palms rise above the parapets."
+    },
+    {
+     "type": "p",
+     "p": "The ground floor is commercial, the flats take the floors above."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or delivery date is announced for this project."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images sent by the studio on 16 December 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-immeuble-beni-khiar.html",
+      "img": "assets/img/proj-immeuble-beni-khiar-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "3D concept",
+      "title": "Commercial building in Beni Khiar",
+      "text": "A commercial building in Beni Khiar: showroom, children's leisure space and tea salon.",
+      "alt": "Commercial building in Beni Khiar: corner facade in off-white, a glass curtain wall above the ground floor, a perforated screen and a planted loggia at the top"
+     },
+     {
+      "href": "projet-salle-polyvalente.html",
+      "img": "assets/img/proj-salle-polyvalente-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "3D concept",
+      "title": "Multipurpose hall",
+      "text": "A multipurpose hall: workstations, a meeting room and a lounge corner.",
+      "alt": "Multipurpose hall: a curved workstation, a blue ceiling under a curtain of foliage and glass partitions"
+     },
+     {
+      "href": "projet-loft-maamoura.html",
+      "img": "assets/img/proj-loft-maamoura-1-sm.jpg",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Loft in Maamoura",
+      "text": "A loft in Maamoura: arches, marble and wood panelling, from living room to bedroom.",
+      "alt": "A loft in Maamoura: living room under arches, marble and wood panelling."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "nav_current": null,
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "مجمع سكني في الوفاء، نابل: تصور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لمجمع سكني في الوفاء قرب نابل: محلات في الطابق الأرضي وسكن فوقها. تصور من الورشة SK ATELIER.",
+   "eyebrow": "تصور ثلاثي الأبعاد · مُرسل من الورشة",
+   "h1": "مجمع سكني في الوفاء، نابل",
+   "lead": "مجمع سكني في الوفاء قرب نابل: محلات في الطابق الأرضي وسكن فوقها.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "المكان",
+     "v": "الوفاء، نابل"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "الاستلام",
+     "v": "16 ديسمبر 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-complexe-el-wafa-1.jpg",
+    "alt": "مجمع سكني في الوفاء: كتل بيضاء على قاعدة من الحجر، وشرفات مشجّرة ومدخل بارتفاع طابقين",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصورة",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "يُقرأ المجمع كتراكم من الكتل البيضاء على قاعدة من الحجر الفاتح. الشرفات مشجّرة والنوافذ بإطارات سوداء، والمدخل يغور بارتفاع طابقين خلف أعمدته."
+    },
+    {
+     "type": "p",
+     "p": "ضوء الصباح يفصل المستويات؛ وأشرطة ضوئية عمودية تعلن المدخل. النباتات تصعد إلى التراسات حيث تتجاوز النخيل حواجز السطح."
+    },
+    {
+     "type": "p",
+     "p": "الطابق الأرضي تجاري، والسكن يشغل الطوابق العليا."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما تم التحقق منه: لا مساحة ولا ميزانية ولا موعد تسليم يُعلن عن هذا المشروع."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "المصدر"
+    },
+    {
+     "type": "note",
+     "note": "صور أرسلتها الورشة في 16 ديسمبر 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-immeuble-beni-khiar.html",
+      "img": "assets/img/proj-immeuble-beni-khiar-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "مبنى تجاري في بني خيار",
+      "text": "مبنى تجاري في بني خيار: صالة عرض وفضاء ترفيهي للأطفال وصالون شاي.",
+      "alt": "مبنى تجاري في بني خيار: واجهة زاوية بلون أبيض مكسور، واجهة زجاجية في الطابق الأول، وحاجز مثقّب وشرفة مشجّرة في الأعلى"
+     },
+     {
+      "href": "projet-salle-polyvalente.html",
+      "img": "assets/img/proj-salle-polyvalente-1-sm.jpg",
+      "w": 800,
+      "h": 450,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "قاعة متعددة الاستخدامات",
+      "text": "قاعة متعددة الاستخدامات: مساحات عمل وقاعة اجتماعات وركن استراحة.",
+      "alt": "قاعة متعددة الاستخدامات: مكتب منحنٍ وسقف أزرق يحمل ستارة من الأوراق وقواطع زجاجية"
+     },
+     {
+      "href": "projet-loft-maamoura.html",
+      "img": "assets/img/proj-loft-maamoura-1-sm.jpg",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "لوفت في المعمورة",
+      "text": "لوفت في المعمورة: أقواس ورخام وأخشاب، من الصالون إلى غرفة النوم.",
+      "alt": "لوفت في المعمورة: صالون تحت أقواس ورخام وأخشاب."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "nav_current": null,
+   "cta_variant": "a"
+  }
+ }
+}

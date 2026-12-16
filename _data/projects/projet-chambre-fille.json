@@ -1,0 +1,410 @@
+{
+ "order": 16,
+ "slug": "projet-chambre-fille",
+ "pages": {
+  "fr": {
+   "title": "Chambre fille : aménagement et décoration 3D | SK ATELIER",
+   "desc": "Visualisation 3D d'une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements.",
+   "og_title": "Chambre fille : aménagement et décoration 3D | SK ATELIER",
+   "og_desc": "Visualisation 3D d'une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements.",
+   "nav_current": null,
+   "eyebrow": "Concept 3D · publié sur Instagram",
+   "h1": "Chambre fille",
+   "lead": "Une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Plateforme",
+     "v": "3ds Max + V-Ray 5"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Publication",
+     "v": "7 décembre 2023"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-chambre-fille.jpg",
+    "alt": "Chambre de fille : lit central, panneau mural texturé et rangements",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montre l'image",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "Le lit occupe le centre, devant un panneau mural texturé. Les rangements montent jusqu'au plafond d'un côté ; de l'autre, un bureau longe la fenêtre. La lumière indirecte longe les murs."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    },
+    {
+     "type": "quote",
+     "quote": "Projet: Aménagement + décoration d'une chambre fille<br>Platforme: 3ds max +vray5<br>Réaliser par : SK creativity (siwar kabbous)",
+     "cite": "Légende d'origine — <a href=\"https://www.instagram.com/reel/C0jl3jXNG_Y/\" target=\"_blank\" rel=\"noopener noreferrer\">voir la publication</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Sur Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Publié le 7 décembre 2023 par <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/C0jl3jXNG_Y/\" target=\"_blank\" rel=\"noopener noreferrer\">Voir la publication d'origine</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-hammam-oriental.html",
+      "img": "assets/img/proj-hammam-oriental-sm.jpg",
+      "alt": "Hammam oriental : arcs festonnés, zellige vert et blanc, lanternes",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Hammam oriental",
+      "text": "Un hammam oriental : arcs, zellige et lumière chaude."
+     },
+     {
+      "href": "projet-salon-nocturne.html",
+      "img": "assets/img/proj-salon-nocturne-sm.jpg",
+      "alt": "Salon de nuit : canapé blanc, étagères éclairées et longs rideaux",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Salon nocturne",
+      "text": "Un salon de nuit : canapé blanc, étagères éclairées et longs rideaux."
+     },
+     {
+      "href": "projet-villa-tunis.html",
+      "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+      "alt": "Villa à Tunis de nuit : bassin éclairé, façade courbe et pièces allumées",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Villa sise à Tunis",
+      "text": "Une villa à Tunis, vue de nuit puis de jour : volumes en courbes, terrasse et bassin."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "Girl's bedroom: 3D layout and decoration | SK ATELIER",
+   "desc": "3D visualisation of a girl's bedroom: upholstered headboard, indirect light and storage.",
+   "og_title": "Girl's bedroom: 3D layout and decoration | SK ATELIER",
+   "og_desc": "3D visualisation of a girl's bedroom: upholstered headboard, indirect light and storage.",
+   "nav_current": null,
+   "eyebrow": "3D concept · published on Instagram",
+   "h1": "Girl's bedroom",
+   "lead": "A girl's bedroom: upholstered headboard, indirect light and storage.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Platform",
+     "v": "3ds Max + V-Ray 5"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Published",
+     "v": "7 December 2023"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-chambre-fille.jpg",
+    "alt": "Girl's bedroom: central bed, textured wall panel and storage",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the image shows",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "The bed holds the centre, in front of a textured wall panel. Storage rises to the ceiling on one side; on the other, a desk runs along the window. Indirect light follows the walls."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or completion date is claimed for this project."
+    },
+    {
+     "type": "quote",
+     "quote": "Project: layout and decoration of a girl's bedroom<br>Platform: 3ds max + vray5<br>Made by: SK creativity (siwar kabbous)",
+     "cite": "Original caption — <a href=\"https://www.instagram.com/reel/C0jl3jXNG_Y/\" target=\"_blank\" rel=\"noopener noreferrer\">view the post</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "On Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Published 7 December 2023 by <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/C0jl3jXNG_Y/\" target=\"_blank\" rel=\"noopener noreferrer\">View the original post</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-hammam-oriental.html",
+      "img": "assets/img/proj-hammam-oriental-sm.jpg",
+      "alt": "Oriental hammam: scalloped arches, green and white zellige, lanterns",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Oriental hammam",
+      "text": "An oriental hammam: arches, zellige and warm light."
+     },
+     {
+      "href": "projet-salon-nocturne.html",
+      "img": "assets/img/proj-salon-nocturne-sm.jpg",
+      "alt": "Living room at night: white sofa, lit shelves and long curtains",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Evening living room",
+      "text": "A living room at night: white sofa, lit shelves and long curtains."
+     },
+     {
+      "href": "projet-villa-tunis.html",
+      "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+      "alt": "Villa in Tunis at night: lit pool, curved façade and lit rooms",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Villa in Tunis",
+      "text": "A villa in Tunis, seen by night then by day: curved volumes, terrace and pool."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "غرفة فتاة: تجهيز وديكور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لغرفة فتاة: جدار منجّد، إضاءة غير مباشرة وخزائن.",
+   "og_title": "غرفة فتاة: تجهيز وديكور ثلاثي الأبعاد | SK ATELIER",
+   "og_desc": "تصور ثلاثي الأبعاد لغرفة فتاة: جدار منجّد، إضاءة غير مباشرة وخزائن.",
+   "nav_current": null,
+   "eyebrow": "تصور ثلاثي الأبعاد · منشور على إنستغرام",
+   "h1": "غرفة فتاة",
+   "lead": "غرفة فتاة: جدار منجّد وإضاءة غير مباشرة وخزائن.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "البرنامج",
+     "v": "3ds Max + V-Ray 5",
+     "vcls": "v ltr",
+     "vdir": "ltr"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "النشر",
+     "v": "7 ديسمبر 2023"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-chambre-fille.jpg",
+    "alt": "غرفة فتاة: سرير في الوسط ولوح جدار منقّش وخزائن",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصورة",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "السرير في الوسط، أمام لوح جدار منقّش. والخزائن تصعد إلى السقف من جهة؛ ومن الجهة الأخرى يمتد مكتب بمحاذاة النافذة. والإضاءة غير المباشرة تسير على طول الجدران."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما هو مؤكد: لا مساحات ولا ميزانيات ولا تواريخ تسليم تُعلن لهذا المشروع."
+    },
+    {
+     "type": "quote",
+     "quote": "<span dir=\"ltr\" style=\"display:block;text-align:left\">Projet: Aménagement + décoration d'une chambre fille<br>Platforme: 3ds max +vray5<br>Réaliser par : SK creativity (siwar kabbous)</span>",
+     "cite": "النص الأصلي — <a href=\"https://www.instagram.com/reel/C0jl3jXNG_Y/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة على إنستغرام</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "على إنستغرام"
+    },
+    {
+     "type": "note",
+     "note": "نُشر في 7 ديسمبر 2023 من حساب <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/C0jl3jXNG_Y/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة الأصلية</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-hammam-oriental.html",
+      "img": "assets/img/proj-hammam-oriental-sm.jpg",
+      "alt": "حمّام شرقي: أقواس مسنّنة وزليج أخضر وأبيض وفوانيس",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "حمّام شرقي",
+      "text": "حمّام شرقي: أقواس وزليج وضوء دافئ."
+     },
+     {
+      "href": "projet-salon-nocturne.html",
+      "img": "assets/img/proj-salon-nocturne-sm.jpg",
+      "alt": "صالون ليلي: أريكة بيضاء ورفوف مضاءة وستائر طويلة",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "صالون ليلي",
+      "text": "صالون ليلي: أريكة بيضاء ورفوف مضاءة وستائر طويلة."
+     },
+     {
+      "href": "projet-villa-tunis.html",
+      "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+      "alt": "فيلا في تونس ليلاً: حوض مضاء وواجهة منحنية",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "فيلا في تونس",
+      "text": "فيلا في تونس، ليلاً ونهاراً: كتل منحنية، تراس وحوض."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "cta_variant": "a"
+  }
+ },
+ "card": {
+  "img": "assets/img/proj-chambre-fille-sm.jpg",
+  "w": 760,
+  "h": 570,
+  "cats": [
+   "residentiel",
+   "interieur",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "Chambre fille",
+   "en": "Girl's bedroom",
+   "ar": "غرفة فتاة"
+  },
+  "text": {
+   "fr": "Une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements.",
+   "en": "A girl's bedroom: upholstered headboard, indirect light and storage.",
+   "ar": "غرفة فتاة: جدار منجّد وإضاءة غير مباشرة وخزائن."
+  },
+  "alt": {
+   "fr": "Une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements.",
+   "en": "A girl's bedroom: upholstered headboard, indirect light and storage.",
+   "ar": "غرفة فتاة: جدار منجّد وإضاءة غير مباشرة وخزائن."
+  }
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "order": 8,
+ "slug": "projet-ariana-2",
+ "pages": {
+  "fr": {
+   "title": "Villa à l'Ariana, variante : visualisation 3D | SK ATELIER",
+   "desc": "Visualisation 3D d'une villa néoclassique à l'Ariana : baies courbes, balustrades, élévation sur rue de jour et façade éclairée de nuit.",
+   "og_desc": "Visualisation 3D d'une villa néoclassique à l'Ariana : baies courbes, balustrades, élévation sur rue de jour et façade éclairée de nuit.",
+   "nav_current": null,
+   "eyebrow": "Concept 3D · envoyé par l'atelier",
+   "h1": "Villa à l'Ariana — variante",
+   "lead": "Une villa néoclassique à l'Ariana : baies courbes, balustrades et corniches, vue sur rue de jour puis éclairée de nuit.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Lieu",
+     "v": "Ariana, Tunis"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Reçu",
+     "v": "15 décembre 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-ariana-2-1.jpg",
+    "alt": "Villa à l'Ariana de jour : façade crème, baies courbes, balustrades et mur de clôture orné",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montrent les images",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "Deux moments du même projet : l'élévation sur rue en journée, puis la façade éclairée par le bas, avec le bassin et les massifs plantés."
+    },
+    {
+     "type": "p",
+     "p": "Le vocabulaire est classique — colonnes, balustres, corniches — tenu par des lignes simples et une lumière chaude."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images transmises par l'atelier le 15 décembre 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-ariana-2-2.jpg",
+      "alt": "Villa à l'Ariana de nuit : façade illuminée, bassin et plantations",
+      "w": 1600,
+      "h": 901,
+      "label": "Concept 3D · non réalisé",
+      "title": "La façade de nuit",
+      "cap": "Concept 3D · non réalisé"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-loft-maamoura.html",
+      "img": "assets/img/proj-loft-maamoura-1-sm.jpg",
+      "alt": "Un loft à Maamoura : salon sous arches, marbre et boiseries.",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Loft à Maamoura",
+      "text": "Un loft à Maamoura : arches, marbre et boiseries, du salon à la chambre."
+     },
+     {
+      "href": "projet-villa-maamoura.html",
+      "img": "assets/img/proj-villa-maamoura-1-sm.jpg",
+      "alt": "Une villa à Maamoura : volumes blancs, pierre claire et palmiers.",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Villa à Maamoura",
+      "text": "Une villa à Maamoura : volumes blancs, bandeaux de pierre et jardin."
+     },
+     {
+      "href": "projet-villa-tunis.html",
+      "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+      "alt": "Une villa à Tunis, vue de nuit puis de jour : volumes en courbes, terrasse et bassin.",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Villa sise à Tunis",
+      "text": "Une villa à Tunis, vue de nuit puis de jour : volumes en courbes, terrasse et bassin."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "Villa in Ariana, variant: 3D visualisation | SK ATELIER",
+   "desc": "3D visualisation of a neoclassical villa in Ariana: curved bays, balustrades, street elevation by day and façade lit at night.",
+   "og_title": "Villa in Ariana, variant: 3D visualisation | SK ATELIER",
+   "og_desc": "3D visualisation of a neoclassical villa in Ariana: curved bays, balustrades, street elevation by day and façade lit at night.",
+   "nav_current": null,
+   "eyebrow": "3D concept · sent by the studio",
+   "h1": "Villa in Ariana — variant",
+   "lead": "A neoclassical villa in Ariana: curved bays, balustrades and cornices, seen from the street by day then lit at night.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Location",
+     "v": "Ariana, Tunis"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Received",
+     "v": "15 December 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-ariana-2-1.jpg",
+    "alt": "Villa in Ariana by day: cream façade, curved bays, balustrades and an ornate boundary wall",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the images show",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "Two moments of the same project: the street elevation by day, then the façade lit from below, with the pool and planted beds."
+    },
+    {
+     "type": "p",
+     "p": "The vocabulary is classical — columns, balusters, cornices — held by simple lines and warm light."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or completion date is claimed for this project."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Source"
+    },
+    {
+     "type": "note",
+     "note": "Images sent by the studio on 15 December 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-ariana-2-2.jpg",
+      "alt": "Villa in Ariana at night: illuminated façade, pool and planting",
+      "w": 1600,
+      "h": 901,
+      "label": "3D concept · not built",
+      "title": "The façade at night",
+      "cap": "3D concept · not built"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-loft-maamoura.html",
+      "img": "assets/img/proj-loft-maamoura-1-sm.jpg",
+      "alt": "A loft in Maamoura: living room under arches, marble and wood panelling.",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Loft in Maamoura",
+      "text": "A loft in Maamoura: arches, marble and wood panelling, from living room to bedroom."
+     },
+     {
+      "href": "projet-villa-maamoura.html",
+      "img": "assets/img/proj-villa-maamoura-1-sm.jpg",
+      "alt": "A villa in Maamoura: white volumes, pale stone and palms.",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Villa in Maamoura",
+      "text": "A villa in Maamoura: white volumes, bands of stone and garden."
+     },
+     {
+      "href": "projet-villa-tunis.html",
+      "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+      "alt": "A villa in Tunis, seen by night then by day: curved volumes, terrace and pool.",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Villa in Tunis",
+      "text": "A villa in Tunis, seen by night then by day: curved volumes, terrace and pool."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "فيلا في أريانة، نسخة: تصور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لفيلا كلاسيكية جديدة في أريانة: واجهات منحنية، درابزين، إطلالة على الشارع نهاراً وواجهة مضاءة ليلاً.",
+   "og_desc": "تصور ثلاثي الأبعاد لفيلا كلاسيكية جديدة في أريانة: واجهات منحنية، درابزين، إطلالة على الشارع نهاراً وواجهة مضاءة ليلاً.",
+   "nav_current": null,
+   "eyebrow": "تصور ثلاثي الأبعاد · مُرسل من الورشة",
+   "h1": "فيلا في أريانة — نسخة",
+   "lead": "فيلا كلاسيكية جديدة في أريانة: واجهات منحنية ودرابزين وزخارف، إطلالة على الشارع نهاراً ثم مضاءة ليلاً.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "المكان",
+     "v": "أريانة، تونس"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "الاستلام",
+     "v": "15 ديسمبر 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-ariana-2-1.jpg",
+    "alt": "فيلا في أريانة نهاراً: واجهة كريمية، فتحات منحنية ودرابزين وسور مزخرف",
+    "w": 1600,
+    "h": 900
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصور",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "لحظتان للمشروع نفسه: الواجهة على الشارع في النهار، ثم الواجهة مضاءة من الأسفل مع الحوض والغراسات."
+    },
+    {
+     "type": "p",
+     "p": "المفردات كلاسيكية — أعمدة ودرابزين وكورنيشات — تحكمها خطوط بسيطة وضوء دافئ."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما هو مؤكد: لا مساحات ولا ميزانيات ولا تواريخ تسليم تُعلن لهذا المشروع."
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "المصدر"
+    },
+    {
+     "type": "note",
+     "note": "صور أرسلتها الورشة في 15 ديسمبر 2026."
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": {
+    "num": null,
+    "h2": null,
+    "lead": null,
+    "tone": "beige",
+    "cls": "gallery gallery--two",
+    "figures": [
+     {
+      "img": "assets/img/proj-ariana-2-2.jpg",
+      "alt": "فيلا في أريانة ليلاً: واجهة مضاءة وحوض وغراسات",
+      "w": 1600,
+      "h": 901,
+      "label": "تصور ثلاثي الأبعاد · غير منفّذ",
+      "title": "الواجهة ليلاً",
+      "cap": "تصور ثلاثي الأبعاد · غير منفّذ"
+     }
+    ]
+   },
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-loft-maamoura.html",
+      "img": "assets/img/proj-loft-maamoura-1-sm.jpg",
+      "alt": "لوفت في المعمورة: صالون تحت أقواس ورخام وأخشاب.",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "لوفت في المعمورة",
+      "text": "لوفت في المعمورة: أقواس ورخام وأخشاب، من الصالون إلى غرفة النوم."
+     },
+     {
+      "href": "projet-villa-maamoura.html",
+      "img": "assets/img/proj-villa-maamoura-1-sm.jpg",
+      "alt": "فيلا في المعمورة: كتل بيضاء وحجر فاتح ونخيل.",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "فيلا في المعمورة",
+      "text": "فيلا في المعمورة: كتل بيضاء وأشرطة من الحجر والحديقة."
+     },
+     {
+      "href": "projet-villa-tunis.html",
+      "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+      "alt": "فيلا في تونس، ليلاً ونهاراً: كتل منحنية وتراس وحوض.",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "فيلا في تونس",
+      "text": "فيلا في تونس، ليلاً ونهاراً: كتل منحنية وتراس وحوض."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "cta_variant": "b"
+  }
+ },
+ "card": {
+  "img": "assets/img/proj-ariana-2-1-sm.jpg",
+  "w": 760,
+  "h": 570,
+  "cats": [
+   "residentiel",
+   "architecture",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "Villa à l'Ariana — variante",
+   "en": "Villa in Ariana — variant",
+   "ar": "فيلا في أريانة — نسخة"
+  },
+  "text": {
+   "fr": "Une villa néoclassique à l'Ariana, de jour puis éclairée de nuit.",
+   "en": "A neoclassical villa in Ariana, by day then lit at night.",
+   "ar": "فيلا كلاسيكية جديدة في أريانة، نهاراً وليلاً."
+  },
+  "alt": {
+   "fr": "Une villa à l'Ariana : façade néoclassique, baies courbes et balustrades.",
+   "en": "A villa in Ariana: neoclassical façade, curved bays and balustrades.",
+   "ar": "فيلا في أريانة: واجهة كلاسيكية وفتحات منحنية ودرابزين."
+  }
+ }
+}

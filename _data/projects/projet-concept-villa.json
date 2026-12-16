@@ -1,0 +1,396 @@
+{
+ "order": 12,
+ "slug": "projet-concept-villa",
+ "pages": {
+  "fr": {
+   "title": "Nouveau concept de villa : visualisation 3D | SK ATELIER",
+   "desc": "Visualisation 3D d'une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin.",
+   "og_title": "Nouveau concept de villa : visualisation 3D | SK ATELIER",
+   "og_desc": "Visualisation 3D d'une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin.",
+   "nav_current": null,
+   "eyebrow": "Concept 3D · publié sur Instagram",
+   "h1": "Nouveau concept de villa",
+   "lead": "Une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "Visualisation 3D"
+    },
+    {
+     "k": "Statut",
+     "v": "Concept · non réalisé"
+    },
+    {
+     "k": "Publication",
+     "v": "31 août 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-concept-villa.jpg",
+    "alt": "Façade d'une villa vue depuis la rue : volumes blancs, mur bas et jardin",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "Concept 3D · non réalisé",
+   "notice": "Cette image est une visualisation 3D produite par l'atelier. Ce projet n'a pas été photographié : il est présenté à l'état de concept, jamais comme un espace livré.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "Ce que montre l'image",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "La vue est prise depuis la chaussée : la maison se tient en retrait, derrière un mur bas et une bande plantée. Deux volumes se répondent, séparés par un patio."
+    },
+    {
+     "type": "p",
+     "p": "L'atelier ne publie que ce qui est vérifié : ni surface, ni budget, ni date de livraison ne sont annoncés pour ce projet."
+    },
+    {
+     "type": "quote",
+     "quote": "#décoration #villa #newone #newconcept #newhouse d",
+     "cite": "Légende d'origine — <a href=\"https://www.instagram.com/reel/DctbawCIIQ3/\" target=\"_blank\" rel=\"noopener noreferrer\">voir la publication</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "Sur Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Publié le 31 août 2026 par <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/DctbawCIIQ3/\" target=\"_blank\" rel=\"noopener noreferrer\">Voir la publication d'origine</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "À retenir",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "Concept 3D : aucune photographie de ce projet n'existe. Pour un espace livré, voir la <a href=\"projet.html\">réhabilitation du beauty center Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continuer",
+    "h2": "Autres projets",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-cuisine-luxueuse.html",
+      "img": "assets/img/proj-cuisine-luxueuse-sm.jpg",
+      "alt": "Cuisine luxueuse : îlot central en marbre, colonnes et façades laquées",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Cuisine luxueuse",
+      "text": "Une cuisine luxueuse : îlot central, colonnes en marbre, façades laquées et lumière sous les meubles."
+     },
+     {
+      "href": "projet-hall-villa.html",
+      "img": "assets/img/proj-hall-villa-sm.jpg",
+      "alt": "Hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre central",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "Hall d'accueil d'une villa en R+1",
+      "text": "Le hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre au centre."
+     },
+     {
+      "href": "projet-sk-creativity.html",
+      "img": "assets/img/proj-sk-creativity-sm.jpg",
+      "alt": "Salon : arche dans un mur de pierre, cheminée allumée et canapé clair",
+      "w": 760,
+      "h": 570,
+      "label": "Concept 3D",
+      "title": "SK Creativity — keep it simple",
+      "text": "Un salon : arche, cheminée, mur de pierre et lumière douce."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "Un lieu à repenser ?",
+    "p": "Nous étudions les appartements, villas, commerces et bureaux à Nabeul, à Tunis et alentour."
+   },
+   "cta_variant": "a"
+  },
+  "en": {
+   "title": "New villa concept: 3D visualisation | SK ATELIER",
+   "desc": "3D visualisation of a villa façade seen from the street: simple volumes, pale stone and garden.",
+   "og_title": "New villa concept: 3D visualisation | SK ATELIER",
+   "og_desc": "3D visualisation of a villa façade seen from the street: simple volumes, pale stone and garden.",
+   "nav_current": null,
+   "eyebrow": "3D concept · published on Instagram",
+   "h1": "New villa concept",
+   "lead": "A villa façade seen from the street: simple volumes, pale stone and garden.",
+   "meta": [
+    {
+     "k": "Type",
+     "v": "3D visualisation"
+    },
+    {
+     "k": "Status",
+     "v": "Concept · not built"
+    },
+    {
+     "k": "Published",
+     "v": "31 August 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-concept-villa.jpg",
+    "alt": "A villa façade seen from the street: white volumes, low wall and garden",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "3D concept · not built",
+   "notice": "This image is a 3D visualisation produced by the studio. The project has not been photographed: it is shown as a concept, never as a completed space.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "What the image shows",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "The view is taken from the roadway: the house sits back, behind a low wall and a planted strip. Two volumes answer each other, separated by a patio."
+    },
+    {
+     "type": "p",
+     "p": "The studio publishes only what is verified: no floor area, budget or completion date is claimed for this project."
+    },
+    {
+     "type": "quote",
+     "quote": "#décoration #villa #newone #newconcept #newhouse d",
+     "cite": "Original caption — <a href=\"https://www.instagram.com/reel/DctbawCIIQ3/\" target=\"_blank\" rel=\"noopener noreferrer\">view the post</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "On Instagram"
+    },
+    {
+     "type": "note",
+     "note": "Published 31 August 2026 by <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/DctbawCIIQ3/\" target=\"_blank\" rel=\"noopener noreferrer\">View the original post</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "Note",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "3D concept: no photograph of this project exists. For a completed space, see the <a href=\"projet.html\">refurbishment of the Grain de Beauté beauty centre</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "Continue",
+    "h2": "Other projects",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-cuisine-luxueuse.html",
+      "img": "assets/img/proj-cuisine-luxueuse-sm.jpg",
+      "alt": "Luxury kitchen: marble central island, columns and lacquered fronts",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Luxury kitchen",
+      "text": "A luxury kitchen: central island, marble columns, lacquered fronts and light beneath the units."
+     },
+     {
+      "href": "projet-hall-villa.html",
+      "img": "assets/img/proj-hall-villa-sm.jpg",
+      "alt": "Hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "Entrance hall of a two-storey villa",
+      "text": "The hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre."
+     },
+     {
+      "href": "projet-sk-creativity.html",
+      "img": "assets/img/proj-sk-creativity-sm.jpg",
+      "alt": "Living room: arch in a stone wall, lit fireplace and pale sofa",
+      "w": 760,
+      "h": 570,
+      "label": "3D concept",
+      "title": "SK Creativity — keep it simple",
+      "text": "A living room: arch, fireplace, stone wall and soft light."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "A space to rethink?",
+    "p": "We take on flats, villas, shops and offices in Nabeul, Tunis and around."
+   },
+   "cta_variant": "a"
+  },
+  "ar": {
+   "title": "تصور جديد لفيلا: تصور ثلاثي الأبعاد | SK ATELIER",
+   "desc": "تصور ثلاثي الأبعاد لواجهة فيلا من الشارع: كتل بسيطة، حجر فاتح وحديقة.",
+   "og_title": "تصور جديد لفيلا: تصور ثلاثي الأبعاد | SK ATELIER",
+   "og_desc": "تصور ثلاثي الأبعاد لواجهة فيلا من الشارع: كتل بسيطة، حجر فاتح وحديقة.",
+   "nav_current": null,
+   "eyebrow": "تصور ثلاثي الأبعاد · منشور على إنستغرام",
+   "h1": "تصور جديد لفيلا",
+   "lead": "واجهة فيلا من الشارع: كتل بسيطة وحجر فاتح.",
+   "meta": [
+    {
+     "k": "النوع",
+     "v": "تصور ثلاثي الأبعاد"
+    },
+    {
+     "k": "الحالة",
+     "v": "تصور · غير منفّذ"
+    },
+    {
+     "k": "النشر",
+     "v": "31 أغسطس 2026"
+    }
+   ],
+   "meta_cls": "meta meta--four",
+   "hero": {
+    "img": "assets/img/proj-concept-villa.jpg",
+    "alt": "واجهة فيلا من الشارع: كتل بيضاء وجدار منخفض وحديقة",
+    "w": 1200,
+    "h": 900
+   },
+   "chip": "تصور ثلاثي الأبعاد · غير منفّذ",
+   "notice": "هذه الصورة تصور ثلاثي الأبعاد من إنتاج الورشة. لم يُصوَّر هذا المشروع: يُقدَّم في مرحلة التصور، وليس كمساحة منفّذة.",
+   "prose": [
+    {
+     "type": "h2",
+     "h2": "ما تُظهره الصورة",
+     "style": "margin-top:0"
+    },
+    {
+     "type": "p",
+     "p": "اللقطة مأخوذة من الشارع: البيت منسحب إلى الخلف، خلف جدار منخفض وشريط من النبات. كتلتان تتجاوبان، بينهما فناء."
+    },
+    {
+     "type": "p",
+     "p": "لا تنشر الورشة إلا ما هو مؤكد: لا مساحات ولا ميزانيات ولا تواريخ تسليم تُعلن لهذا المشروع."
+    },
+    {
+     "type": "quote",
+     "quote": "<span dir=\"ltr\" style=\"display:block;text-align:left\">#décoration #villa #newone #newconcept #newhouse d</span>",
+     "cite": "النص الأصلي — <a href=\"https://www.instagram.com/reel/DctbawCIIQ3/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة على إنستغرام</a>"
+    }
+   ],
+   "aside": [
+    {
+     "type": "eyebrow",
+     "eyebrow": "على إنستغرام"
+    },
+    {
+     "type": "note",
+     "note": "نُشر في 31 أغسطس 2026 من حساب <span class=\"ltr\">@siwarkabbous</span>."
+    },
+    {
+     "type": "note",
+     "note": "<a href=\"https://www.instagram.com/reel/DctbawCIIQ3/\" target=\"_blank\" rel=\"noopener noreferrer\">الصفحة الأصلية</a>",
+     "style": "margin-top:14px"
+    },
+    {
+     "type": "eyebrow",
+     "eyebrow": "للتذكير",
+     "style": "margin-top:clamp(30px,3.5vw,44px)"
+    },
+    {
+     "type": "note",
+     "note": "تصور ثلاثي الأبعاد: لا توجد صورة فوتوغرافية لهذا المشروع. للمساحات المنفّذة، انظر <a href=\"projet.html\">إعادة تهيئة مركز التجميل Grain de Beauté</a>."
+    }
+   ],
+   "gallery": null,
+   "next": {
+    "eyebrow": "تابع",
+    "h2": "مشاريع أخرى",
+    "style": "cards--proj",
+    "cards": [
+     {
+      "href": "projet-cuisine-luxueuse.html",
+      "img": "assets/img/proj-cuisine-luxueuse-sm.jpg",
+      "alt": "مطبخ فخم: جزيرة مركزية من الرخام وأعمدة وواجهات مطلية",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "مطبخ فخم",
+      "text": "مطبخ فخم: جزيرة مركزية وأعمدة من الرخام وإضاءة تحت الخزائن."
+     },
+     {
+      "href": "projet-hall-villa.html",
+      "img": "assets/img/proj-hall-villa-sm.jpg",
+      "alt": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "مدخل فيلا بطابقين",
+      "text": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط."
+     },
+     {
+      "href": "projet-sk-creativity.html",
+      "img": "assets/img/proj-sk-creativity-sm.jpg",
+      "alt": "صالون: قوس في جدار حجري ومدفأة وأريكة فاتحة",
+      "w": 760,
+      "h": 570,
+      "label": "تصور ثلاثي الأبعاد",
+      "title": "SK Creativity — البساطة أولاً",
+      "text": "صالون: قوس ومدفأة وجدار من الحجر وضوء هادئ."
+     }
+    ]
+   },
+   "cta": {
+    "h2": "مكان يحتاج إعادة تفكير؟",
+    "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
+   },
+   "cta_variant": "a"
+  }
+ },
+ "card": {
+  "img": "assets/img/proj-concept-villa-sm.jpg",
+  "w": 760,
+  "h": 570,
+  "cats": [
+   "residentiel",
+   "architecture",
+   "concept"
+  ],
+  "label": {
+   "fr": "Concept 3D",
+   "en": "3D concept",
+   "ar": "تصور ثلاثي الأبعاد"
+  },
+  "title": {
+   "fr": "Nouveau concept de villa",
+   "en": "New villa concept",
+   "ar": "تصور جديد لفيلا"
+  },
+  "text": {
+   "fr": "Une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin.",
+   "en": "A villa façade seen from the street: simple volumes, pale stone and garden.",
+   "ar": "واجهة فيلا من الشارع: كتل بسيطة وحجر فاتح."
+  },
+  "alt": {
+   "fr": "Une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin.",
+   "en": "A villa façade seen from the street: simple volumes, pale stone and garden.",
+   "ar": "واجهة فيلا من الشارع: كتل بسيطة وحجر فاتح."
+  }
+ }
+}

@@ -36,19 +36,19 @@ SLUGS = ["service-design-interieur", "service-design-commercial", "service-archi
 CONTACT_LISTS = {
     "fr": """<div class="contact-list">
         <a href="tel:+21699578018"><span class="lbl">Appeler</span><span class="val ltr" dir="ltr">+216 99 578 018</span></a>
-        <a href="mailto:siwarkabbous@gmail.com"><span class="lbl">Écrire</span><span class="val ltr">siwarkabbous@gmail.com</span></a>
+        <a href="mailto:sk.atelier.architecture@gmail.com"><span class="lbl">Écrire</span><span class="val ltr">sk.atelier.architecture@gmail.com</span></a>
         <a href="https://wa.me/21699578018?text=Bonjour%2C%20j%27ai%20vu%20votre%20site%20et%20j%27aimerais%20un%20devis." target="_blank" rel="noopener noreferrer"><span class="lbl">WhatsApp</span><span class="val ltr" dir="ltr">+216 99 578 018</span></a>
         <div class="row"><span class="lbl">Nabeul &amp; Tunis</span><span class="val">Nabeul &amp; Tunis, Tunisie</span></div>
       </div>""",
     "en": """<div class="contact-list">
         <a href="tel:+21699578018"><span class="lbl">Call</span><span class="val ltr" dir="ltr">+216 99 578 018</span></a>
-        <a href="mailto:siwarkabbous@gmail.com"><span class="lbl">Write</span><span class="val ltr">siwarkabbous@gmail.com</span></a>
+        <a href="mailto:sk.atelier.architecture@gmail.com"><span class="lbl">Write</span><span class="val ltr">sk.atelier.architecture@gmail.com</span></a>
         <a href="https://wa.me/21699578018?text=Bonjour%2C%20j%27ai%20vu%20votre%20site%20et%20j%27aimerais%20un%20devis." target="_blank" rel="noopener noreferrer"><span class="lbl">WhatsApp</span><span class="val ltr" dir="ltr">+216 99 578 018</span></a>
         <div class="row"><span class="lbl">Nabeul &amp; Tunis</span><span class="val">Nabeul &amp; Tunis, Tunisia</span></div>
       </div>""",
     "ar": """<div class="contact-list">
         <a href="tel:+21699578018"><span class="lbl">اتصال</span><span class="val ltr" dir="ltr">+216 99 578 018</span></a>
-        <a href="mailto:siwarkabbous@gmail.com"><span class="lbl">مراسلة</span><span class="val ltr">siwarkabbous@gmail.com</span></a>
+        <a href="mailto:sk.atelier.architecture@gmail.com"><span class="lbl">مراسلة</span><span class="val ltr">sk.atelier.architecture@gmail.com</span></a>
         <a href="https://wa.me/21699578018?text=Bonjour%2C%20j%27ai%20vu%20votre%20site%20et%20j%27aimerais%20un%20devis." target="_blank" rel="noopener noreferrer"><span class="lbl">واتساب</span><span class="val ltr" dir="ltr">+216 99 578 018</span></a>
         <div class="row"><span class="lbl">نابل وتونس</span><span class="val">نابل وتونس، تونس</span></div>
       </div>""",
@@ -292,7 +292,7 @@ def schema_for(c, L, slug):
             "@type": c["schema_type"], "@id": BASE + L["dir"] + slug + ".html + '#service'",
             "name": c["schema_name"], "description": c["schema_desc"],
             "provider": {"@type": "HomeAndConstructionBusiness", "name": "SK ATELIER",
-                         "telephone": "+216 99 578 018", "email": "siwarkabbous@gmail.com"},
+                         "telephone": "+216 99 578 018", "email": "sk.atelier.architecture@gmail.com"},
             "areaServed": ["Nabeul", "Tunis", "Tunisie"], "url": BASE + L["dir"] + slug + ".html"})
     if slug == "faq":
         qa = [{"@type": "Question", "name": q,

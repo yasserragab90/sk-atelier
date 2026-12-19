@@ -7,7 +7,7 @@ ROOT = "/tmp/build"
 
 FORMS = {}
 
-FORMS["fr"] = """<form id="devis-form" class="form" data-mailto="sk.atelier.architecture@gmail.com" data-wa="21699578018" novalidate>
+FORMS["fr"] = """<form id="devis-form" class="form" data-mailto="siwarkabbous@gmail.com" data-wa="21699578018" novalidate>
           <div class="field">
             <label for="nom">Nom et prénom</label>
             <input id="nom" name="nom" type="text" placeholder="Prénom et nom" autocomplete="name" required aria-describedby="err-nom">
@@ -83,7 +83,7 @@ FORMS["fr"] = """<form id="devis-form" class="form" data-mailto="sk.atelier.arch
           </div>
         </form>"""
 
-FORMS["en"] = """<form id="devis-form" class="form" data-mailto="sk.atelier.architecture@gmail.com" data-wa="21699578018" novalidate>
+FORMS["en"] = """<form id="devis-form" class="form" data-mailto="siwarkabbous@gmail.com" data-wa="21699578018" novalidate>
           <div class="field">
             <label for="nom">Full name</label>
             <input id="nom" name="nom" type="text" placeholder="First and last name" autocomplete="name" required aria-describedby="err-nom">
@@ -159,7 +159,7 @@ FORMS["en"] = """<form id="devis-form" class="form" data-mailto="sk.atelier.arch
           </div>
         </form>"""
 
-FORMS["ar"] = """<form id="devis-form" class="form" data-mailto="sk.atelier.architecture@gmail.com" data-wa="21699578018" novalidate>
+FORMS["ar"] = """<form id="devis-form" class="form" data-mailto="siwarkabbous@gmail.com" data-wa="21699578018" novalidate>
           <div class="field">
             <label for="nom">الاسم الكامل</label>
             <input id="nom" name="nom" type="text" placeholder="الاسم واللقب" autocomplete="name" required aria-describedby="err-nom">

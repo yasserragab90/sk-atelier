@@ -15,7 +15,7 @@ FORMS["fr"] = """<form id="devis-form" class="form" data-mailto="skatelier26@gma
           </div>
           <div class="field">
             <label for="email">E-mail <span class="opt">(facultatif)</span></label>
-            <input id="email" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" dir="ltr" aria-describedby="err-email">
+            <input id="email" name="email" type="email" placeholder="Votre adresse e-mail" autocomplete="email" dir="ltr" aria-describedby="err-email">
             <p class="field-error" id="err-email" hidden>Vérifiez cette adresse e-mail.</p>
           </div>
           <div class="field">
@@ -91,7 +91,7 @@ FORMS["en"] = """<form id="devis-form" class="form" data-mailto="skatelier26@gma
           </div>
           <div class="field">
             <label for="email">Email <span class="opt">(optional)</span></label>
-            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr" aria-describedby="err-email">
+            <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" dir="ltr" aria-describedby="err-email">
             <p class="field-error" id="err-email" hidden>Check this email address.</p>
           </div>
           <div class="field">
@@ -167,7 +167,7 @@ FORMS["ar"] = """<form id="devis-form" class="form" data-mailto="skatelier26@gma
           </div>
           <div class="field">
             <label for="email">البريد الإلكتروني <span class="opt">(اختياري)</span></label>
-            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr" aria-describedby="err-email">
+            <input id="email" name="email" type="email" placeholder="بريدك الإلكتروني" autocomplete="email" dir="ltr" aria-describedby="err-email">
             <p class="field-error" id="err-email" hidden>تحققوا من هذا البريد الإلكتروني.</p>
           </div>
           <div class="field">

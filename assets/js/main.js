@@ -12,10 +12,10 @@
       wa: "Bonjour SK ATELIER, je souhaite un devis.",
       fields: { nom: "Nom", tel: "Téléphone", email: "E-mail", pays: "Pays", ville: "Ville", bien: "Type de bien", projet: "Type de projet", surface: "Surface", debut: "Début souhaité", budget: "Budget estimé", services: "Services souhaités" },
       status: {
-        wa: "WhatsApp s'ouvre dans un nouvel onglet, avec votre message déjà rédigé. Si rien ne se passe, appelez le +216 99 578 018 ou écrivez à siwarkabbous@gmail.com.",
-        mail: "Votre application de messagerie s'ouvre avec le message déjà rédigé. Si rien ne se passe, écrivez à siwarkabbous@gmail.com.",
+        wa: "WhatsApp s'ouvre dans un nouvel onglet, avec votre message déjà rédigé. Si rien ne se passe, appelez le +216 99 578 018 ou écrivez à skatelier26@gmail.com.",
+        mail: "Votre application de messagerie s'ouvre avec le message déjà rédigé. Si rien ne se passe, écrivez à skatelier26@gmail.com.",
         ok: "Merci, votre demande est partie. Nous vous répondons rapidement.",
-        error: "L'envoi n'a pas abouti. Réessayez, ou écrivez à siwarkabbous@gmail.com."
+        error: "L'envoi n'a pas abouti. Réessayez, ou écrivez à skatelier26@gmail.com."
       }
     },
     en: {
@@ -23,10 +23,10 @@
       wa: "Hello SK ATELIER, I would like a quote.",
       fields: { nom: "Name", tel: "Phone", email: "Email", pays: "Country", ville: "Town", bien: "Type of property", projet: "Type of project", surface: "Floor area", debut: "Preferred start", budget: "Estimated budget", services: "Services" },
       status: {
-        wa: "WhatsApp opens in a new tab with your message already written. If nothing happens, call +216 99 578 018 or write to siwarkabbous@gmail.com.",
-        mail: "Your mail app opens with the message already written. If nothing happens, write to siwarkabbous@gmail.com.",
+        wa: "WhatsApp opens in a new tab with your message already written. If nothing happens, call +216 99 578 018 or write to skatelier26@gmail.com.",
+        mail: "Your mail app opens with the message already written. If nothing happens, write to skatelier26@gmail.com.",
         ok: "Thank you, your request has gone through. We will come back to you shortly.",
-        error: "The message did not go through. Try again, or write to siwarkabbous@gmail.com."
+        error: "The message did not go through. Try again, or write to skatelier26@gmail.com."
       }
     },
     ar: {
@@ -34,10 +34,10 @@
       wa: "مرحبًا SK ATELIER، أرغب في عرض سعر.",
       fields: { nom: "الاسم", tel: "الهاتف", email: "البريد الإلكتروني", pays: "البلد", ville: "المدينة", bien: "نوع العقار", projet: "نوع المشروع", surface: "المساحة", debut: "موعد البدء", budget: "الميزانية التقديرية", services: "الخدمات المطلوبة" },
       status: {
-        wa: "يُفتح واتساب في تبويب جديد، والرسالة معدّة مسبقًا. إن لم يحدث شيء، اتصل بنا على \u2066+216 99 578 018\u2069 أو اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069.",
-        mail: "يُفتح تطبيق البريد لديك والرسالة معدّة مسبقًا. إن لم يحدث شيء، اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069.",
+        wa: "يُفتح واتساب في تبويب جديد، والرسالة معدّة مسبقًا. إن لم يحدث شيء، اتصل بنا على \u2066+216 99 578 018\u2069 أو اكتب إلينا على \u2066skatelier26@gmail.com\u2069.",
+        mail: "يُفتح تطبيق البريد لديك والرسالة معدّة مسبقًا. إن لم يحدث شيء، اكتب إلينا على \u2066skatelier26@gmail.com\u2069.",
         ok: "شكرًا، أُرسل طلبك. نعود إليك قريبًا.",
-        error: "لم يتم الإرسال. أعد المحاولة، أو اكتب إلينا على \u2066siwarkabbous@gmail.com\u2069."
+        error: "لم يتم الإرسال. أعد المحاولة، أو اكتب إلينا على \u2066skatelier26@gmail.com\u2069."
       }
     }
   };

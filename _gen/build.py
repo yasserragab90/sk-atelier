@@ -176,6 +176,10 @@ def section_head(num, h2, lead, extra=""):
     return '<div class="section-head"><div>%s<h2>%s</h2>%s</div>%s</div>' % (num_html, txt(h2), lead_html, extra)
 
 # ------------------------------------------------------------------ pages projet
+# projets masqués depuis /admin : `hidden: true` dans la donnée. Ils ne sont
+# plus générés, plus listés, et leurs pages sont retirées du dépôt au build.
+HIDDEN = set()
+
 def render_prose(p):
     out = []
     for b in p["prose"]:
@@ -250,7 +254,8 @@ def render_project(proj, lang, data):
                      % (g.get("tone", "beige"), inner))
 
     nx = p["next"]
-    cards = "".join(render_card(lang, c) for c in nx["cards"])
+    cards = "".join(render_card(lang, c) for c in nx["cards"]
+                    if c.get("href", "").replace(".html", "") not in HIDDEN)
     parts.append('<section class="section section--ivory">\n  <div class="wrap">\n'
                  '    <div class="section-head"><div><p class="eyebrow">%s</p><h2>%s</h2></div></div>\n'
                  '    <div class="cards %s">%s</div>\n  </div>\n</section>'
@@ -294,7 +299,8 @@ def render_portfolio(data, lang):
         "href": p["slug"] + ".html", "cats": p["card"]["cats"], "img": p["card"]["img"],
         "w": p["card"]["w"], "h": p["card"]["h"], "label": p["card"]["label"][lang],
         "title": p["card"]["title"][lang], "text": p["card"]["text"][lang],
-        "alt": p["card"]["alt"][lang]}) for p in data["projects"] if "card" in p)
+        "alt": p["card"]["alt"][lang]}) for p in data["projects"]
+        if "card" in p and p["slug"] not in HIDDEN)
     notice = ""
     if c.get("notice"):
         notice = '\n    <p class="notice" style="%s">%s</p>' % (c.get("notice_style", ""), txt(c["notice"]))
@@ -346,9 +352,22 @@ def wire_gen(out_dir):
 
 def build(out_dir):
     data = json.load(io.open(DATA_FILE, encoding="utf-8"))
+    HIDDEN.clear()
+    HIDDEN.update(p["slug"] for p in data["projects"] if p.get("hidden"))
+    if HIDDEN:
+        print("== projets masqués : %s ==" % ", ".join(sorted(HIDDEN)))
+        if os.path.abspath(out_dir) == os.path.abspath(ROOT):
+            for slug in sorted(HIDDEN):
+                for lang in data["site"]["languages"]:
+                    f = os.path.join(ROOT, LANGS[lang]["dir"] + slug + ".html")
+                    if os.path.exists(f):
+                        os.remove(f)
+                        print("  supprimé %s" % f)
     written = []
     print("== pages projet ==")
     for proj in data["projects"]:
+        if proj["slug"] in HIDDEN:
+            continue
         for lang in data["site"]["languages"]:
             rel = LANGS[lang]["dir"] + proj["slug"] + ".html"
             written.append(write_file(out_dir, rel, render_project(proj, lang, data)))

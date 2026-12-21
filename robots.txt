@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 
+# Le panneau d'administration n'a rien à faire dans un moteur de recherche.
+Disallow: /admin/
+
 # Base provisoire : sous-dossier GitHub Pages.
 # À remplacer par le domaine réel le jour où il arrive :
 Sitemap: https://yasserragab90.github.io/sk-atelier/sitemap.xml

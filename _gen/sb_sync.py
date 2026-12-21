@@ -157,6 +157,19 @@ def main():
     site_row, projects, texts = fetch(api)
     print("lu : 1 site, %d projets, %d textes" % (len(projects), len(texts)))
 
+    # garde-fou : une base vide ne doit jamais effacer le site. Tant que la
+    # migration n'a pas tourné, le job s'arrête au lieu d'écrire des fichiers
+    # sans projets (ce qui supprimerait toutes les pages).
+    if not projects:
+        here = os.path.join(root, sb.PROJECTS)
+        if os.path.exists(here):
+            have = len(sb.read_json(here).get("projects") or [])
+            if have:
+                raise SystemExit(
+                    "la base est vide alors que le dépôt a %d projets : "
+                    "synchronisation refusée (migration non faite ?)" % have)
+        raise SystemExit("la base est vide : rien à synchroniser")
+
     projects_json, site_json = rows_to_data(projects, texts, site_row)
 
     p_path = os.path.join(root, sb.PROJECTS)

@@ -108,25 +108,43 @@ grant select, insert, update, delete on all tables in schema public to authentic
 grant usage, select on all sequences in schema public to authenticated;
 
 -- --------------------------------------------------------------- stockage
--- Bucket privé : le job de synchronisation y lit avec la clé service et
--- recopie les photos dans le dépôt, qui est ce que le site sert vraiment.
-insert into storage.buckets (id, name, public)
-values ('photos', 'photos', false)
-on conflict (id) do nothing;
+-- Le schéma « storage » n'existe que chez Supabase. Tout ce bloc est donc
+-- facultatif : si la création du bucket ou des politiques ne passe pas, le
+-- reste du script tient quand même, et il suffit de refaire les politiques à
+-- la main depuis Storage -> Policies.
+do $$
+begin
+  insert into storage.buckets (id, name, public)
+  values ('photos', 'photos', false)
+  on conflict (id) do nothing;
 
-drop policy if exists "photos_signed_in_read"   on storage.objects;
-drop policy if exists "photos_signed_in_write"  on storage.objects;
-drop policy if exists "photos_signed_in_update" on storage.objects;
-drop policy if exists "photos_signed_in_delete" on storage.objects;
+  drop policy if exists "photos_signed_in_read"   on storage.objects;
+  drop policy if exists "photos_signed_in_write"  on storage.objects;
+  drop policy if exists "photos_signed_in_update" on storage.objects;
+  drop policy if exists "photos_signed_in_delete" on storage.objects;
 
-create policy "photos_signed_in_read" on storage.objects
-  for select to authenticated using (bucket_id = 'photos');
-create policy "photos_signed_in_write" on storage.objects
-  for insert to authenticated with check (bucket_id = 'photos');
-create policy "photos_signed_in_update" on storage.objects
-  for update to authenticated using (bucket_id = 'photos') with check (bucket_id = 'photos');
-create policy "photos_signed_in_delete" on storage.objects
-  for delete to authenticated using (bucket_id = 'photos');
+  create policy "photos_signed_in_read" on storage.objects
+    for select to authenticated using (bucket_id = 'photos');
+  create policy "photos_signed_in_write" on storage.objects
+    for insert to authenticated with check (bucket_id = 'photos');
+  create policy "photos_signed_in_update" on storage.objects
+    for update to authenticated using (bucket_id = 'photos') with check (bucket_id = 'photos');
+  create policy "photos_signed_in_delete" on storage.objects
+    for delete to authenticated using (bucket_id = 'photos');
+exception when others then
+  raise notice 'stockage non configuré ici (%), à refaire depuis Storage -> Policies', sqlerrm;
+end $$;
 
 -- ------------------------------------------------------------- la ligne site
 insert into public.site (id) values ('sk') on conflict (id) do nothing;
+
+-- ------------------------------------------------------------ vérification
+-- Une seule ligne en retour : les quatre tables existent, RLS est bien
+-- allumée sur chacune, et la base est encore vide.
+select
+  (select count(*) from public.projects)       as projets,
+  (select count(*) from public.project_texts)  as textes,
+  (select count(*) from public.site)           as lignes_site,
+  (select bool_and(c.relrowsecurity) from pg_class c
+     where c.oid in ('public.site'::regclass, 'public.projects'::regclass,
+                     'public.project_texts'::regclass, 'public.revisions'::regclass)) as rls_partout;

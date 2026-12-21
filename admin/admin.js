@@ -682,6 +682,12 @@ async function saveContacts() {
     c.tel = d.tel;
     c.whatsapp = d.whatsapp;
   }
+  for (const key of ['markets', 'address', 'tagline']) {
+    const t = s[key] || {};
+    for (const lang of ['fr', 'en', 'ar']) {
+      if (!String(t[lang] || '').trim()) bad.push(key + ' — ' + lang.toUpperCase());
+    }
+  }
   if (bad.length) {
     S.error = 'راجع: ' + bad.join(' · ') + '. الرقم لازم يبدأ بـ + ويكون بين ٨ و١٥ رقم.';
     render();
@@ -1064,6 +1070,18 @@ function derive(display) {
   };
 }
 
+function txt(key, lang, label, multiline, ltr) {
+  const table = (S.site && S.site[key]) || {};
+  const v = table[lang] || '';
+  const cls = 'field' + (ltr ? ' field--ltr' : '');
+  return '<div class="' + cls + '">' +
+    '<label><span>' + esc(label) + '</span><span class="opt">' + lang.toUpperCase() + '</span></label>' +
+    (multiline
+      ? '<textarea data-text="' + key + '.' + lang + '">' + esc(v) + '</textarea>'
+      : '<input data-text="' + key + '.' + lang + '" value="' + esc(v) + '">') +
+    '</div>';
+}
+
 function renderContacts() {
   if (!S.site) return '<div class="page"><h1>بنقرا البيانات…</h1></div>';
   const c = S.site.contacts || {};
@@ -1090,6 +1108,21 @@ function renderContacts() {
         '<input data-site="email" value="' + esc(S.site.email || '') + '" dir="ltr"></div>' +
     '</div>' +
     block('tunisie') + block('egypte') +
+    '<div class="sheet">' +
+      '<h2>نصوص قصيرة في كل الصفحات</h2>' +
+      '<p class="small" style="margin-bottom:14px">السطر اللي تحت اللوجو في الفوتر، وسطر المكان، والجملة اللي بتعرّف الورشة.</p>' +
+      txt('markets', 'ar', 'سطر المكان', false) +
+      txt('address', 'ar', 'العنوان', false) +
+      txt('tagline', 'ar', 'الجملة التعريفية', true) +
+      '<details class="lang"><summary>الفرنسي والإنجليزي</summary><div class="body">' +
+        txt('markets', 'fr', 'Ligne des villes', false, true) +
+        txt('address', 'fr', 'Adresse', false, true) +
+        txt('tagline', 'fr', 'Phrase de présentation', true, true) +
+        txt('markets', 'en', 'Cities line', false, true) +
+        txt('address', 'en', 'Address', false, true) +
+        txt('tagline', 'en', 'Intro sentence', true, true) +
+      '</div></details>' +
+    '</div>' +
     '<p class="note">بعد الحفظ، الموقع بيتحدث في خلال دقيقة. لو رقم غلط، ارجع من «آخر التعديلات».</p>' +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
     dock({ action: 'save-contacts', label: 'احفظ' }, { action: 'back-home', label: 'رجوع' }) +
@@ -1470,6 +1503,12 @@ document.addEventListener('click', async ev => {
 
 document.addEventListener('input', ev => {
   const el = ev.target;
+  if (el.dataset && el.dataset.text && S.site) {
+    const [key, lang] = el.dataset.text.split('.');
+    S.site[key] = S.site[key] || {};
+    S.site[key][lang] = el.value;
+    return;
+  }
   if (el.dataset && el.dataset.site && S.site) {
     const [key, field] = el.dataset.site.split('.');
     if (key === 'email') { S.site.email = el.value; return; }

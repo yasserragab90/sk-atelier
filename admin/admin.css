@@ -227,6 +227,31 @@ button.proj:hover .txt b{color:var(--forest)}
 
 .derived{
   font-family:var(--sans);font-size:12.5px;color:#6f6d63;margin:6px 0 0;
-  direction:rtl;text-align:start;
+  text-align:start;
 }
 .derived span{color:var(--charcoal)}
+
+/* ------------------------------------------------------------- barre : langue */
+.bar-tools{display:flex;align-items:center;gap:8px}
+html[dir="ltr"] .dock{flex-direction:row-reverse}
+.bar-lang{
+  background:none;border:1px solid rgba(200,169,107,.5);color:var(--ivory);
+  font-size:12px;padding:7px 12px;cursor:pointer;font-family:var(--sans);
+  letter-spacing:.04em;min-width:44px;
+}
+.bar-lang:hover{background:rgba(200,169,107,.18)}
+
+/* ------------------------------------------------------------------ anglais */
+/* La version anglaise est composée de gauche à droite, pas le miroir de
+   l'arabe : mêmes règles, autres polices, et les propriétés logiques font le
+   reste. */
+html[dir="ltr"] body{font-family:var(--sans);line-height:1.65}
+html[dir="ltr"] h1,html[dir="ltr"] h2{font-family:var(--serif);letter-spacing:.02em;font-weight:500}
+html[dir="ltr"] h1{line-height:1.2}
+html[dir="ltr"] .bar-word{font-family:var(--sans);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+html[dir="ltr"] .eyebrow{font-family:var(--sans);letter-spacing:.18em;text-transform:uppercase;font-size:10.5px}
+html[dir="ltr"] .proj .txt b,html[dir="ltr"] .commit-msg,html[dir="ltr"] .preview-card h3{font-family:var(--serif)}
+html[dir="ltr"] .field > label{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+html[dir="ltr"] .btn{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+html[dir="ltr"] .chip-btn{font-size:13px}
+html[dir="ltr"] .steps-label{letter-spacing:.06em}

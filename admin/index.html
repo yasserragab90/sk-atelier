@@ -16,9 +16,12 @@
   <div class="bar-in">
     <div class="bar-brand">
       <span class="bar-mark">SK</span>
-      <span class="bar-word">لوحة الإدارة</span>
+      <span class="bar-word" data-bar-word></span>
     </div>
-    <button class="bar-out" type="button" data-action="signout" hidden>خروج</button>
+    <div class="bar-tools">
+      <button class="bar-lang" type="button" data-action="switch-lang" aria-label="Language / اللغة"><span data-lang-label>EN</span></button>
+      <button class="bar-out" type="button" data-action="signout" hidden>خروج</button>
+    </div>
   </div>
 </div>
 <main id="view" aria-live="polite"></main>

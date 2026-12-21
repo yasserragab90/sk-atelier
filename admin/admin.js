@@ -87,6 +87,13 @@ const T = {
   }
 };
 
+/* libellés des types : toujours dans la langue de l'interface, jamais écrits
+   dans les données (le libellé du site est calculé par langue à la publication) */
+function uiTypeLabel(k) {
+  const table = (T[S.lang] || T.ar).types;
+  return table[k] || T.ar.types[k] || k;
+}
+
 const TYPE_CATS = {
   interieur: ['interieur'],
   commercial: ['commercial', 'interieur'],
@@ -99,6 +106,7 @@ const TYPE_ORDER = ['interieur', 'commercial', 'concept3d', 'execution', 'archit
 
 /* ---------------------------------------------------------------- état */
 const S = {
+  lang: 'ar',
   token: '',
   view: 'boot',
   data: null,
@@ -192,13 +200,13 @@ async function api(path, opts) {
 }
 
 function apiErrorText(err) {
-  if (err && err.status === 401) return 'المفتاح مش مقبول. اعمل مفتاح جديد وارجع تحدّثه.';
-  if (err && err.status === 403) return 'المفتاح مالوش صلاحية الكتابة على المخزن. اتأكد إن Contents = Read and write.';
-  if (err && err.status === 404) return 'مش لاقي المخزن أو الملف. اتأكد إن المفتاح متاح له sk-atelier.';
-  if (err && err.status === 409) return 'الملف اتغيّر من ناحية تانية. ارجع وجرب تاني.';
-  if (err && err.status === 422) return 'جيت هاب رفض الطلب. جرّب تاني، ولو اتكرر قول لي.';
-  if (err instanceof TypeError) return 'النت مش واصل. جرّب تاني لما الشبكة ترجع.';
-  return 'حصل خطأ: ' + ((err && err.message) || 'غير معروف');
+  if (err && err.status === 401) return t('key-refused');
+  if (err && err.status === 403) return t('key-no-write');
+  if (err && err.status === 404) return t('repo-not-found');
+  if (err && err.status === 409) return t('file-changed');
+  if (err && err.status === 422) return t('github-refused');
+  if (err instanceof TypeError) return t('no-network');
+  return t('error-prefix') + ((err && err.message) || t('unknown'));
 }
 
 /* ---------------------------------------------------------------- photos */
@@ -409,11 +417,11 @@ async function publish() {
   S.view = 'publishing';
   S.error = '';
   S.run = [
-    { key: 'read', label: 'بنقرا المشاريع الموجودة', state: 'on' },
-    { key: 'prepare', label: 'بنجهز الصور', state: '' },
-    { key: 'upload', label: 'بنرفع الصور', state: '' },
-    { key: 'write', label: 'بنكتب بيانات المشروع', state: '' },
-    { key: 'commit', label: 'بننشر على الموقع', state: '' }
+    { key: 'read', label: t('step-read-projects'), state: 'on' },
+    { key: 'prepare', label: t('step-prepare'), state: '' },
+    { key: 'upload', label: t('step-upload'), state: '' },
+    { key: 'write', label: t('step-write-project'), state: '' },
+    { key: 'commit', label: t('step-publish'), state: '' }
   ];
   render();
 
@@ -429,7 +437,7 @@ async function publish() {
     runStep('prepare', 'on');
     const images = await buildImages(slug, (i, n) => {
       const s = S.run.find(x => x.key === 'prepare');
-      if (s) { s.label = 'بنجهز الصور (' + i + '/' + n + ')'; renderRun(); }
+      if (s) { s.label = t('step-prepare-n') + i + '/' + n + ')'; renderRun(); }
     });
     runStep('prepare', 'done');
 
@@ -443,7 +451,7 @@ async function publish() {
       });
       tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
       const s = S.run.find(x => x.key === 'upload');
-      if (s) { s.label = 'بنرفع الصور (' + (i + 1) + '/' + images.length + ')'; renderRun(); }
+      if (s) { s.label = t('step-upload-n') + (i + 1) + '/' + images.length + ')'; renderRun(); }
     }
     runStep('upload', 'done');
 
@@ -499,11 +507,11 @@ async function commitData(mutate, message, files, slug) {
   S.view = 'publishing';
   S.error = '';
   S.run = [
-    { key: 'read', label: 'بنقرا المشاريع', state: 'on' },
-    { key: 'write', label: 'بنكتب التعديل', state: '' },
-    { key: 'commit', label: 'بننشر على الموقع', state: '' }
+    { key: 'read', label: t('step-read'), state: 'on' },
+    { key: 'write', label: t('step-write'), state: '' },
+    { key: 'commit', label: t('step-publish'), state: '' }
   ];
-  if (files && files.length) S.run.splice(1, 0, { key: 'upload', label: 'بنرفع الصورة', state: '' });
+  if (files && files.length) S.run.splice(1, 0, { key: 'upload', label: t('step-upload-one'), state: '' });
   render();
   try {
     const contents = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dataPath + '?ref=' + CFG.branch);
@@ -548,7 +556,7 @@ async function commitData(mutate, message, files, slug) {
     runStep('commit', 'done');
     S.data = data;
     S.view = S.current ? 'project' : 'home';
-    S.notice = 'اتحفظ. الموقع بيتحدث في خلال دقيقة.';
+    S.notice = t('saved-note');
     render();
   } catch (err) {
     S.error = apiErrorText(err);
@@ -572,9 +580,9 @@ async function doUndo() {
   S.view = 'publishing';
   S.error = '';
   S.run = [
-    { key: 'read', label: 'بنقرا النسخة اللي قبل التعديل', state: 'on' },
-    { key: 'write', label: 'بنجهز ملف المشاريع', state: '' },
-    { key: 'commit', label: 'بنرجّع على الموقع', state: '' }
+    { key: 'read', label: t('step-read-old'), state: 'on' },
+    { key: 'write', label: t('step-prepare-file'), state: '' },
+    { key: 'commit', label: t('step-restore'), state: '' }
   ];
   render();
   try {
@@ -611,7 +619,7 @@ async function doUndo() {
     S.undo = null;
     S.log = null;
     S.view = 'log';
-    S.notice = 'رجعت لحالها قبل التعديل ده. الموقع بيتحدث في خلال دقيقة.';
+    S.notice = t('undone-note');
     render();
     loadLog();
   } catch (err) {
@@ -631,7 +639,7 @@ function pickCover() {
     const file = input.files && input.files[0];
     if (!file) return;
     const slug = S.current;
-    view().innerHTML = '<div class="page"><h1>بنجهز الصورة…</h1></div>';
+    view().innerHTML = t('loading-photo');
     try {
       const img = await loadImage(file);
       const hero = await cropTo(img, 1600, 1000, 0.82);
@@ -657,7 +665,7 @@ function pickCover() {
         }
       }, 'تغيير صورة الغلاف: ' + nameOf(slug), files, slug);
     } catch (err) {
-      S.error = 'الصورة دي مش مفتوحة. جرّب صورة تانية.';
+      S.error = t('photo-broken');
       S.view = 'project';
       render();
     }
@@ -670,13 +678,13 @@ function pickCover() {
 async function saveContacts() {
   const s = S.site;
   const bad = [];
-  if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(s.email || '')) bad.push('البريد الإلكتروني');
+  if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(s.email || '')) bad.push(t('field-email'));
   for (const key of Object.keys(s.contacts || {})) {
     const c = s.contacts[key];
     const d = derive(c.display);
     const digits = (c.display || '').replace(/[^\d]/g, '');
     if (!/^\s*\+/.test(c.display || '') || digits.length < 8 || digits.length > 15) {
-      bad.push('الرقم — ' + c.label.ar);
+      bad.push(t('field-number') + c.label.ar);
       continue;
     }
     c.tel = d.tel;
@@ -689,16 +697,16 @@ async function saveContacts() {
     }
   }
   if (bad.length) {
-    S.error = 'راجع: ' + bad.join(' · ') + '. الرقم لازم يبدأ بـ + ويكون بين ٨ و١٥ رقم.';
+    S.error = t('check-prefix') + bad.join(' · ') + t('phone-rule');
     render();
     return;
   }
   S.view = 'publishing';
   S.error = '';
   S.run = [
-    { key: 'read', label: 'بنقرا البيانات', state: 'done' },
-    { key: 'write', label: 'بنكتب بيانات التواصل', state: 'on' },
-    { key: 'commit', label: 'بننشر على الموقع', state: '' }
+    { key: 'read', label: t('step-read-details'), state: 'done' },
+    { key: 'write', label: t('step-write-contacts'), state: 'on' },
+    { key: 'commit', label: t('step-publish'), state: '' }
   ];
   render();
   try {
@@ -720,7 +728,7 @@ async function saveContacts() {
     });
     runStep('commit', 'done');
     S.view = 'home';
-    S.notice = 'اتحفظ. الموقع بيتحدث في خلال دقيقة.';
+    S.notice = t('saved-note');
     render();
   } catch (err) {
     S.error = apiErrorText(err);
@@ -731,6 +739,455 @@ async function saveContacts() {
 
 function projectBySlug(data, slug) {
   return (data.projects || []).find(p => p.slug === slug) || null;
+}
+
+/* ------------------------------------------------------------- textes */
+/* Un seul tableau pour tout ce que la personne lit. Le contenu qu'elle
+   saisit (noms de projets, descriptions) n'est jamais ici : il reste
+   dans la donnée, dans la langue où elle l'a écrit. */
+const UI = {
+  ar: {
+    "step": "</div><p class=\"steps-label\">خطوة ",
+    "of-4": " من 4</p>",
+    "start": "<p class=\"eyebrow\">البداية</p>",
+    "connect-the-panel-to": "<h1>اربط اللوحة بحسابك</h1>",
+    "the-panel-saves-straight": "<p class=\"lead\">اللوحة بتحفظ التعديلات في جيت هاب على طول، من غير سيرفر. محتاجة مفتاح واحد بيتعمل مرة واحدة، ويفضل على الموبايل بتاعك انت بس.</p>",
+    "get-the-key-from": "<h2>هات المفتاح من جيت هاب</h2>",
+    "open-github-with-the": "<li>افتح جيت هاب من الزرار اللي تحت.</li>",
+    "at-the-very-bottom": "<li>تحت خالص في الإعدادات:<span class=\"path\" dir=\"ltr\">Settings → Developer settings → Personal access tokens → Fine-grained tokens</span>وبعدين اضغط <b dir=\"ltr\">Generate new token</b></li>",
+    "name-it-sk-atelier": "<li>الاسم <b>SK ATELIER admin</b>، والصلاحية <b>سنة</b>.</li>",
+    "repository-permissions-contents-read": "<li><span class=\"path\" dir=\"ltr\">Repository permissions → Contents → Read and write</span>وبعدين اضغط <b dir=\"ltr\">Generate token</b></li>",
+    "copy-the-key-that": "<li>انسخ المفتاح اللي هيظهر (بيظهر مرة واحدة بس) والصقه تحت.</li>",
+    "open-github": "<a class=\"btn\" href=\"https://github.com/settings/personal-access-tokens/new\" target=\"_blank\" rel=\"noopener noreferrer\">افتح جيت هاب</a>",
+    "keygithub-pat": "<label for=\"tok\"><span>المفتاح</span><span class=\"opt\">github_pat_…</span></label>",
+    "the-key-stays-in": "<span class=\"hint\">المفتاح بيتحفظ في المتصفح بتاعك بس، ومش بيتبعت لحاجة غير جيت هاب.</span>",
+    "sign-in": "دخول",
+    "hidden": " · مخفي",
+    "projects": "<p class=\"eyebrow\">المشاريع</p>",
+    "projects-on-the-site": " مشروع على الموقع</h1>",
+    "you-can-add-a": "<p class=\"lead\">تقدر تضيف مشروع جديد بصوره من هنا. باقي التعديلات هتيجي بعدين، واحدة واحدة.</p>",
+    "no-projects-read": "<p class=\"small\">مفيش مشاريع مقروءة.</p>",
+    "contact-details": "<p style=\"margin:0 0 4px\"><button class=\"btn--link\" type=\"button\" data-action=\"open-contacts\">بيانات التواصل ›</button></p>",
+    "recent-changes": "<p style=\"margin:0 0 8px\"><button class=\"btn--link\" type=\"button\" data-action=\"open-log\">آخر التعديلات ›</button></p>",
+    "new-project": "مشروع جديد",
+    "project": "<p class=\"eyebrow\">المشروع</p>",
+    "hidden-not-on-the": "مخفي: مش ظاهر على الموقع",
+    "live-on-the-site": "ظاهر على الموقع",
+    "position-in-the-portfolio": "<p class=\"small\" style=\"margin:2px 0 0\">ترتيبه في البورتفوليو: ",
+    "of": " من ",
+    "details": "<h2>البيانات</h2>",
+    "the-name-the-line": "<p class=\"small\" style=\"margin-bottom:12px\">الاسم، والسطر اللي في البورتفوليو، والمكان، والنوع.</p>",
+    "edit-details": "<button class=\"btn\" type=\"button\" data-action=\"edit-project\">تعديل البيانات</button>",
+    "order": "<h2>الترتيب</h2>",
+    "this-is-the-order": "<p class=\"small\" style=\"margin-bottom:12px\">الترتيب هو ترتيب الكروت في صفحة البورتفوليو. الأول هو اللي فوق.</p>",
+    "move-up": ">قدّم</button>",
+    "move-down": ">أخّر</button>",
+    "visibility": "<h2>الظهور</h2>",
+    "the-project-is-hidden": "المشروع مخفي: صفحته اتشالت من الموقع ومش موجود في البورتفوليو. البيانات والصور لسه محفوظة.",
+    "if-you-hide-it": "لو خفيته، صفحته بتتشال من الموقع ومش بيظهر في البورتفوليو، وتقدر ترجّعه في أي وقت.",
+    "put-it-back-on": "رجّعه للموقع",
+    "hide-it-from-the": "اخفيه من الموقع",
+    "cover": "<h2>الغلاف</h2>",
+    "the-first-image-shown": "<p class=\"small\" style=\"margin-bottom:12px\">الصورة الأولى اللي بتظهر في البورتفوليو وفي رأس الصفحة.</p>",
+    "change-the-cover-photo": "<button class=\"btn\" type=\"button\" data-action=\"pick-cover\">غيّر صورة الغلاف</button>",
+    "delete": "<h2>المسح</h2>",
+    "removes-the-project-from": "<p class=\"small\" style=\"margin-bottom:12px\">يمسح المشروع من الموقع. الصور تفضل محفوظة، وتقدر ترجّعه من السجل.</p>",
+    "delete-the-project": "<button class=\"btn\" type=\"button\" data-action=\"delete-1\">امسح المشروع</button>",
+    "back": "رجوع",
+    "0123456789": "٠١٢٣٤٥٦٧٨٩",
+    "am": "ص",
+    "pm": "م",
+    "place": "المكان",
+    "x": "تعديل مشروع: ",
+    "3d-concept": "تصور 3D",
+    "completed": "منفّذ",
+    "edit": "<p class=\"eyebrow\">تعديل</p>",
+    "edit-the-project": "<h1>تعديل المشروع</h1>",
+    "you-change-the-name": "<p class=\"lead\">بتعدّل الاسم، والسطر اللي بيظهر في البورتفوليو، والمكان، والنوع. النصوص الطويلة في صفحة المشروع زي ما هي.</p>",
+    "name-in-arabic": "الاسم بالعربي",
+    "portfolio-line-arabic": "السطر في البورتفوليو (بالعربي)",
+    "french-and-english": "<details class=\"lang\"><summary>الفرنسي والإنجليزي</summary><div class=\"body\">",
+    "type": "<h2>النوع</h2><div class=\"chips\">",
+    "status": "<h2 style=\"margin-top:22px\">الحالة</h2><div class=\"chips\">",
+    "changing-the-status-also": "<p class=\"small\" style=\"margin-top:14px\">لو غيّرت الحالة، الموقع بيغيّر التنبيه اللي تحت الصورة معاها.</p>",
+    "save": "احفظ",
+    "confirm": "<p class=\"eyebrow\">تأكيد</p>",
+    "undo-this-change": "ترجّع اللي قبل التعديل ده؟",
+    "undo-this-change-2": "<p class=\"lead\">ترجّع اللي قبل التعديل ده؟</p>",
+    "the-change": "<div class=\"sheet\"><p style=\"margin:0 0 6px\" class=\"small\">التعديل:</p>",
+    "the-projects-file-goes": "<div class=\"sheet\"><p style=\"margin:0\">هيرجع ملف المشاريع زي ما كان قبل التعديل ده بالظبط.",
+    "name-photos-order-and": " يعني الاسم والصور والترتيب والحالة بيرجعوا لحالهم اللي كانوا عليه ساعتها.</p>",
+    "any-change-made-after": "<p class=\"small\" style=\"margin:12px 0 0\">أي تعديل عملته بعده على نفس الملف هيترجع كمان. ",
+    "photos-uploaded-before-stay": "الصور اللي اترفعت قبل كده بتفضل محفوظة في المخزن ومش بتتمسح.</p></div>",
+    "yes-undo-it": "أيوه، رجّع",
+    "no": "لا",
+    "delete-2": "<p class=\"eyebrow\">مسح</p>",
+    "delete-3": "<h1>تمسح «",
+    "x-2": "»؟</h1>",
+    "the-project-leaves-the": "<p class=\"lead\">المشروع هيختفي من البورتفوليو، وصفحته هتتشال من الموقع.</p>",
+    "you-can-bring-it": "<p class=\"small\">تقدر ترجّعه بعد كده من «آخر التعديلات» لو غيرت رأيك.</p>",
+    "yes-delete-it": "أيوه، امسح",
+    "final-confirmation": "<p class=\"eyebrow\">تأكيد أخير</p>",
+    "the-page-is-removed": "<div class=\"sheet\"><p style=\"margin:0\">الصفحة هتتشال من الموقع، والصور هتفضل محفوظة في المخزن.</p></div>",
+    "no-other-project-is": "<p class=\"small\">مش هيتأثر أي مشروع تاني.</p>",
+    "delete-it-now": "امسح خلاص",
+    "reading-the-details": "<div class=\"page\"><h1>بنقرا البيانات…</h1></div>",
+    "the-label-shown-beside": "<p class=\"small\" style=\"margin-bottom:14px\">الاسم اللي بيظهر جنب الرقم في الموقع: «",
+    "fixed-it-is-not": "» — ثابت، مش بيتغير من هنا.</p>",
+    "the-number-as-it": "<div class=\"field field--ltr\"><label><span>الرقم زي ما بيظهر في الموقع</span><span class=\"opt\">بتبدأ بـ +</span></label>",
+    "phone": "<p class=\"derived\">الاتصال: <span dir=\"ltr\">",
+    "whatsapp": "<p class=\"derived\">واتساب: <span dir=\"ltr\">",
+    "both-are-worked-out": "<p class=\"small\" style=\"margin:0\">الاتنين بيتحسبوا من الرقم اللي فوق، مش بيتكتبوا هنا.</p>",
+    "contact": "<p class=\"eyebrow\">بيانات التواصل</p>",
+    "contact-details-2": "<h1>بيانات التواصل</h1>",
+    "these-numbers-change-once": "<p class=\"lead\">الأرقام دي بتتغير في كل صفحات الموقع مرة واحدة: الفوتر، وأزرار الاتصال، وواتساب، ونموذج طلب السعر.</p>",
+    "email": "<h2>البريد الإلكتروني</h2>",
+    "short-texts-on-every": "<h2>نصوص قصيرة في كل الصفحات</h2>",
+    "the-line-under-the": "<p class=\"small\" style=\"margin-bottom:14px\">السطر اللي تحت اللوجو في الفوتر، وسطر المكان، والجملة اللي بتعرّف الورشة.</p>",
+    "cities-line": "سطر المكان",
+    "address": "العنوان",
+    "intro-sentence": "الجملة التعريفية",
+    "after-saving-the-site": "<p class=\"note\">بعد الحفظ، الموقع بيتحدث في خلال دقيقة. لو رقم غلط، ارجع من «آخر التعديلات».</p>",
+    "reading-the-log": "<div class=\"page\"><h1>بنقرا السجل…</h1></div>",
+    "reading-the-files": "<p class=\"small\">بنقرا الملفات…</p>",
+    "this-commit-touched-no": "<p class=\"small\">الكوميت ده مش لامس أي ملف.</p>",
+    "added": "جديد",
+    "removed": "اتشال",
+    "changed": "اتغير",
+    "back-2": "\">رجوع</button>",
+    "log": "<p class=\"eyebrow\">السجل</p>",
+    "recent-changes-2": "<h1>آخر التعديلات</h1>",
+    "every-change-from-the": "<p class=\"lead\">كل تعديل من اللوحة بيتسجل في جيت هاب. القائمة للعرض بس — تقدر تشوف كل كوميت لامس إيه.</p>",
+    "no-changes-from-the": "<div class=\"sheet\"><p class=\"small\" style=\"margin:0\">مفيش تعديلات من اللوحة لسه.</p></div>",
+    "cover-2": "<span class=\"cover\">الغلاف</span>",
+    "aria-label-remove-the": "\" aria-label=\"امسح الصورة\">×</button></div>",
+    "add-photos": "<button class=\"add-photo\" type=\"button\" data-action=\"pick-photos\"><span class=\"plus\">+</span>أضف صور</button>",
+    "the-project-photos": "<h1>صور المشروع</h1>",
+    "choose-the-photos-from": "<p class=\"lead\">اختار الصور من الألبوم. أول صورة هي اللي هتظهر في البورتفوليو وفي رأس الصفحة.</p>",
+    "photos-are-shrunk-on": "<p class=\"small\">الصور بتتصغّر على الموبايل قبل الرفع، وبيتشال منها مكان التصوير والبيانات المخفية. أقصى عدد ",
+    "photos": " صورة.</p>",
+    "next": "التالي",
+    "required": "مطلوب",
+    "optional": "اختياري",
+    "the-project-name-and": "<h1>اسم المشروع ومكانه</h1>",
+    "the-french-name-becomes": "<p class=\"lead\">الاسم بالفرنسي هو اللي بيبقى رابط الصفحة، فخليه قصير.</p>",
+    "villa-in-la-marsa": "فيلا المروج",
+    "name-in-french-and": "<details class=\"lang\"><summary>الاسم بالفرنسي والإنجليزي</summary><div class=\"body\">",
+    "nabeul": "نابل",
+    "place-in-french-and": "<details class=\"lang\"><summary>المكان بالفرنسي والإنجليزي</summary><div class=\"body\">",
+    "type-2": "<h2>النوع</h2>",
+    "status-2": "<h2 style=\"margin-top:22px\">الحالة</h2>",
+    "3d-concept-means-the": "<p class=\"small\" style=\"margin-top:14px\">«تصور 3D» معناها الصور تصميم مش تصوير. الموقع بيكتب تنبيه واضح بده تحت الصورة.</p>",
+    "describe-the-project": "<h1>وصف المشروع</h1>",
+    "write-it-in-arabic": "<p class=\"lead\">اكتب بالعربي. سطرين أو تلاتة كفاية. سيب سطر فاضي بين كل فقرة لو عايز أكتر من فقرة.</p>",
+    "description-in-arabicrequired": "<div class=\"field\"><label for=\"desc-ar\"><span>الوصف بالعربي</span><span class=\"opt\">مطلوب</span></label>",
+    "x-3": "<textarea id=\"desc-ar\" data-bind=\"desc.ar\" placeholder=\"شقة في المروج، إعادة توزيع المساحة مع مطبخ مفتوح...\">",
+    "description-in-french-and": "<details class=\"lang\"><summary>الوصف بالفرنسي والإنجليزي</summary><div class=\"body\">",
+    "description-en-fran-aisoptional": "<div class=\"field field--ltr\"><label for=\"desc-fr\"><span>Description en français</span><span class=\"opt\">اختياري</span></label>",
+    "description-in-englishoptional": "<div class=\"field field--ltr\"><label for=\"desc-en\"><span>Description in English</span><span class=\"opt\">اختياري</span></label>",
+    "if-you-leave-them": "<p class=\"hint\">لو سيبتهم فاضيين، الصفحة الفرنسية والإنجليزية هياخدوا نفس النص العربي.</p>",
+    "one-last-look-before": "<h1>آخر نظرة قبل النشر</h1>",
+    "this-is-how-the": "<p class=\"lead\">كده هتظهر الكارت في البورتفوليو، وهيتعمل صفحة كاملة للمشروع بثلاث لغات.</p>",
+    "the-portfolio-card-in": "<p class=\"preview-cap\">كارت البورتفوليو (بالفرنسي)</p>",
+    "the-project-page": "<h2>صفحة المشروع</h2>",
+    "title": "<dt>العنوان</dt><dd>",
+    "place-2": "<dt>المكان</dt><dd>",
+    "address-2": "<dt>الرابط</dt><dd dir=\"ltr\">",
+    "photos-2": "<dt>الصور</dt><dd>",
+    "photos-3": " صورة</dd>",
+    "date": "<dt>التاريخ</dt><dd dir=\"ltr\">",
+    "publishing-puts-the-project": "<p class=\"note\">النشر بيحط المشروع أول البورتفوليو. الموقع بيتحدث بعد دقيقة تقريباً.</p>",
+    "publish": "انشر",
+    "publishing": "<h1>بننشر…</h1>",
+    "leave-this-page-open": "<p class=\"lead\">سيب الصفحة مفتوحة لحد ما تخلص.</p>",
+    "done": "<p class=\"eyebrow\">تم</p>",
+    "the-project-is-published": "<h1>المشروع اتنشر</h1>",
+    "the-site-updates-within": "<p class=\"lead\">الموقع بيتحدث في خلال دقيقة. بعدها الصفحة والكارت هيبقوا ظاهرين.</p>",
+    "target-blank-rel-noopener": "\" target=\"_blank\" rel=\"noopener noreferrer\">افتح صفحة المشروع</a>",
+    "if-it-is-not": "<p class=\"small\" style=\"margin:14px 0 0\">لو لسه مش ظاهرة، استنى دقيقة وجرّب تاني.</p>",
+    "the-last-step-is": "<p class=\"small\">آخر خطوة اتسجلت في جيت هاب: <a href=\"",
+    "target-blank-rel-noopener-2": "\" target=\"_blank\" rel=\"noopener noreferrer\" dir=\"ltr\">الكوميت</a></p>",
+    "back-to-the-projects": "رجوع للمشاريع",
+    "not-published": "<h1>مش اتنشر</h1>",
+    "nothing-changed-on-the": "<p class=\"small\">مفيش حاجة اتغيرت على الموقع. الصور والبيانات اللي كتبتها لسه موجودة هنا، فتقدر تجرب تاني.</p>",
+    "try-again": "جرّب تاني",
+  },
+  en: {
+    "step": "</div><p class=\"steps-label\">Step ",
+    "of-4": " of 4</p>",
+    "start": "<p class=\"eyebrow\">Start</p>",
+    "connect-the-panel-to": "<h1>Connect the panel to your account</h1>",
+    "the-panel-saves-straight": "<p class=\"lead\">The panel saves straight to GitHub, with no server. It needs one key, made once, kept on your phone.</p>",
+    "get-the-key-from": "<h2>Get the key from GitHub</h2>",
+    "open-github-with-the": "<li>Open GitHub with the button below.</li>",
+    "at-the-very-bottom": "<li>At the very bottom of the settings:<span class=\"path\" dir=\"ltr\">Settings → Developer settings → Personal access tokens → Fine-grained tokens</span>then tap <b dir=\"ltr\">Generate new token</b></li>",
+    "name-it-sk-atelier": "<li>Name it <b>SK ATELIER admin</b>, expiry <b>one year</b>.</li>",
+    "repository-permissions-contents-read": "<li><span class=\"path\" dir=\"ltr\">Repository permissions → Contents → Read and write</span>then tap <b dir=\"ltr\">Generate token</b></li>",
+    "copy-the-key-that": "<li>Copy the key that appears (it shows once) and paste it below.</li>",
+    "open-github": "<a class=\"btn\" href=\"https://github.com/settings/personal-access-tokens/new\" target=\"_blank\" rel=\"noopener noreferrer\">Open GitHub</a>",
+    "keygithub-pat": "<label for=\"tok\"><span>Key</span><span class=\"opt\">github_pat_…</span></label>",
+    "the-key-stays-in": "<span class=\"hint\">The key stays in your browser and is sent nowhere except GitHub.</span>",
+    "sign-in": "Sign in",
+    "hidden": " · hidden",
+    "projects": "<p class=\"eyebrow\">Projects</p>",
+    "projects-on-the-site": " projects on the site</h1>",
+    "you-can-add-a": "<p class=\"lead\">You can add a new project with its photos from here. The rest comes one piece at a time.</p>",
+    "no-projects-read": "<p class=\"small\">No projects read.</p>",
+    "contact-details": "<p style=\"margin:0 0 4px\"><button class=\"btn--link\" type=\"button\" data-action=\"open-contacts\">Contact details ›</button></p>",
+    "recent-changes": "<p style=\"margin:0 0 8px\"><button class=\"btn--link\" type=\"button\" data-action=\"open-log\">Recent changes ›</button></p>",
+    "new-project": "New project",
+    "project": "<p class=\"eyebrow\">Project</p>",
+    "hidden-not-on-the": "Hidden: not on the site",
+    "live-on-the-site": "Live on the site",
+    "position-in-the-portfolio": "<p class=\"small\" style=\"margin:2px 0 0\">Position in the portfolio: ",
+    "of": " of ",
+    "details": "<h2>Details</h2>",
+    "the-name-the-line": "<p class=\"small\" style=\"margin-bottom:12px\">The name, the line shown in the portfolio, the place and the type.</p>",
+    "edit-details": "<button class=\"btn\" type=\"button\" data-action=\"edit-project\">Edit details</button>",
+    "order": "<h2>Order</h2>",
+    "this-is-the-order": "<p class=\"small\" style=\"margin-bottom:12px\">This is the order of the cards in the portfolio. The first one is at the top.</p>",
+    "move-up": ">Move up</button>",
+    "move-down": ">Move down</button>",
+    "visibility": "<h2>Visibility</h2>",
+    "the-project-is-hidden": "The project is hidden: its page is off the site and it is not in the portfolio. The data and photos are kept.",
+    "if-you-hide-it": "If you hide it, its page leaves the site and it disappears from the portfolio. You can bring it back any time.",
+    "put-it-back-on": "Put it back on the site",
+    "hide-it-from-the": "Hide it from the site",
+    "cover": "<h2>Cover</h2>",
+    "the-first-image-shown": "<p class=\"small\" style=\"margin-bottom:12px\">The first image, shown in the portfolio and at the top of the page.</p>",
+    "change-the-cover-photo": "<button class=\"btn\" type=\"button\" data-action=\"pick-cover\">Change the cover photo</button>",
+    "delete": "<h2>Delete</h2>",
+    "removes-the-project-from": "<p class=\"small\" style=\"margin-bottom:12px\">Removes the project from the site. The photos are kept, and you can bring it back from the log.</p>",
+    "delete-the-project": "<button class=\"btn\" type=\"button\" data-action=\"delete-1\">Delete the project</button>",
+    "back": "Back",
+    "0123456789": "0123456789",
+    "am": "am",
+    "pm": "pm",
+    "place": "Place",
+    "x": "تعديل مشروع: ",
+    "3d-concept": "3D concept",
+    "completed": "Completed",
+    "edit": "<p class=\"eyebrow\">Edit</p>",
+    "edit-the-project": "<h1>Edit the project</h1>",
+    "you-change-the-name": "<p class=\"lead\">You change the name, the line shown in the portfolio, the place and the type. The long copy on the project page stays as it is.</p>",
+    "name-in-arabic": "Name in Arabic",
+    "portfolio-line-arabic": "Portfolio line (Arabic)",
+    "french-and-english": "<details class=\"lang\"><summary>French and English</summary><div class=\"body\">",
+    "type": "<h2>Type</h2><div class=\"chips\">",
+    "status": "<h2 style=\"margin-top:22px\">Status</h2><div class=\"chips\">",
+    "changing-the-status-also": "<p class=\"small\" style=\"margin-top:14px\">Changing the status also changes the notice under the image on the site.</p>",
+    "save": "Save",
+    "confirm": "<p class=\"eyebrow\">Confirm</p>",
+    "undo-this-change": "Undo this change?",
+    "undo-this-change-2": "<p class=\"lead\">Undo this change?</p>",
+    "the-change": "<div class=\"sheet\"><p style=\"margin:0 0 6px\" class=\"small\">The change:</p>",
+    "the-projects-file-goes": "<div class=\"sheet\"><p style=\"margin:0\">The projects file goes back to exactly what it was before this change.",
+    "name-photos-order-and": " Name, photos, order and status all return to what they were at that moment.</p>",
+    "any-change-made-after": "<p class=\"small\" style=\"margin:12px 0 0\">Any change made after it to the same file comes back too. ",
+    "photos-uploaded-before-stay": " Photos uploaded before stay in the repository and are not deleted.</p></div>",
+    "yes-undo-it": "Yes, undo it",
+    "no": "No",
+    "delete-2": "<p class=\"eyebrow\">Delete</p>",
+    "delete-3": "<h1>Delete «",
+    "x-2": "»?</h1>",
+    "the-project-leaves-the": "<p class=\"lead\">The project leaves the portfolio and its page is removed from the site.</p>",
+    "you-can-bring-it": "<p class=\"small\">You can bring it back afterwards from «Recent changes» if you change your mind.</p>",
+    "yes-delete-it": "Yes, delete it",
+    "final-confirmation": "<p class=\"eyebrow\">Final confirmation</p>",
+    "the-page-is-removed": "<div class=\"sheet\"><p style=\"margin:0\">The page is removed from the site, and the photos stay in the repository.</p></div>",
+    "no-other-project-is": "<p class=\"small\">No other project is affected.</p>",
+    "delete-it-now": "Delete it now",
+    "reading-the-details": "<div class=\"page\"><h1>Reading the details…</h1></div>",
+    "the-label-shown-beside": "<p class=\"small\" style=\"margin-bottom:14px\">The label shown beside the number on the site: «",
+    "fixed-it-is-not": "» — fixed, it is not changed from here.</p>",
+    "the-number-as-it": "<div class=\"field field--ltr\"><label><span>The number as it shows on the site</span><span class=\"opt\">starts with +</span></label>",
+    "phone": "<p class=\"derived\">Phone: <span dir=\"ltr\">",
+    "whatsapp": "<p class=\"derived\">WhatsApp: <span dir=\"ltr\">",
+    "both-are-worked-out": "<p class=\"small\" style=\"margin:0\">Both are worked out from the number above, not typed here.</p>",
+    "contact": "<p class=\"eyebrow\">Contact</p>",
+    "contact-details-2": "<h1>Contact details</h1>",
+    "these-numbers-change-once": "<p class=\"lead\">These numbers change once across every page of the site: the footer, the call buttons, WhatsApp and the quote form.</p>",
+    "email": "<h2>Email</h2>",
+    "short-texts-on-every": "<h2>Short texts on every page</h2>",
+    "the-line-under-the": "<p class=\"small\" style=\"margin-bottom:14px\">The line under the logo in the footer, the place line, and the sentence that describes the studio.</p>",
+    "cities-line": "Cities line",
+    "address": "Address",
+    "intro-sentence": "Intro sentence",
+    "after-saving-the-site": "<p class=\"note\">After saving, the site updates within a minute. If a number is wrong, go back from «Recent changes».</p>",
+    "reading-the-log": "<div class=\"page\"><h1>Reading the log…</h1></div>",
+    "reading-the-files": "<p class=\"small\">Reading the files…</p>",
+    "this-commit-touched-no": "<p class=\"small\">This commit touched no file.</p>",
+    "added": "added",
+    "removed": "removed",
+    "changed": "changed",
+    "back-2": "\">Back</button>",
+    "log": "<p class=\"eyebrow\">Log</p>",
+    "recent-changes-2": "<h1>Recent changes</h1>",
+    "every-change-from-the": "<p class=\"lead\">Every change from the panel is recorded in GitHub. This list is for looking only — you can see what each commit touched.</p>",
+    "no-changes-from-the": "<div class=\"sheet\"><p class=\"small\" style=\"margin:0\">No changes from the panel yet.</p></div>",
+    "cover-2": "<span class=\"cover\">Cover</span>",
+    "aria-label-remove-the": "\" aria-label=\"Remove the photo\">×</button></div>",
+    "add-photos": "<button class=\"add-photo\" type=\"button\" data-action=\"pick-photos\"><span class=\"plus\">+</span>Add photos</button>",
+    "the-project-photos": "<h1>The project photos</h1>",
+    "choose-the-photos-from": "<p class=\"lead\">Choose the photos from your album. The first one is what shows in the portfolio and at the top of the page.</p>",
+    "photos-are-shrunk-on": "<p class=\"small\">Photos are shrunk on the phone before upload, and the place they were taken and hidden data are stripped. At most ",
+    "photos": " photos.</p>",
+    "next": "Next",
+    "required": "required",
+    "optional": "optional",
+    "the-project-name-and": "<h1>The project name and place</h1>",
+    "the-french-name-becomes": "<p class=\"lead\">The French name becomes the page address, so keep it short.</p>",
+    "villa-in-la-marsa": "Villa in La Marsa",
+    "name-in-french-and": "<details class=\"lang\"><summary>Name in French and English</summary><div class=\"body\">",
+    "nabeul": "Nabeul",
+    "place-in-french-and": "<details class=\"lang\"><summary>Place in French and English</summary><div class=\"body\">",
+    "type-2": "<h2>Type</h2>",
+    "status-2": "<h2 style=\"margin-top:22px\">Status</h2>",
+    "3d-concept-means-the": "<p class=\"small\" style=\"margin-top:14px\">«3D concept» means the images are a design, not photographs. The site says so plainly under the image.</p>",
+    "describe-the-project": "<h1>Describe the project</h1>",
+    "write-it-in-arabic": "<p class=\"lead\">Write it in Arabic. Two or three lines is enough. Leave a blank line between paragraphs if you want more than one.</p>",
+    "description-in-arabicrequired": "<div class=\"field\"><label for=\"desc-ar\"><span>Description in Arabic</span><span class=\"opt\">required</span></label>",
+    "x-3": "<textarea id=\"desc-ar\" data-bind=\"desc.ar\" placeholder=\"A flat in El Menzah, the space reworked with an open kitchen...\">",
+    "description-in-french-and": "<details class=\"lang\"><summary>Description in French and English</summary><div class=\"body\">",
+    "description-en-fran-aisoptional": "<div class=\"field field--ltr\"><label for=\"desc-fr\"><span>Description en français</span><span class=\"opt\">optional</span></label>",
+    "description-in-englishoptional": "<div class=\"field field--ltr\"><label for=\"desc-en\"><span>Description in English</span><span class=\"opt\">optional</span></label>",
+    "if-you-leave-them": "<p class=\"hint\">If you leave them empty, the French and English pages take the Arabic text.</p>",
+    "one-last-look-before": "<h1>One last look before publishing</h1>",
+    "this-is-how-the": "<p class=\"lead\">This is how the card appears in the portfolio, and a full page is made for the project in three languages.</p>",
+    "the-portfolio-card-in": "<p class=\"preview-cap\">The portfolio card (in French)</p>",
+    "the-project-page": "<h2>The project page</h2>",
+    "title": "<dt>Title</dt><dd>",
+    "place-2": "<dt>Place</dt><dd>",
+    "address-2": "<dt>Address</dt><dd dir=\"ltr\">",
+    "photos-2": "<dt>Photos</dt><dd>",
+    "photos-3": " photos</dd>",
+    "date": "<dt>Date</dt><dd dir=\"ltr\">",
+    "publishing-puts-the-project": "<p class=\"note\">Publishing puts the project first in the portfolio. The site updates in about a minute.</p>",
+    "publish": "Publish",
+    "publishing": "<h1>Publishing…</h1>",
+    "leave-this-page-open": "<p class=\"lead\">Leave this page open until it finishes.</p>",
+    "done": "<p class=\"eyebrow\">Done</p>",
+    "the-project-is-published": "<h1>The project is published</h1>",
+    "the-site-updates-within": "<p class=\"lead\">The site updates within a minute. After that the page and the card are live.</p>",
+    "target-blank-rel-noopener": "\" target=\"_blank\" rel=\"noopener noreferrer\">Open the project page</a>",
+    "if-it-is-not": "<p class=\"small\" style=\"margin:14px 0 0\">If it is not there yet, wait a minute and try again.</p>",
+    "the-last-step-is": "<p class=\"small\">The last step is recorded in GitHub: <a href=\"",
+    "target-blank-rel-noopener-2": "\" target=\"_blank\" rel=\"noopener noreferrer\" dir=\"ltr\">the commit</a></p>",
+    "back-to-the-projects": "Back to the projects",
+    "not-published": "<h1>Not published</h1>",
+    "nothing-changed-on-the": "<p class=\"small\">Nothing changed on the site. The photos and the details you typed are still here, so you can try again.</p>",
+    "try-again": "Try again",
+  }
+};
+
+/* textes des écrans d'action : mêmes tables, ajoutées ici */
+Object.assign(UI.ar, {
+    "signout": "خروج",
+    "bar-word": "لوحة الإدارة",
+    "lang-switch": "EN",
+    "key-refused": "المفتاح مش مقبول. اعمل مفتاح جديد وارجع تحدّثه.",
+    "key-no-write": "المفتاح مالوش صلاحية الكتابة على المخزن. اتأكد إن Contents = Read and write.",
+    "repo-not-found": "مش لاقي المخزن أو الملف. اتأكد إن المفتاح متاح له sk-atelier.",
+    "file-changed": "الملف اتغيّر من ناحية تانية. ارجع وجرب تاني.",
+    "github-refused": "جيت هاب رفض الطلب. جرّب تاني، ولو اتكرر قول لي.",
+    "no-network": "النت مش واصل. جرّب تاني لما الشبكة ترجع.",
+    "error-prefix": "حصل خطأ: ",
+    "unknown": "غير معروف",
+    "step-read-projects": "بنقرا المشاريع الموجودة",
+    "step-prepare": "بنجهز الصور",
+    "step-upload": "بنرفع الصور",
+    "step-write-project": "بنكتب بيانات المشروع",
+    "step-publish": "بننشر على الموقع",
+    "step-prepare-n": "بنجهز الصور (",
+    "step-upload-n": "بنرفع الصور (",
+    "step-read": "بنقرا المشاريع",
+    "step-write": "بنكتب التعديل",
+    "step-upload-one": "بنرفع الصورة",
+    "saved-note": "اتحفظ. الموقع بيتحدث في خلال دقيقة.",
+    "step-read-old": "بنقرا النسخة اللي قبل التعديل",
+    "step-prepare-file": "بنجهز ملف المشاريع",
+    "step-restore": "بنرجّع على الموقع",
+    "undone-note": "رجعت لحالها قبل التعديل ده. الموقع بيتحدث في خلال دقيقة.",
+    "loading-photo": "<div class=\"page\"><h1>بنجهز الصورة…</h1></div>",
+    "photo-broken": "الصورة دي مش مفتوحة. جرّب صورة تانية.",
+    "field-email": "البريد الإلكتروني",
+    "field-number": "الرقم — ",
+    "check-prefix": "راجع: ",
+    "phone-rule": ". الرقم لازم يبدأ بـ + ويكون بين ٨ و١٥ رقم.",
+    "step-read-details": "بنقرا البيانات",
+    "step-write-contacts": "بنكتب بيانات التواصل",
+    "paste-key": "الصق المفتاح الأول.",
+    "checking-key": "<div class=\"page\"><h1>بنتأكد من المفتاح…</h1></div>",
+    "loading-projects": "<div class=\"page\"><h1>بنقرا المشاريع…</h1></div>",
+    "loading-photos": "<div class=\"page\"><h1>بنجهز الصور…</h1></div>",
+    "photos-broken": "الصور دي مش مفتوحة: ",
+    "comma": "، ",
+});
+Object.assign(UI.en, {
+    "signout": "Sign out",
+    "bar-word": "Admin panel",
+    "lang-switch": "عربي",
+    "key-refused": "The key was refused. Make a new one and update it here.",
+    "key-no-write": "The key cannot write to the repository. Check that Contents = Read and write.",
+    "repo-not-found": "Repository or file not found. Check that the key can reach sk-atelier.",
+    "file-changed": "The file changed elsewhere. Go back and try again.",
+    "github-refused": "GitHub refused the request. Try again, and tell me if it repeats.",
+    "no-network": "No connection. Try again when the network is back.",
+    "error-prefix": "Something went wrong: ",
+    "unknown": "unknown",
+    "step-read-projects": "Reading the projects",
+    "step-prepare": "Preparing the photos",
+    "step-upload": "Uploading the photos",
+    "step-write-project": "Writing the project",
+    "step-publish": "Publishing to the site",
+    "step-prepare-n": "Preparing the photos (",
+    "step-upload-n": "Uploading the photos (",
+    "step-read": "Reading the projects",
+    "step-write": "Writing the change",
+    "step-upload-one": "Uploading the photo",
+    "saved-note": "Saved. The site updates within a minute.",
+    "step-read-old": "Reading the version before the change",
+    "step-prepare-file": "Preparing the projects file",
+    "step-restore": "Putting it back on the site",
+    "undone-note": "Back to how it was before that change. The site updates within a minute.",
+    "loading-photo": "<div class=\"page\"><h1>Preparing the photo…</h1></div>",
+    "photo-broken": "That image cannot be opened. Try another one.",
+    "field-email": "Email",
+    "field-number": "The number — ",
+    "check-prefix": "Check: ",
+    "phone-rule": ". The number must start with + and have 8 to 15 digits.",
+    "step-read-details": "Reading the details",
+    "step-write-contacts": "Writing the contact details",
+    "paste-key": "Paste the key first.",
+    "checking-key": "<div class=\"page\"><h1>Checking the key…</h1></div>",
+    "loading-projects": "<div class=\"page\"><h1>Reading the projects…</h1></div>",
+    "loading-photos": "<div class=\"page\"><h1>Preparing the photos…</h1></div>",
+    "photos-broken": "These images cannot be opened: ",
+    "comma": ", ",
+});
+
+function setLang(lang) {
+  S.lang = (lang === 'en') ? 'en' : 'ar';
+  try { localStorage.setItem('skat.admin.lang', S.lang); } catch (e) { /* stockage plein */ }
+  applyLang();
+  render();
+}
+
+function applyLang() {
+  const en = S.lang === 'en';
+  document.documentElement.lang = en ? 'en' : 'ar';
+  document.documentElement.dir = en ? 'ltr' : 'rtl';
+  const label = document.querySelector('[data-lang-label]');
+  if (label) label.textContent = t('lang-switch');
+  const word = document.querySelector('[data-bar-word]');
+  if (word) word.textContent = t('bar-word');
+  const out = document.querySelector('.bar-out');
+  if (out) out.textContent = t('signout');
+}
+
+function t(key) {
+  const table = UI[S.lang] || UI.ar;
+  return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : (UI.ar[key] || key);
 }
 
 /* ---------------------------------------------------------------- rendu */
@@ -745,34 +1202,34 @@ function dock(primary, secondary) {
 function stepBar(n) {
   let html = '<div class="steps">';
   for (let i = 1; i <= 4; i++) html += '<span class="' + (i <= n ? 'on' : '') + '"></span>';
-  html += '</div><p class="steps-label">خطوة ' + n + ' من 4</p>';
+  html += t('step') + n + t('of-4');
   return html;
 }
 
 function renderGate() {
   return '<div class="page">' +
-    '<p class="eyebrow">البداية</p>' +
-    '<h1>اربط اللوحة بحسابك</h1>' +
-    '<p class="lead">اللوحة بتحفظ التعديلات في جيت هاب على طول، من غير سيرفر. محتاجة مفتاح واحد بيتعمل مرة واحدة، ويفضل على الموبايل بتاعك انت بس.</p>' +
+    t('start') +
+    t('connect-the-panel-to') +
+    t('the-panel-saves-straight') +
     '<div class="sheet">' +
-      '<h2>هات المفتاح من جيت هاب</h2>' +
+      t('get-the-key-from') +
       '<ol class="small steps-gate">' +
-        '<li>افتح جيت هاب من الزرار اللي تحت.</li>' +
-        '<li>تحت خالص في الإعدادات:<span class="path" dir="ltr">Settings → Developer settings → Personal access tokens → Fine-grained tokens</span>وبعدين اضغط <b dir="ltr">Generate new token</b></li>' +
-        '<li>الاسم <b>SK ATELIER admin</b>، والصلاحية <b>سنة</b>.</li>' +
+        t('open-github-with-the') +
+        t('at-the-very-bottom') +
+        t('name-it-sk-atelier') +
         '<li><span class="path" dir="ltr">Repository access → Only select repositories → sk-atelier</span></li>' +
-        '<li><span class="path" dir="ltr">Repository permissions → Contents → Read and write</span>وبعدين اضغط <b dir="ltr">Generate token</b></li>' +
-        '<li>انسخ المفتاح اللي هيظهر (بيظهر مرة واحدة بس) والصقه تحت.</li>' +
+        t('repository-permissions-contents-read') +
+        t('copy-the-key-that') +
       '</ol>' +
-      '<a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">افتح جيت هاب</a>' +
+      t('open-github') +
     '</div>' +
     '<div class="field field--ltr">' +
-      '<label for="tok"><span>المفتاح</span><span class="opt">github_pat_…</span></label>' +
+      t('keygithub-pat') +
       '<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">' +
-      '<span class="hint">المفتاح بيتحفظ في المتصفح بتاعك بس، ومش بيتبعت لحاجة غير جيت هاب.</span>' +
+      t('the-key-stays-in') +
     '</div>' +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
-    dock({ action: 'connect', label: 'دخول' }) +
+    dock({ action: 'connect', label: t('sign-in') }) +
   '</div>';
 }
 
@@ -783,7 +1240,7 @@ function renderHome() {
     const img = c.img ? '<img src="../' + esc(c.img) + '" alt="" loading="lazy">' : '';
     const title = (c.title && (c.title.fr || c.title.ar)) || p.slug;
     const label = (c.label && (c.label.fr || c.label.ar)) || '';
-    const state = p.hidden ? ' · مخفي' : '';
+    const state = p.hidden ? t('hidden') : '';
     return '<button class="proj" type="button" data-action="open-project" data-slug="' + esc(p.slug) + '">' +
       '<div class="thumb">' + img + '</div><div class="txt">' +
       '<span class="tag">' + esc(label) + state + '</span><b>' + esc(title) + '</b>' +
@@ -791,14 +1248,14 @@ function renderHome() {
   }).join('');
 
   return '<div class="page">' +
-    '<p class="eyebrow">المشاريع</p>' +
-    '<h1>' + projects.length + ' مشروع على الموقع</h1>' +
-    '<p class="lead">تقدر تضيف مشروع جديد بصوره من هنا. باقي التعديلات هتيجي بعدين، واحدة واحدة.</p>' +
-    '<div class="sheet" style="padding-block:6px">' + (rows || '<p class="small">مفيش مشاريع مقروءة.</p>') + '</div>' +
-    '<p style="margin:0 0 4px"><button class="btn--link" type="button" data-action="open-contacts">بيانات التواصل ›</button></p>' +
-    '<p style="margin:0 0 8px"><button class="btn--link" type="button" data-action="open-log">آخر التعديلات ›</button></p>' +
+    t('projects') +
+    '<h1>' + projects.length + t('projects-on-the-site') +
+    t('you-can-add-a') +
+    '<div class="sheet" style="padding-block:6px">' + (rows || t('no-projects-read')) + '</div>' +
+    t('contact-details') +
+    t('recent-changes') +
     (S.notice ? '<p class="note">' + esc(S.notice) + '</p>' : '') +
-    dock({ action: 'new', label: 'مشروع جديد' }) +
+    dock({ action: 'new', label: t('new-project') }) +
   '</div>';
 }
 
@@ -814,53 +1271,53 @@ function renderProject() {
   const hidden = !!p.hidden;
 
   return '<div class="page">' +
-    '<p class="eyebrow">المشروع</p>' +
+    t('project') +
     '<h1>' + esc(title) + '</h1>' +
     '<p class="small" dir="ltr">' + esc(p.slug) + '.html</p>' +
     '<div class="sheet" style="display:flex;gap:16px;align-items:center">' +
       '<div class="thumb" style="width:72px;height:90px;flex:none;background:var(--beige);overflow:hidden">' + img + '</div>' +
       '<div><span class="tag">' + esc(label) + '</span>' +
-      '<p class="small" style="margin:6px 0 0">' + (hidden ? 'مخفي: مش ظاهر على الموقع' : 'ظاهر على الموقع') + '</p>' +
-      '<p class="small" style="margin:2px 0 0">ترتيبه في البورتفوليو: ' + (i + 1) + ' من ' + list.length + '</p></div>' +
+      '<p class="small" style="margin:6px 0 0">' + (hidden ? t('hidden-not-on-the') : t('live-on-the-site')) + '</p>' +
+      t('position-in-the-portfolio') + (i + 1) + t('of') + list.length + '</p></div>' +
     '</div>' +
     '<div class="sheet">' +
-      '<h2>البيانات</h2>' +
-      '<p class="small" style="margin-bottom:12px">الاسم، والسطر اللي في البورتفوليو، والمكان، والنوع.</p>' +
-      '<button class="btn" type="button" data-action="edit-project">تعديل البيانات</button>' +
+      t('details') +
+      t('the-name-the-line') +
+      t('edit-details') +
     '</div>' +
     '<div class="sheet">' +
-      '<h2>الترتيب</h2>' +
-      '<p class="small" style="margin-bottom:12px">الترتيب هو ترتيب الكروت في صفحة البورتفوليو. الأول هو اللي فوق.</p>' +
+      t('order') +
+      t('this-is-the-order') +
       '<div style="display:flex;gap:10px">' +
-        '<button class="btn" type="button" data-action="move" data-dir="-1"' + (i === 0 ? ' disabled' : '') + '>قدّم</button>' +
-        '<button class="btn" type="button" data-action="move" data-dir="1"' + (i === list.length - 1 ? ' disabled' : '') + '>أخّر</button>' +
+        '<button class="btn" type="button" data-action="move" data-dir="-1"' + (i === 0 ? ' disabled' : '') + t('move-up') +
+        '<button class="btn" type="button" data-action="move" data-dir="1"' + (i === list.length - 1 ? ' disabled' : '') + t('move-down') +
       '</div>' +
     '</div>' +
     '<div class="sheet">' +
-      '<h2>الظهور</h2>' +
+      t('visibility') +
       '<p class="small" style="margin-bottom:12px">' + (hidden
-        ? 'المشروع مخفي: صفحته اتشالت من الموقع ومش موجود في البورتفوليو. البيانات والصور لسه محفوظة.'
-        : 'لو خفيته، صفحته بتتشال من الموقع ومش بيظهر في البورتفوليو، وتقدر ترجّعه في أي وقت.') + '</p>' +
-      '<button class="btn" type="button" data-action="toggle-hidden">' + (hidden ? 'رجّعه للموقع' : 'اخفيه من الموقع') + '</button>' +
+        ? t('the-project-is-hidden')
+        : t('if-you-hide-it')) + '</p>' +
+      '<button class="btn" type="button" data-action="toggle-hidden">' + (hidden ? t('put-it-back-on') : t('hide-it-from-the')) + '</button>' +
     '</div>' +
     '<div class="sheet">' +
-      '<h2>الغلاف</h2>' +
-      '<p class="small" style="margin-bottom:12px">الصورة الأولى اللي بتظهر في البورتفوليو وفي رأس الصفحة.</p>' +
-      '<button class="btn" type="button" data-action="pick-cover">غيّر صورة الغلاف</button>' +
+      t('cover') +
+      t('the-first-image-shown') +
+      t('change-the-cover-photo') +
     '</div>' +
     '<div class="sheet">' +
-      '<h2>المسح</h2>' +
-      '<p class="small" style="margin-bottom:12px">يمسح المشروع من الموقع. الصور تفضل محفوظة، وتقدر ترجّعه من السجل.</p>' +
-      '<button class="btn" type="button" data-action="delete-1">امسح المشروع</button>' +
+      t('delete') +
+      t('removes-the-project-from') +
+      t('delete-the-project') +
     '</div>' +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
     (S.notice ? '<p class="note">' + esc(S.notice) + '</p>' : '') +
-    dock({ action: 'back-home', label: 'رجوع' }) +
+    dock({ action: 'back-home', label: t('back') }) +
   '</div>';
 }
 
 function arDigits(n) {
-  return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  return String(n).replace(/[0-9]/g, d => t('0123456789')[d]);
 }
 
 async function loadLog() {
@@ -877,15 +1334,16 @@ async function loadLog() {
 function shortDate(iso) {
   const d = new Date(iso);
   const h = d.getHours();
-  const suffix = h < 12 ? 'ص' : 'م';
+  const suffix = h < 12 ? t('am') : t('pm');
   const h12 = h % 12 === 0 ? 12 : h % 12;
   const mm = String(d.getMinutes()).padStart(2, '0');
-  return arDigits(d.getDate()) + ' ' + MONTHS.ar[d.getMonth()] + ' ' + arDigits(d.getFullYear()) +
+  const months = S.lang === 'en' ? MONTHS.en : MONTHS.ar;
+  return arDigits(d.getDate()) + ' ' + months[d.getMonth()] + ' ' + arDigits(d.getFullYear()) +
     ' · ' + arDigits(h12) + ':' + arDigits(mm) + ' ' + suffix;
 }
 
 /* ---------------------------------------------- modification d'un projet */
-const PLACE_KEYS = { fr: ['Lieu'], en: ['Location'], ar: ['المكان'] };
+const PLACE_KEYS = { fr: ['Lieu'], en: ['Location'], ar: [t('place')] };
 
 function inferType(p) {
   const cats = (p.card && p.card.cats) || [];
@@ -974,7 +1432,7 @@ function saveEdit() {
         page.notice = realised ? t.noticeRealised : (many ? t.noticeConceptPlural : t.noticeConcept);
       }
     }
-  }, 'تعديل مشروع: ' + nameOf(slug), null, slug);
+  }, t('x') + nameOf(slug), null, slug);
 }
 
 function renderEdit() {
@@ -982,26 +1440,26 @@ function renderEdit() {
   if (!e) { S.view = 'project'; return renderProject(); }
   const chipsType = TYPE_ORDER.map(k =>
     '<button class="chip-btn" type="button" data-action="edit-type" data-value="' + k + '" aria-pressed="' +
-    (e.type === k) + '">' + esc(T.ar.types[k]) + '</button>').join('');
-  const chipsStatus = [['concept', 'تصور 3D'], ['realise', 'منفّذ']].map(([k, label]) =>
+    (e.type === k) + '">' + esc(uiTypeLabel(k)) + '</button>').join('');
+  const chipsStatus = [['concept', t('3d-concept')], ['realise', t('completed')]].map(([k, label]) =>
     '<button class="chip-btn" type="button" data-action="edit-status" data-value="' + k + '" aria-pressed="' +
     (e.status === k) + '">' + label + '</button>').join('');
 
   const field = (kind, lang, label, ltr) =>
     '<div class="field' + (ltr ? ' field--ltr' : '') + '">' +
     '<label for="e-' + kind + '-' + lang + '"><span>' + esc(label) + '</span></label>' +
-    '<input id="e-' + kind + '-' + lang + '" data-edit="' + kind + '.' + lang + '" value="' + esc(e[kind][lang] || '') + '">' +
+    '<input id="e-' + kind + '-' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" data-edit="' + kind + '.' + lang + '" value="' + esc(e[kind][lang] || '') + '">' +
     '</div>';
 
   return '<div class="page">' +
-    '<p class="eyebrow">تعديل</p>' +
-    '<h1>تعديل المشروع</h1>' +
-    '<p class="lead">بتعدّل الاسم، والسطر اللي بيظهر في البورتفوليو، والمكان، والنوع. النصوص الطويلة في صفحة المشروع زي ما هي.</p>' +
+    t('edit') +
+    t('edit-the-project') +
+    t('you-change-the-name') +
     '<div class="sheet">' +
-      field('name', 'ar', 'الاسم بالعربي') +
-      field('text', 'ar', 'السطر في البورتفوليو (بالعربي)') +
-      field('place', 'ar', 'المكان') +
-      '<details class="lang"><summary>الفرنسي والإنجليزي</summary><div class="body">' +
+      field('name', 'ar', t('name-in-arabic')) +
+      field('text', 'ar', t('portfolio-line-arabic')) +
+      field('place', 'ar', t('place')) +
+      t('french-and-english') +
         field('name', 'fr', 'Nom en français', true) +
         field('text', 'fr', 'Ligne du portfolio (français)', true) +
         field('place', 'fr', 'Lieu', true) +
@@ -1011,11 +1469,11 @@ function renderEdit() {
       '</div></details>' +
     '</div>' +
     '<div class="sheet">' +
-      '<h2>النوع</h2><div class="chips">' + chipsType + '</div>' +
-      '<h2 style="margin-top:22px">الحالة</h2><div class="chips">' + chipsStatus + '</div>' +
-      '<p class="small" style="margin-top:14px">لو غيّرت الحالة، الموقع بيغيّر التنبيه اللي تحت الصورة معاها.</p>' +
+      t('type') + chipsType + '</div>' +
+      t('status') + chipsStatus + '</div>' +
+      t('changing-the-status-also') +
     '</div>' +
-    dock({ action: 'save-edit', label: 'احفظ' }, { action: 'back-project', label: 'رجوع' }) +
+    dock({ action: 'save-edit', label: t('save') }, { action: 'back-project', label: t('back') }) +
   '</div>';
 }
 
@@ -1023,18 +1481,18 @@ function renderUndo() {
   const u = S.undo || {};
   const who = u.slug ? nameOf(u.slug) : '';
   return '<div class="page">' +
-    '<p class="eyebrow">تأكيد</p>' +
-    '<h1' + (who ? ' class="name"' : '') + '>' + (who ? '«' + esc(who) + '»' : 'ترجّع اللي قبل التعديل ده؟') + '</h1>' +
-    (who ? '<p class="lead">ترجّع اللي قبل التعديل ده؟</p>' : '') +
-    '<div class="sheet"><p style="margin:0 0 6px" class="small">التعديل:</p>' +
+    t('confirm') +
+    '<h1' + (who ? ' class="name"' : '') + '>' + (who ? '«' + esc(who) + '»' : t('undo-this-change')) + '</h1>' +
+    (who ? t('undo-this-change-2') : '') +
+    t('the-change') +
       '<p style="margin:0;font-family:var(--serif);font-size:18px">' + esc(u.message || '') + '</p>' +
       '<p class="small" style="margin:12px 0 0">' + esc(shortDate(u.date || new Date().toISOString())) + '</p></div>' +
-    '<div class="sheet"><p style="margin:0">هيرجع ملف المشاريع زي ما كان قبل التعديل ده بالظبط.' +
-      ' يعني الاسم والصور والترتيب والحالة بيرجعوا لحالهم اللي كانوا عليه ساعتها.</p>' +
-      '<p class="small" style="margin:12px 0 0">أي تعديل عملته بعده على نفس الملف هيترجع كمان. ' +
-      'الصور اللي اترفعت قبل كده بتفضل محفوظة في المخزن ومش بتتمسح.</p></div>' +
+    t('the-projects-file-goes') +
+      t('name-photos-order-and') +
+      t('any-change-made-after') +
+      t('photos-uploaded-before-stay') +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
-    dock({ action: 'do-undo', label: 'أيوه، رجّع' }, { action: 'cancel-undo', label: 'لا' }) +
+    dock({ action: 'do-undo', label: t('yes-undo-it') }, { action: 'cancel-undo', label: t('no') }) +
   '</div>';
 }
 
@@ -1042,20 +1500,20 @@ function renderDelete(step) {
   const name = nameOf(S.current);
   if (step === 1) {
     return '<div class="page">' +
-      '<p class="eyebrow">مسح</p>' +
-      '<h1>تمسح «' + esc(name) + '»؟</h1>' +
-      '<p class="lead">المشروع هيختفي من البورتفوليو، وصفحته هتتشال من الموقع.</p>' +
-      '<p class="small">تقدر ترجّعه بعد كده من «آخر التعديلات» لو غيرت رأيك.</p>' +
-      dock({ action: 'delete-2', label: 'أيوه، امسح' }, { action: 'back-project', label: 'لا' }) +
+      t('delete-2') +
+      t('delete-3') + esc(name) + t('x-2') +
+      t('the-project-leaves-the') +
+      t('you-can-bring-it') +
+      dock({ action: 'delete-2', label: t('yes-delete-it') }, { action: 'back-project', label: t('no') }) +
     '</div>';
   }
   return '<div class="page">' +
-    '<p class="eyebrow">تأكيد أخير</p>' +
+    t('final-confirmation') +
     '<h1 class="name">«' + esc(name) + '»</h1>' +
-    '<div class="sheet"><p style="margin:0">الصفحة هتتشال من الموقع، والصور هتفضل محفوظة في المخزن.</p></div>' +
-    '<p class="small">مش هيتأثر أي مشروع تاني.</p>' +
+    t('the-page-is-removed') +
+    t('no-other-project-is') +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
-    dock({ action: 'delete-go', label: 'امسح خلاص' }, { action: 'back-project', label: 'لا' }) +
+    dock({ action: 'delete-go', label: t('delete-it-now') }, { action: 'back-project', label: t('no') }) +
   '</div>';
 }
 
@@ -1077,44 +1535,44 @@ function txt(key, lang, label, multiline, ltr) {
   return '<div class="' + cls + '">' +
     '<label><span>' + esc(label) + '</span><span class="opt">' + lang.toUpperCase() + '</span></label>' +
     (multiline
-      ? '<textarea data-text="' + key + '.' + lang + '">' + esc(v) + '</textarea>'
-      : '<input data-text="' + key + '.' + lang + '" value="' + esc(v) + '">') +
+      ? '<textarea dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" data-text="' + key + '.' + lang + '">' + esc(v) + '</textarea>'
+      : '<input dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" data-text="' + key + '.' + lang + '" value="' + esc(v) + '">') +
     '</div>';
 }
 
 function renderContacts() {
-  if (!S.site) return '<div class="page"><h1>بنقرا البيانات…</h1></div>';
+  if (!S.site) return t('reading-the-details');
   const c = S.site.contacts || {};
   const block = key => {
     const k = c[key];
     if (!k) return '';
     return '<div class="sheet">' +
       '<h2>' + esc(k.label.ar) + '</h2>' +
-      '<p class="small" style="margin-bottom:14px">الاسم اللي بيظهر جنب الرقم في الموقع: «' + esc(k.label.ar) + '» — ثابت، مش بيتغير من هنا.</p>' +
-      '<div class="field field--ltr"><label><span>الرقم زي ما بيظهر في الموقع</span><span class="opt">بتبدأ بـ +</span></label>' +
+      t('the-label-shown-beside') + esc(k.label.ar) + t('fixed-it-is-not') +
+      t('the-number-as-it') +
         '<input data-site="' + key + '.display" value="' + esc(k.display) + '" dir="ltr" inputmode="tel"></div>' +
-      '<p class="derived">الاتصال: <span dir="ltr">' + esc(derive(k.display).tel) + '</span></p>' +
-      '<p class="derived">واتساب: <span dir="ltr">' + esc(derive(k.display).whatsapp) + '</span></p>' +
-      '<p class="small" style="margin:0">الاتنين بيتحسبوا من الرقم اللي فوق، مش بيتكتبوا هنا.</p>' +
+      t('phone') + esc(derive(k.display).tel) + '</span></p>' +
+      t('whatsapp') + esc(derive(k.display).whatsapp) + '</span></p>' +
+      t('both-are-worked-out') +
     '</div>';
   };
   return '<div class="page">' +
-    '<p class="eyebrow">بيانات التواصل</p>' +
-    '<h1>بيانات التواصل</h1>' +
-    '<p class="lead">الأرقام دي بتتغير في كل صفحات الموقع مرة واحدة: الفوتر، وأزرار الاتصال، وواتساب، ونموذج طلب السعر.</p>' +
+    t('contact') +
+    t('contact-details-2') +
+    t('these-numbers-change-once') +
     '<div class="sheet">' +
-      '<h2>البريد الإلكتروني</h2>' +
+      t('email') +
       '<div class="field field--ltr"><label><span>Email</span></label>' +
         '<input data-site="email" value="' + esc(S.site.email || '') + '" dir="ltr"></div>' +
     '</div>' +
     block('tunisie') + block('egypte') +
     '<div class="sheet">' +
-      '<h2>نصوص قصيرة في كل الصفحات</h2>' +
-      '<p class="small" style="margin-bottom:14px">السطر اللي تحت اللوجو في الفوتر، وسطر المكان، والجملة اللي بتعرّف الورشة.</p>' +
-      txt('markets', 'ar', 'سطر المكان', false) +
-      txt('address', 'ar', 'العنوان', false) +
-      txt('tagline', 'ar', 'الجملة التعريفية', true) +
-      '<details class="lang"><summary>الفرنسي والإنجليزي</summary><div class="body">' +
+      t('short-texts-on-every') +
+      t('the-line-under-the') +
+      txt('markets', 'ar', t('cities-line'), false) +
+      txt('address', 'ar', t('address'), false) +
+      txt('tagline', 'ar', t('intro-sentence'), true) +
+      t('french-and-english') +
         txt('markets', 'fr', 'Ligne des villes', false, true) +
         txt('address', 'fr', 'Adresse', false, true) +
         txt('tagline', 'fr', 'Phrase de présentation', true, true) +
@@ -1123,24 +1581,24 @@ function renderContacts() {
         txt('tagline', 'en', 'Intro sentence', true, true) +
       '</div></details>' +
     '</div>' +
-    '<p class="note">بعد الحفظ، الموقع بيتحدث في خلال دقيقة. لو رقم غلط، ارجع من «آخر التعديلات».</p>' +
+    t('after-saving-the-site') +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
-    dock({ action: 'save-contacts', label: 'احفظ' }, { action: 'back-home', label: 'رجوع' }) +
+    dock({ action: 'save-contacts', label: t('save') }, { action: 'back-home', label: t('back') }) +
   '</div>';
 }
 
 function renderLog() {
-  if (S.log === null) return '<div class="page"><h1>بنقرا السجل…</h1></div>';
+  if (S.log === null) return t('reading-the-log');
   const rows = S.log.map(c => {
     const first = (c.commit.message || '').split('\n')[0];
     const open = S.openCommit === c.sha;
     let files = '';
     if (open) {
-      if (S.files === null) files = '<p class="small">بنقرا الملفات…</p>';
-      else if (!S.files.length) files = '<p class="small">الكوميت ده مش لامس أي ملف.</p>';
+      if (S.files === null) files = t('reading-the-files');
+      else if (!S.files.length) files = t('this-commit-touched-no');
       else files = '<ul class="files">' + S.files.map(f =>
         '<li><span dir="ltr">' + esc(f.filename) + '</span>' +
-        '<em>' + (f.status === 'added' ? 'جديد' : f.status === 'removed' ? 'اتشال' : 'اتغير') +
+        '<em>' + (f.status === 'added' ? t('added') : f.status === 'removed' ? t('removed') : t('changed')) +
         (f.additions || f.deletions ? ' <span dir="ltr">+' + (f.additions || 0) + ' −' + (f.deletions || 0) + '</span>' : '') + '</em></li>').join('') + '</ul>';
     }
     return '<div class="commit">' +
@@ -1149,40 +1607,40 @@ function renderLog() {
           '<span class="commit-msg">' + esc(first) + '</span>' +
           '<span class="commit-meta">' + esc(shortDate(c.commit.author.date)) + '</span>' +
         '</button>' +
-        '<button type="button" class="undo" data-action="ask-undo" data-sha="' + esc(c.sha) + '">رجوع</button>' +
+        '<button type="button" class="undo" data-action="ask-undo" data-sha="' + esc(c.sha) + t('back-2') +
       '</div>' + files + '</div>';
   }).join('');
 
   return '<div class="page">' +
-    '<p class="eyebrow">السجل</p>' +
-    '<h1>آخر التعديلات</h1>' +
-    '<p class="lead">كل تعديل من اللوحة بيتسجل في جيت هاب. القائمة للعرض بس — تقدر تشوف كل كوميت لامس إيه.</p>' +
+    t('log') +
+    t('recent-changes-2') +
+    t('every-change-from-the') +
     (S.log.length ? '<div class="sheet" style="padding-block:2px">' + rows + '</div>'
-                  : '<div class="sheet"><p class="small" style="margin:0">مفيش تعديلات من اللوحة لسه.</p></div>') +
+                  : t('no-changes-from-the')) +
     (S.notice ? '<p class="note">' + esc(S.notice) + '</p>' : '') +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
-    dock({ action: 'back-home', label: 'رجوع' }) +
+    dock({ action: 'back-home', label: t('back') }) +
   '</div>';
 }
 
 function renderPhotos() {
   const grid = S.photos.map((p, i) =>
     '<div class="ph"><img src="' + p.preview + '" alt="">' +
-    (i === 0 ? '<span class="cover">الغلاف</span>' : '') +
-    '<button type="button" data-action="del-photo" data-id="' + p.id + '" aria-label="امسح الصورة">×</button></div>'
+    (i === 0 ? t('cover-2') : '') +
+    '<button type="button" data-action="del-photo" data-id="' + p.id + t('aria-label-remove-the')
   ).join('');
   const add = S.photos.length < CFG.maxPhotos
-    ? '<button class="add-photo" type="button" data-action="pick-photos"><span class="plus">+</span>أضف صور</button>' : '';
+    ? t('add-photos') : '';
 
   return '<div class="page">' + stepBar(1) +
-    '<h1>صور المشروع</h1>' +
-    '<p class="lead">اختار الصور من الألبوم. أول صورة هي اللي هتظهر في البورتفوليو وفي رأس الصفحة.</p>' +
+    t('the-project-photos') +
+    t('choose-the-photos-from') +
     '<div class="grid-photos">' + grid + add + '</div>' +
-    '<p class="small">الصور بتتصغّر على الموبايل قبل الرفع، وبيتشال منها مكان التصوير والبيانات المخفية. أقصى عدد ' + CFG.maxPhotos + ' صورة.</p>' +
+    t('photos-are-shrunk-on') + CFG.maxPhotos + t('photos') +
     (S.notice ? '<p class="warn">' + esc(S.notice) + '</p>' : '') +
     dock(
-      { action: 'step-details', label: 'التالي', disabled: S.photos.length === 0 },
-      { action: 'back-home', label: 'رجوع' }
+      { action: 'step-details', label: t('next'), disabled: S.photos.length === 0 },
+      { action: 'back-home', label: t('back') }
     ) +
   '</div>';
 }
@@ -1192,44 +1650,44 @@ function langBlock(kind, lang, label, placeholder, required) {
   const ltr = lang !== 'ar' ? ' field--ltr' : '';
   return '<div class="field' + ltr + '">' +
     '<label for="' + kind + '-' + lang + '"><span>' + esc(label) + '</span>' +
-    '<span class="opt">' + (required ? 'مطلوب' : 'اختياري') + '</span></label>' +
-    '<input id="' + kind + '-' + lang + '" data-bind="' + kind + '.' + lang + '" value="' + esc(val) + '" placeholder="' + esc(placeholder) + '">' +
+    '<span class="opt">' + (required ? t('required') : t('optional')) + '</span></label>' +
+    '<input id="' + kind + '-' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" data-bind="' + kind + '.' + lang + '" value="' + esc(val) + '" placeholder="' + esc(placeholder) + '">' +
   '</div>';
 }
 
 function renderDetails() {
   const chipsType = TYPE_ORDER.map(k =>
     '<button class="chip-btn" type="button" data-action="set-type" data-value="' + k + '" aria-pressed="' +
-    (S.form.type === k) + '">' + esc(T.ar.types[k]) + '</button>').join('');
-  const chipsStatus = [['concept', 'تصور 3D'], ['realise', 'منفّذ']].map(([k, label]) =>
+    (S.form.type === k) + '">' + esc(uiTypeLabel(k)) + '</button>').join('');
+  const chipsStatus = [['concept', t('3d-concept')], ['realise', t('completed')]].map(([k, label]) =>
     '<button class="chip-btn" type="button" data-action="set-status" data-value="' + k + '" aria-pressed="' +
     (S.form.status === k) + '">' + label + '</button>').join('');
 
   return '<div class="page">' + stepBar(2) +
-    '<h1>اسم المشروع ومكانه</h1>' +
-    '<p class="lead">الاسم بالفرنسي هو اللي بيبقى رابط الصفحة، فخليه قصير.</p>' +
+    t('the-project-name-and') +
+    t('the-french-name-becomes') +
     '<div class="sheet">' +
-      langBlock('name', 'ar', 'الاسم بالعربي', 'فيلا المروج', true) +
-      '<details class="lang"><summary>الاسم بالفرنسي والإنجليزي</summary><div class="body">' +
+      langBlock('name', 'ar', t('name-in-arabic'), t('villa-in-la-marsa'), true) +
+      t('name-in-french-and') +
         langBlock('name', 'fr', 'Nom en français', 'Villa à La Marsa', false) +
         langBlock('name', 'en', 'Name in English', 'Villa in La Marsa', false) +
       '</div></details>' +
-      langBlock('place', 'ar', 'المكان', 'نابل', true) +
-      '<details class="lang"><summary>المكان بالفرنسي والإنجليزي</summary><div class="body">' +
+      langBlock('place', 'ar', t('place'), t('nabeul'), true) +
+      t('place-in-french-and') +
         langBlock('place', 'fr', 'Lieu en français', 'Nabeul', false) +
         langBlock('place', 'en', 'Location in English', 'Nabeul', false) +
       '</div></details>' +
     '</div>' +
     '<div class="sheet">' +
-      '<h2>النوع</h2>' +
+      t('type-2') +
       '<div class="chips">' + chipsType + '</div>' +
-      '<h2 style="margin-top:22px">الحالة</h2>' +
+      t('status-2') +
       '<div class="chips">' + chipsStatus + '</div>' +
-      '<p class="small" style="margin-top:14px">«تصور 3D» معناها الصور تصميم مش تصوير. الموقع بيكتب تنبيه واضح بده تحت الصورة.</p>' +
+      t('3d-concept-means-the') +
     '</div>' +
     dock(
-      { action: 'step-text', label: 'التالي', disabled: !canLeaveDetails() },
-      { action: 'back-photos', label: 'رجوع' }
+      { action: 'step-text', label: t('next'), disabled: !canLeaveDetails() },
+      { action: 'back-photos', label: t('back') }
     ) +
   '</div>';
 }
@@ -1240,22 +1698,22 @@ function canLeaveDetails() {
 
 function renderText() {
   return '<div class="page">' + stepBar(3) +
-    '<h1>وصف المشروع</h1>' +
-    '<p class="lead">اكتب بالعربي. سطرين أو تلاتة كفاية. سيب سطر فاضي بين كل فقرة لو عايز أكتر من فقرة.</p>' +
+    t('describe-the-project') +
+    t('write-it-in-arabic') +
     '<div class="sheet">' +
-      '<div class="field"><label for="desc-ar"><span>الوصف بالعربي</span><span class="opt">مطلوب</span></label>' +
-      '<textarea id="desc-ar" data-bind="desc.ar" placeholder="شقة في المروج، إعادة توزيع المساحة مع مطبخ مفتوح...">' + esc(S.form.desc.ar) + '</textarea></div>' +
-      '<details class="lang"><summary>الوصف بالفرنسي والإنجليزي</summary><div class="body">' +
-        '<div class="field field--ltr"><label for="desc-fr"><span>Description en français</span><span class="opt">اختياري</span></label>' +
+      t('description-in-arabicrequired') +
+      t('x-3') + esc(S.form.desc.ar) + '</textarea></div>' +
+      t('description-in-french-and') +
+        t('description-en-fran-aisoptional') +
         '<textarea id="desc-fr" data-bind="desc.fr" placeholder="Un appartement à La Marsa...">' + esc(S.form.desc.fr) + '</textarea></div>' +
-        '<div class="field field--ltr"><label for="desc-en"><span>Description in English</span><span class="opt">اختياري</span></label>' +
+        t('description-in-englishoptional') +
         '<textarea id="desc-en" data-bind="desc.en" placeholder="A flat in La Marsa...">' + esc(S.form.desc.en) + '</textarea></div>' +
-        '<p class="hint">لو سيبتهم فاضيين، الصفحة الفرنسية والإنجليزية هياخدوا نفس النص العربي.</p>' +
+        t('if-you-leave-them') +
       '</div></details>' +
     '</div>' +
     dock(
-      { action: 'step-review', label: 'التالي', disabled: !S.form.desc.ar.trim() },
-      { action: 'back-details', label: 'رجوع' }
+      { action: 'step-review', label: t('next'), disabled: !S.form.desc.ar.trim() },
+      { action: 'back-details', label: t('back') }
     ) +
   '</div>';
 }
@@ -1268,10 +1726,10 @@ function renderReview() {
   const date = longDate('fr');
 
   return '<div class="page">' + stepBar(4) +
-    '<h1>آخر نظرة قبل النشر</h1>' +
-    '<p class="lead">كده هتظهر الكارت في البورتفوليو، وهيتعمل صفحة كاملة للمشروع بثلاث لغات.</p>' +
+    t('one-last-look-before') +
+    t('this-is-how-the') +
     '<div class="sheet">' +
-      '<p class="preview-cap">كارت البورتفوليو (بالفرنسي)</p>' +
+      t('the-portfolio-card-in') +
       '<div class="preview-card">' +
         '<div class="media"><img src="' + cover + '" alt=""></div>' +
         '<span class="lbl">' + esc(label) + '</span>' +
@@ -1280,28 +1738,28 @@ function renderReview() {
       '</div>' +
     '</div>' +
     '<div class="sheet">' +
-      '<h2>صفحة المشروع</h2>' +
+      t('the-project-page') +
       '<dl class="meta-rows">' +
-        '<dt>العنوان</dt><dd>' + esc(ar.name) + '</dd>' +
-        '<dt>المكان</dt><dd>' + esc(ar.place) + '</dd>' +
-        '<dt>الرابط</dt><dd dir="ltr">' + esc(nextSlug(S.data)) + '.html</dd>' +
-        '<dt>الصور</dt><dd>' + S.photos.length + ' صورة</dd>' +
-        '<dt>التاريخ</dt><dd dir="ltr">' + esc(date) + '</dd>' +
+        t('title') + esc(ar.name) + '</dd>' +
+        t('place-2') + esc(ar.place) + '</dd>' +
+        t('address-2') + esc(nextSlug(S.data)) + '.html</dd>' +
+        t('photos-2') + S.photos.length + t('photos-3') +
+        t('date') + esc(date) + '</dd>' +
       '</dl>' +
     '</div>' +
-    '<p class="note">النشر بيحط المشروع أول البورتفوليو. الموقع بيتحدث بعد دقيقة تقريباً.</p>' +
+    t('publishing-puts-the-project') +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
     dock(
-      { action: 'publish', label: 'انشر' },
-      { action: 'back-text', label: 'رجوع' }
+      { action: 'publish', label: t('publish') },
+      { action: 'back-text', label: t('back') }
     ) +
   '</div>';
 }
 
 function renderPublishing() {
   return '<div class="page">' +
-    '<h1>بننشر…</h1>' +
-    '<p class="lead">سيب الصفحة مفتوحة لحد ما تخلص.</p>' +
+    t('publishing') +
+    t('leave-this-page-open') +
     '<div class="progress"><i id="run-bar"></i></div>' +
     '<ul class="steps-run" id="run-list"></ul>' +
   '</div>';
@@ -1310,26 +1768,26 @@ function renderPublishing() {
 function renderDone() {
   const r = S.result || {};
   return '<div class="page">' +
-    '<p class="eyebrow">تم</p>' +
-    '<h1>المشروع اتنشر</h1>' +
-    '<p class="lead">الموقع بيتحدث في خلال دقيقة. بعدها الصفحة والكارت هيبقوا ظاهرين.</p>' +
+    t('done') +
+    t('the-project-is-published') +
+    t('the-site-updates-within') +
     '<div class="sheet">' +
-      '<a class="btn btn--solid" href="' + esc(r.page) + '" target="_blank" rel="noopener noreferrer">افتح صفحة المشروع</a>' +
-      '<p class="small" style="margin:14px 0 0">لو لسه مش ظاهرة، استنى دقيقة وجرّب تاني.</p>' +
+      '<a class="btn btn--solid" href="' + esc(r.page) + t('target-blank-rel-noopener') +
+      t('if-it-is-not') +
     '</div>' +
-    '<p class="small">آخر خطوة اتسجلت في جيت هاب: <a href="' + esc(r.commit) + '" target="_blank" rel="noopener noreferrer" dir="ltr">الكوميت</a></p>' +
-    dock({ action: 'back-home', label: 'رجوع للمشاريع' }) +
+    t('the-last-step-is') + esc(r.commit) + t('target-blank-rel-noopener-2') +
+    dock({ action: 'back-home', label: t('back-to-the-projects') }) +
   '</div>';
 }
 
 function renderFailed() {
   return '<div class="page">' +
-    '<h1>مش اتنشر</h1>' +
+    t('not-published') +
     '<p class="warn">' + esc(S.error) + '</p>' +
-    '<p class="small">مفيش حاجة اتغيرت على الموقع. الصور والبيانات اللي كتبتها لسه موجودة هنا، فتقدر تجرب تاني.</p>' +
+    t('nothing-changed-on-the') +
     dock(
-      { action: 'publish', label: 'جرّب تاني' },
-      { action: 'back-review', label: 'رجوع' }
+      { action: 'publish', label: t('try-again') },
+      { action: 'back-review', label: t('back') }
     ) +
   '</div>';
 }
@@ -1343,6 +1801,7 @@ function render() {
     done: renderDone, failed: renderFailed
   }[S.view] || renderGate;
   view().innerHTML = v();
+  applyLang();
   $('.bar-out').hidden = !S.token;
   if (S.view === 'publishing') renderRun();
 }
@@ -1351,10 +1810,10 @@ function render() {
 async function connect() {
   const input = $('#tok');
   const token = (input && input.value || '').trim();
-  if (!token) { S.error = 'الصق المفتاح الأول.'; render(); return; }
+  if (!token) { S.error = t('paste-key'); render(); return; }
   S.error = '';
   S.token = token;
-  view().innerHTML = '<div class="page"><h1>بنتأكد من المفتاح…</h1></div>';
+  view().innerHTML = t('checking-key');
   try {
     await api('/repos/' + CFG.owner + '/' + CFG.repo);
     localStorage.setItem(CFG.tokenKey, token);
@@ -1368,7 +1827,7 @@ async function connect() {
 }
 
 async function loadHome() {
-  view().innerHTML = '<div class="page"><h1>بنقرا المشاريع…</h1></div>';
+  view().innerHTML = t('loading-projects');
   try {
     const contents = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dataPath + '?ref=' + CFG.branch);
     S.data = JSON.parse(b64ToUtf8(contents.content));
@@ -1393,6 +1852,7 @@ document.addEventListener('click', async ev => {
   if (!el) return;
   const action = el.dataset.action;
 
+  if (action === 'switch-lang') { setLang(S.lang === 'en' ? 'ar' : 'en'); return; }
   if (action === 'signout') {
     localStorage.removeItem(CFG.tokenKey);
     S.token = ''; S.data = null; S.view = 'gate'; S.error = '';
@@ -1547,9 +2007,9 @@ document.addEventListener('change', async ev => {
   const files = Array.from(ev.target.files || []);
   if (!files.length) return;
   S.notice = '';
-  view().innerHTML = '<div class="page"><h1>بنجهز الصور…</h1></div>';
+  view().innerHTML = t('loading-photos');
   const failed = await addPhotos(files);
-  S.notice = failed.length ? 'الصور دي مش مفتوحة: ' + failed.join('، ') : '';
+  S.notice = failed.length ? t('photos-broken') + failed.join(t('comma')) : '';
   render();
 });
 
@@ -1564,6 +2024,7 @@ document.body.appendChild(fileInput);
 
 /* ---------------------------------------------------------------- départ */
 (function boot() {
+  try { S.lang = localStorage.getItem('skat.admin.lang') === 'en' ? 'en' : 'ar'; } catch (e) { S.lang = 'ar'; }
   S.token = localStorage.getItem(CFG.tokenKey) || '';
   if (S.token) loadHome();
   else { S.view = 'gate'; render(); }

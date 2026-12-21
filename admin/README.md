@@ -43,9 +43,23 @@ github.com/settings/personal-access-tokens.
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | la coquille : barre, zone de vue, chargement du script |
+| `index.html` | la coquille : barre, zone de vue, chargement des scripts |
 | `admin.css` | les styles, repris des jetons de `assets/css/main.css` |
-| `admin.js` | toute la logique : étapes, photos, API GitHub |
+| `admin.js` | toute la logique d'écran : étapes, photos, textes, langue |
+| `db.js` | la couche de données : les deux dos, GitHub et Supabase |
+| `sb.config.js` | l'URL du projet Supabase et la clé `anon` (publiques) |
+
+## Les deux dos
+
+Le panneau sait écrire à deux endroits, et l'écran ne change pas :
+
+- **GitHub** (défaut, tant que `sb.config.js` est vide) : la donnée vit dans
+  `_data/*.json`, écrite avec la clé fine-grained décrite plus haut.
+- **Supabase** : la donnée vit dans la base du studio, et le job `Sync`
+  recopie la base dans les mêmes fichiers. Voir `db/README.md`.
+
+Le dos se choisit tout seul : dès que `sb.config.js` porte une URL et une clé,
+le panneau demande un email et un mot de passe au lieu d'une clé GitHub.
 
 `robots.txt` interdit `/admin/` aux moteurs de recherche. La page est en
 `noindex` de toute façon.

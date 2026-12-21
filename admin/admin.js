@@ -426,10 +426,7 @@ async function publish() {
   render();
 
   try {
-    const contents = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dataPath + '?ref=' + CFG.branch);
-    const data = JSON.parse(b64ToUtf8(contents.content));
-    const ref = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/ref/heads/' + CFG.branch);
-    const head = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits/' + ref.object.sha);
+    const data = await DB.readProjects();
     runStep('read', 'done');
 
     const slug = nextSlug(data);
@@ -442,53 +439,31 @@ async function publish() {
     runStep('prepare', 'done');
 
     runStep('upload', 'on');
-    const tree = [];
-    for (let i = 0; i < images.length; i++) {
-      const f = images[i];
-      const b64 = bytesToB64(new Uint8Array(await f.blob.arrayBuffer()));
-      const blob = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
-        method: 'POST', body: { content: b64, encoding: 'base64' }
-      });
-      tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
-      const s = S.run.find(x => x.key === 'upload');
-      if (s) { s.label = t('step-upload-n') + (i + 1) + '/' + images.length + ')'; renderRun(); }
-    }
     runStep('upload', 'done');
 
     runStep('write', 'on');
     data.projects.unshift(project);
     data.site = data.site || {};
     data.site.lastmod = todayParts().iso;
-    const jsonB64 = utf8ToB64(JSON.stringify(data, null, 2) + '\n');
-    const dataBlob = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
-      method: 'POST', body: { content: jsonB64, encoding: 'base64' }
-    });
-    tree.push({ path: CFG.dataPath, mode: '100644', type: 'blob', sha: dataBlob.sha });
     runStep('write', 'done');
 
     runStep('commit', 'on');
-    const newTree = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/trees', {
-      method: 'POST', body: { base_tree: head.tree.sha, tree: tree }
-    });
     const name = textFor('fr').name || textFor('ar').name;
-    const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
-      method: 'POST',
-      body: {
-        message: 'مشروع جديد: ' + name + '\n\nالصور وبيانات المشروع.' + panelBody(slug),
-        tree: newTree.sha,
-        parents: [ref.object.sha]
-      }
-    });
-    await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/refs/heads/' + CFG.branch, {
-      method: 'PATCH', body: { sha: commit.sha, force: false }
+    const out = await DB.writeProjects(data, {
+      action: 'publish',
+      slug: slug,
+      message: 'مشروع جديد: ' + name + '\n\nالصور وبيانات المشروع.' + panelBody(slug),
+      files: images,
+      snapshot: { project: null, created: slug }
     });
     runStep('commit', 'done');
 
     S.result = {
       slug: slug,
       page: CFG.site + slug + '.html',
-      commit: 'https://github.com/' + CFG.owner + '/' + CFG.repo + '/commit/' + commit.sha
+      commit: (out && out.commit) ? 'https://github.com/' + CFG.owner + '/' + CFG.repo + '/commit/' + out.commit.sha : ''
     };
+    S.data = data;
     S.view = 'done';
     render();
   } catch (err) {
@@ -498,12 +473,11 @@ async function publish() {
   }
 }
 
-/* ------------------------------------------------ écrire la donnée seule */
 function panelBody(slug) {
   return '\n\nDepuis /admin.' + (slug ? '\nSlug: ' + slug : '');
 }
 
-async function commitData(mutate, message, files, slug) {
+async function commitData(mutate, message, files, slug, action) {
   S.view = 'publishing';
   S.error = '';
   S.run = [
@@ -514,46 +488,31 @@ async function commitData(mutate, message, files, slug) {
   if (files && files.length) S.run.splice(1, 0, { key: 'upload', label: t('step-upload-one'), state: '' });
   render();
   try {
-    const contents = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dataPath + '?ref=' + CFG.branch);
-    const data = JSON.parse(b64ToUtf8(contents.content));
+    const before = await DB.readProjects();
+    const data = JSON.parse(JSON.stringify(before));
     mutate(data);
     data.site = data.site || {};
     data.site.lastmod = todayParts().iso;
     runStep('read', 'done');
-
-    const ref = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/ref/heads/' + CFG.branch);
-    const head = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits/' + ref.object.sha);
-
-    const entries = [];
-    if (files && files.length) {
-      runStep('upload', 'on');
-      for (const f of files) {
-        const b64 = bytesToB64(new Uint8Array(await f.blob.arrayBuffer()));
-        const up = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
-          method: 'POST', body: { content: b64, encoding: 'base64' }
-        });
-        entries.push({ path: f.path, mode: '100644', type: 'blob', sha: up.sha });
-      }
-      runStep('upload', 'done');
-    }
+    if (files && files.length) runStep('upload', 'on');
 
     runStep('write', 'on');
-    const blob = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
-      method: 'POST', body: { content: utf8ToB64(JSON.stringify(data, null, 2) + '\n'), encoding: 'base64' }
+    const old = slug ? projectBySlug(before, slug) : null;
+    const snapshot = slug
+      ? { project: old ? JSON.parse(JSON.stringify(old)) : null, created: old ? null : slug }
+      : { projects: JSON.parse(JSON.stringify(before.projects)), site: JSON.parse(JSON.stringify(before.site || {})) };
+
+    await DB.writeProjects(data, {
+      action: action || 'edit',
+      slug: slug || null,
+      message: message,
+      files: files || null,
+      snapshot: snapshot
     });
-    entries.push({ path: CFG.dataPath, mode: '100644', type: 'blob', sha: blob.sha });
-    const tree = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/trees', {
-      method: 'POST', body: { base_tree: head.tree.sha, tree: entries }
-    });
+    if (files && files.length) runStep('upload', 'done');
     runStep('write', 'done');
-    runStep('commit', 'on');
-    const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
-      method: 'POST', body: { message: message + panelBody(slug), tree: tree.sha, parents: [ref.object.sha] }
-    });
-    await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/refs/heads/' + CFG.branch, {
-      method: 'PATCH', body: { sha: commit.sha, force: false }
-    });
     runStep('commit', 'done');
+
     S.data = data;
     S.view = S.current ? 'project' : 'home';
     S.notice = t('saved-note');
@@ -575,7 +534,7 @@ function nameOf(slug) {
    Le contenu vient du commit parent : c'est un nouveau commit, l'historique
    reste entier et rien n'est perdu. */
 async function doUndo() {
-  const target = S.undo && S.undo.sha;
+  const target = S.undo && (S.undo.id || S.undo.sha);
   if (!target) return;
   S.view = 'publishing';
   S.error = '';
@@ -585,37 +544,20 @@ async function doUndo() {
     { key: 'commit', label: t('step-restore'), state: '' }
   ];
   render();
+  const msg = 'رجوع عن التعديل: ' + ((S.undo && S.undo.message) || '') + '\n\nDepuis /admin.';
   try {
-    const c = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/commits/' + target);
-    const parent = (c.parents && c.parents[0] && c.parents[0].sha) || null;
-    if (!parent) throw new ApiError(422, 'no parent');
-    const old = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dataPath + '?ref=' + parent);
-    const text = b64ToUtf8(old.content);
-    JSON.parse(text); /* on vérifie que c'est bien du JSON avant d'écrire */
     runStep('read', 'done');
     runStep('write', 'on');
 
-    const ref = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/ref/heads/' + CFG.branch);
-    const head = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits/' + ref.object.sha);
-    const blob = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
-      method: 'POST', body: { content: utf8ToB64(text), encoding: 'base64' }
-    });
-    const tree = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/trees', {
-      method: 'POST',
-      body: { base_tree: head.tree.sha, tree: [{ path: CFG.dataPath, mode: '100644', type: 'blob', sha: blob.sha }] }
-    });
+    if (DB.mode() === 'supabase') {
+      const data = await DB.undo(target, msg);
+      if (data) S.data = data;
+    } else {
+      await githubUndoCommit(target, msg);
+    }
     runStep('write', 'done');
-    runStep('commit', 'on');
-    const msg = 'رجوع عن التعديل: ' + ((S.undo && S.undo.message) || '') + '\n\nDepuis /admin.';
-    const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
-      method: 'POST', body: { message: msg, tree: tree.sha, parents: [ref.object.sha] }
-    });
-    await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/refs/heads/' + CFG.branch, {
-      method: 'PATCH', body: { sha: commit.sha, force: false }
-    });
     runStep('commit', 'done');
 
-    S.data = JSON.parse(text);
     S.undo = null;
     S.log = null;
     S.view = 'log';
@@ -629,8 +571,33 @@ async function doUndo() {
   }
 }
 
-/* remplacer la couverture : nouveaux noms de fichiers, pour que les
-   navigateurs ne gardent pas l'ancienne image en cache */
+/* retour en arrière côté dépôt : le fichier est repris du commit parent, et
+   c'est un nouveau commit — l'historique reste entier, rien n'est perdu */
+async function githubUndoCommit(sha, message) {
+  const c = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/commits/' + sha);
+  const parent = (c.parents && c.parents[0] && c.parents[0].sha) || null;
+  if (!parent) throw new ApiError(422, 'no parent');
+  const old = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dataPath + '?ref=' + parent);
+  const text = b64ToUtf8(old.content);
+  JSON.parse(text); /* on vérifie que c'est bien du JSON avant d'écrire */
+  const ref = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/ref/heads/' + CFG.branch);
+  const head = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits/' + ref.object.sha);
+  const blob = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
+    method: 'POST', body: { content: utf8ToB64(text), encoding: 'base64' }
+  });
+  const tree = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/trees', {
+    method: 'POST',
+    body: { base_tree: head.tree.sha, tree: [{ path: CFG.dataPath, mode: '100644', type: 'blob', sha: blob.sha }] }
+  });
+  const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
+    method: 'POST', body: { message: message, tree: tree.sha, parents: [ref.object.sha] }
+  });
+  await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/refs/heads/' + CFG.branch, {
+    method: 'PATCH', body: { sha: commit.sha, force: false }
+  });
+  S.data = JSON.parse(text);
+}
+
 function pickCover() {
   const input = document.createElement('input');
   input.type = 'file';
@@ -710,23 +677,15 @@ async function saveContacts() {
   ];
   render();
   try {
-    const ref = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/ref/heads/' + CFG.branch);
-    const head = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits/' + ref.object.sha);
-    const blob = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
-      method: 'POST', body: { content: utf8ToB64(JSON.stringify(s, null, 2) + '\n'), encoding: 'base64' }
-    });
-    const tree = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/trees', {
-      method: 'POST', body: { base_tree: head.tree.sha, tree: [{ path: CFG.sitePath, mode: '100644', type: 'blob', sha: blob.sha }] }
+    const before = await DB.readSite();
+    const out = await DB.writeSite(s, {
+      action: 'contacts',
+      message: 'بيانات التواصل اتعدلت' + panelBody(''),
+      snapshot: { site: JSON.parse(JSON.stringify(before)) }
     });
     runStep('write', 'done');
-    runStep('commit', 'on');
-    const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
-      method: 'POST', body: { message: 'بيانات التواصل اتعدلت' + panelBody(''), tree: tree.sha, parents: [ref.object.sha] }
-    });
-    await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/refs/heads/' + CFG.branch, {
-      method: 'PATCH', body: { sha: commit.sha, force: false }
-    });
     runStep('commit', 'done');
+    if (out && out.data) S.site = out.data;
     S.view = 'home';
     S.notice = t('saved-note');
     render();
@@ -1117,6 +1076,14 @@ Object.assign(UI.ar, {
     "step-read-details": "بنقرا البيانات",
     "step-write-contacts": "بنكتب بيانات التواصل",
     "paste-key": "الصق المفتاح الأول.",
+    "sb-connect-title": "<h1>ادخل بحساب الورشة</h1>",
+    "sb-connect-lead": "<p class=\"lead\">اللوحة بقت متصلة بقاعدة بيانات سوار. مفيش مفتاح تنسخه: إيميل وكلمة سر وبس.</p>",
+    "sb-email": "الإيميل",
+    "sb-password": "كلمة السر",
+    "sb-key-stays": "<p class=\"small\">الدخول بيفضل محفوظ على الجهاز ده لحد ما تدوس خروج.</p>",
+    "sb-empty": "اكتب الإيميل وكلمة السر الأول.",
+    "sb-bad-login": "الإيميل أو كلمة السر مش صح.",
+    "sb-empty-db": "قاعدة البيانات لسه فاضية: المايجريشن ما اتعملش. قول لي وأنا أعمله.",
     "checking-key": "<div class=\"page\"><h1>بنتأكد من المفتاح…</h1></div>",
     "loading-projects": "<div class=\"page\"><h1>بنقرا المشاريع…</h1></div>",
     "loading-photos": "<div class=\"page\"><h1>بنجهز الصور…</h1></div>",
@@ -1159,6 +1126,14 @@ Object.assign(UI.en, {
     "step-read-details": "Reading the details",
     "step-write-contacts": "Writing the contact details",
     "paste-key": "Paste the key first.",
+    "sb-connect-title": "<h1>Sign in with the studio account</h1>",
+    "sb-connect-lead": "<p class=\"lead\">The panel is connected to the SK database. There is no key to paste: an email and a password.</p>",
+    "sb-email": "Email",
+    "sb-password": "Password",
+    "sb-key-stays": "<p class=\"small\">The session stays on this device until you sign out.</p>",
+    "sb-empty": "Type the email and the password first.",
+    "sb-bad-login": "The email or the password is not right.",
+    "sb-empty-db": "The database is still empty: the migration has not run. Tell me and I will run it.",
     "checking-key": "<div class=\"page\"><h1>Checking the key…</h1></div>",
     "loading-projects": "<div class=\"page\"><h1>Reading the projects…</h1></div>",
     "loading-photos": "<div class=\"page\"><h1>Preparing the photos…</h1></div>",
@@ -1207,6 +1182,7 @@ function stepBar(n) {
 }
 
 function renderGate() {
+  if (DB.mode() === 'supabase') return renderGateSb();
   return '<div class="page">' +
     t('start') +
     t('connect-the-panel-to') +
@@ -1227,6 +1203,25 @@ function renderGate() {
       t('keygithub-pat') +
       '<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">' +
       t('the-key-stays-in') +
+    '</div>' +
+    (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
+    dock({ action: 'connect', label: t('sign-in') }) +
+  '</div>';
+}
+
+/* la porte quand la donnée est dans la base : un compte, rien à copier */
+function renderGateSb() {
+  const s = DB.session();
+  return '<div class="page">' +
+    t('start') +
+    t('sb-connect-title') +
+    t('sb-connect-lead') +
+    '<div class="sheet">' +
+      '<div class="field field--ltr"><label for="sb-email"><span>' + t('sb-email') + '</span></label>' +
+        '<input id="sb-email" type="email" autocomplete="username" spellcheck="false" value="' + esc((s && s.email) || '') + '"></div>' +
+      '<div class="field field--ltr"><label for="sb-pass"><span>' + t('sb-password') + '</span></label>' +
+        '<input id="sb-pass" type="password" autocomplete="current-password"></div>' +
+      t('sb-key-stays') +
     '</div>' +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
     dock({ action: 'connect', label: t('sign-in') }) +
@@ -1322,8 +1317,7 @@ function arDigits(n) {
 
 async function loadLog() {
   try {
-    const commits = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/commits?sha=' + CFG.branch + '&per_page=40');
-    S.log = commits.filter(c => (c.commit.message || '').indexOf('Depuis /admin') !== -1).slice(0, 12);
+    S.log = await DB.readLog(12);
   } catch (err) {
     S.error = apiErrorText(err);
     S.log = [];
@@ -1590,7 +1584,7 @@ function renderContacts() {
 function renderLog() {
   if (S.log === null) return t('reading-the-log');
   const rows = S.log.map(c => {
-    const first = (c.commit.message || '').split('\n')[0];
+    const first = (c.message || '').split('\n')[0];
     const open = S.openCommit === c.sha;
     let files = '';
     if (open) {
@@ -1605,7 +1599,7 @@ function renderLog() {
       '<div class="commit-row">' +
         '<button type="button" class="commit-head" data-action="open-commit" data-sha="' + esc(c.sha) + '">' +
           '<span class="commit-msg">' + esc(first) + '</span>' +
-          '<span class="commit-meta">' + esc(shortDate(c.commit.author.date)) + '</span>' +
+          '<span class="commit-meta">' + esc(shortDate(c.date)) + '</span>' +
         '</button>' +
         '<button type="button" class="undo" data-action="ask-undo" data-sha="' + esc(c.sha) + t('back-2') +
       '</div>' + files + '</div>';
@@ -1808,6 +1802,7 @@ function render() {
 
 /* ---------------------------------------------------------------- actions */
 async function connect() {
+  if (DB.mode() === 'supabase') return sbConnect();
   const input = $('#tok');
   const token = (input && input.value || '').trim();
   if (!token) { S.error = t('paste-key'); render(); return; }
@@ -1826,11 +1821,27 @@ async function connect() {
   }
 }
 
+/* entrée par la base : l'adresse et le mot de passe du compte du studio */
+async function sbConnect() {
+  const email = ($('#sb-email') && $('#sb-email').value || '').trim();
+  const pass = ($('#sb-pass') && $('#sb-pass').value) || '';
+  if (!email || !pass) { S.error = t('sb-empty'); render(); return; }
+  S.error = '';
+  view().innerHTML = t('checking-key');
+  try {
+    await DB.signIn(email, pass);
+    await loadHome();
+  } catch (err) {
+    S.error = (err && err.status === 400) ? t('sb-bad-login') : apiErrorText(err);
+    S.view = 'gate';
+    render();
+  }
+}
+
 async function loadHome() {
   view().innerHTML = t('loading-projects');
   try {
-    const contents = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dataPath + '?ref=' + CFG.branch);
-    S.data = JSON.parse(b64ToUtf8(contents.content));
+    S.data = await DB.readProjects();
     S.view = 'home';
     render();
   } catch (err) {
@@ -1855,6 +1866,7 @@ document.addEventListener('click', async ev => {
   if (action === 'switch-lang') { setLang(S.lang === 'en' ? 'ar' : 'en'); return; }
   if (action === 'signout') {
     localStorage.removeItem(CFG.tokenKey);
+    DB.signOut();
     S.token = ''; S.data = null; S.view = 'gate'; S.error = '';
     render();
     return;
@@ -1865,8 +1877,7 @@ document.addEventListener('click', async ev => {
     S.view = 'contacts'; S.site = null; S.error = '';
     render();
     try {
-      const f = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.sitePath + '?ref=' + CFG.branch);
-      S.site = JSON.parse(b64ToUtf8(f.content));
+      S.site = await DB.readSite();
     } catch (err) { S.error = apiErrorText(err); S.site = { contacts: {} }; }
     render();
     return;
@@ -2026,6 +2037,11 @@ document.body.appendChild(fileInput);
 (function boot() {
   try { S.lang = localStorage.getItem('skat.admin.lang') === 'en' ? 'en' : 'ar'; } catch (e) { S.lang = 'ar'; }
   S.token = localStorage.getItem(CFG.tokenKey) || '';
+  if (DB.mode() === 'supabase') {
+    if (DB.session()) loadHome();
+    else { S.view = 'gate'; render(); }
+    return;
+  }
   if (S.token) loadHome();
   else { S.view = 'gate'; render(); }
 })();

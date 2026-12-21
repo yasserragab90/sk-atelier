@@ -2558,6 +2558,36 @@
   },
   {
    "slug": "projet-loft-maamoura",
+   "card": {
+    "img": "assets/img/proj-loft-maamoura-1-sm.jpg",
+    "w": 760,
+    "h": 570,
+    "cats": [
+     "residentiel",
+     "interieur",
+     "concept"
+    ],
+    "label": {
+     "fr": "Concept 3D",
+     "en": "3D concept",
+     "ar": "تصور ثلاثي الأبعاد"
+    },
+    "title": {
+     "fr": "Loft à Maamoura",
+     "en": "Loft in Maamoura",
+     "ar": "لوفت في المعمورة"
+    },
+    "text": {
+     "fr": "Un loft à Maamoura : arches, marbre et boiseries, du salon à la chambre.",
+     "en": "A loft in Maamoura: arches, marble and wood panelling, from living room to bedroom.",
+     "ar": "لوفت في المعمورة: أقواس ورخام وأخشاب، من الصالون إلى غرفة النوم."
+    },
+    "alt": {
+     "fr": "Un loft à Maamoura : salon sous arches, marbre et boiseries.",
+     "en": "A loft in Maamoura: living room under arches, marble and wood panelling.",
+     "ar": "لوفت في المعمورة: صالون تحت أقواس ورخام وأخشاب."
+    }
+   },
    "pages": {
     "fr": {
      "title": "Loft à Maamoura : réaménagement, visualisation 3D | SK ATELIER",
@@ -2965,14 +2995,17 @@
      },
      "cta_variant": "b"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-villa-maamoura",
    "card": {
-    "img": "assets/img/proj-loft-maamoura-1-sm.jpg",
+    "img": "assets/img/proj-villa-maamoura-1-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
      "residentiel",
-     "interieur",
+     "architecture",
      "concept"
     ],
     "label": {
@@ -2981,24 +3014,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Loft à Maamoura",
-     "en": "Loft in Maamoura",
-     "ar": "لوفت في المعمورة"
+     "fr": "Villa à Maamoura",
+     "en": "Villa in Maamoura",
+     "ar": "فيلا في المعمورة"
     },
     "text": {
-     "fr": "Un loft à Maamoura : arches, marbre et boiseries, du salon à la chambre.",
-     "en": "A loft in Maamoura: arches, marble and wood panelling, from living room to bedroom.",
-     "ar": "لوفت في المعمورة: أقواس ورخام وأخشاب، من الصالون إلى غرفة النوم."
+     "fr": "Une villa à Maamoura : volumes blancs, bandeaux de pierre et jardin.",
+     "en": "A villa in Maamoura: white volumes, bands of stone and garden.",
+     "ar": "فيلا في المعمورة: كتل بيضاء وأشرطة من الحجر والحديقة."
     },
     "alt": {
-     "fr": "Un loft à Maamoura : salon sous arches, marbre et boiseries.",
-     "en": "A loft in Maamoura: living room under arches, marble and wood panelling.",
-     "ar": "لوفت في المعمورة: صالون تحت أقواس ورخام وأخشاب."
+     "fr": "Une villa à Maamoura : volumes blancs, pierre claire et palmiers.",
+     "en": "A villa in Maamoura: white volumes, pale stone and palms.",
+     "ar": "فيلا في المعمورة: كتل بيضاء وحجر فاتح ونخيل."
     }
-   }
-  },
-  {
-   "slug": "projet-villa-maamoura",
+   },
    "pages": {
     "fr": {
      "title": "Villa à Maamoura : visualisation 3D | SK ATELIER",
@@ -3406,9 +3436,12 @@
      },
      "cta_variant": "b"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-ariana-2",
    "card": {
-    "img": "assets/img/proj-villa-maamoura-1-sm.jpg",
+    "img": "assets/img/proj-ariana-2-1-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -3422,24 +3455,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Villa à Maamoura",
-     "en": "Villa in Maamoura",
-     "ar": "فيلا في المعمورة"
+     "fr": "Villa à l'Ariana — variante",
+     "en": "Villa in Ariana — variant",
+     "ar": "فيلا في أريانة — نسخة"
     },
     "text": {
-     "fr": "Une villa à Maamoura : volumes blancs, bandeaux de pierre et jardin.",
-     "en": "A villa in Maamoura: white volumes, bands of stone and garden.",
-     "ar": "فيلا في المعمورة: كتل بيضاء وأشرطة من الحجر والحديقة."
+     "fr": "Une villa néoclassique à l'Ariana, de jour puis éclairée de nuit.",
+     "en": "A neoclassical villa in Ariana, by day then lit at night.",
+     "ar": "فيلا كلاسيكية جديدة في أريانة، نهاراً وليلاً."
     },
     "alt": {
-     "fr": "Une villa à Maamoura : volumes blancs, pierre claire et palmiers.",
-     "en": "A villa in Maamoura: white volumes, pale stone and palms.",
-     "ar": "فيلا في المعمورة: كتل بيضاء وحجر فاتح ونخيل."
+     "fr": "Une villa à l'Ariana : façade néoclassique, baies courbes et balustrades.",
+     "en": "A villa in Ariana: neoclassical façade, curved bays and balustrades.",
+     "ar": "فيلا في أريانة: واجهة كلاسيكية وفتحات منحنية ودرابزين."
     }
-   }
-  },
-  {
-   "slug": "projet-ariana-2",
+   },
    "pages": {
     "fr": {
      "title": "Villa à l'Ariana, variante : visualisation 3D | SK ATELIER",
@@ -3820,9 +3850,12 @@
      },
      "cta_variant": "b"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-villa-tunis",
    "card": {
-    "img": "assets/img/proj-ariana-2-1-sm.jpg",
+    "img": "assets/img/proj-villa-tunis-1-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -3836,24 +3869,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Villa à l'Ariana — variante",
-     "en": "Villa in Ariana — variant",
-     "ar": "فيلا في أريانة — نسخة"
+     "fr": "Villa sise à Tunis",
+     "en": "Villa in Tunis",
+     "ar": "فيلا في تونس"
     },
     "text": {
-     "fr": "Une villa néoclassique à l'Ariana, de jour puis éclairée de nuit.",
-     "en": "A neoclassical villa in Ariana, by day then lit at night.",
-     "ar": "فيلا كلاسيكية جديدة في أريانة، نهاراً وليلاً."
+     "fr": "Une villa à Tunis, vue de nuit puis de jour : volumes en courbes, terrasse et bassin.",
+     "en": "A villa in Tunis, seen by night then by day: curved volumes, terrace and pool.",
+     "ar": "فيلا في تونس، ليلاً ونهاراً: كتل منحنية، تراس وحوض."
     },
     "alt": {
-     "fr": "Une villa à l'Ariana : façade néoclassique, baies courbes et balustrades.",
-     "en": "A villa in Ariana: neoclassical façade, curved bays and balustrades.",
-     "ar": "فيلا في أريانة: واجهة كلاسيكية وفتحات منحنية ودرابزين."
+     "fr": "Une villa à Tunis, vue de nuit puis de jour : volumes en courbes, terrasse et bassin.",
+     "en": "A villa in Tunis, seen by night then by day: curved volumes, terrace and pool.",
+     "ar": "فيلا في تونس، ليلاً ونهاراً: كتل منحنية، تراس وحوض."
     }
-   }
-  },
-  {
-   "slug": "projet-villa-tunis",
+   },
    "pages": {
     "fr": {
      "title": "Villa à Tunis : concept 3D et décoration | SK ATELIER",
@@ -4251,9 +4281,12 @@
      },
      "cta_variant": "a"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-villa-grombalia",
    "card": {
-    "img": "assets/img/proj-villa-tunis-1-sm.jpg",
+    "img": "assets/img/proj-villa-grombalia-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -4267,24 +4300,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Villa sise à Tunis",
-     "en": "Villa in Tunis",
-     "ar": "فيلا في تونس"
+     "fr": "Villa sise à Grombalia",
+     "en": "Villa in Grombalia",
+     "ar": "فيلا في قرمبالية"
     },
     "text": {
-     "fr": "Une villa à Tunis, vue de nuit puis de jour : volumes en courbes, terrasse et bassin.",
-     "en": "A villa in Tunis, seen by night then by day: curved volumes, terrace and pool.",
-     "ar": "فيلا في تونس، ليلاً ونهاراً: كتل منحنية، تراس وحوض."
+     "fr": "Une villa à Grombalia : la façade, le bassin et le jardin.",
+     "en": "A villa in Grombalia: the façade, the pool and the garden.",
+     "ar": "فيلا في قرمبالية: الواجهة والحوض والحديقة."
     },
     "alt": {
-     "fr": "Une villa à Tunis, vue de nuit puis de jour : volumes en courbes, terrasse et bassin.",
-     "en": "A villa in Tunis, seen by night then by day: curved volumes, terrace and pool.",
-     "ar": "فيلا في تونس، ليلاً ونهاراً: كتل منحنية، تراس وحوض."
+     "fr": "Une villa à Grombalia : la façade, le bassin et le jardin.",
+     "en": "A villa in Grombalia: the façade, the pool and the garden.",
+     "ar": "فيلا في قرمبالية: الواجهة والحوض والحديقة."
     }
-   }
-  },
-  {
-   "slug": "projet-villa-grombalia",
+   },
    "pages": {
     "fr": {
      "title": "Villa à Grombalia : concept 3D et aménagement | SK ATELIER",
@@ -4631,9 +4661,12 @@
      },
      "cta_variant": "a"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-terrasse-grombalia",
    "card": {
-    "img": "assets/img/proj-villa-grombalia-sm.jpg",
+    "img": "assets/img/proj-terrasse-grombalia-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -4647,24 +4680,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Villa sise à Grombalia",
-     "en": "Villa in Grombalia",
-     "ar": "فيلا في قرمبالية"
+     "fr": "Terrasse de la villa, Grombalia",
+     "en": "Villa terrace, Grombalia",
+     "ar": "تراس فيلا في قرمبالية"
     },
     "text": {
-     "fr": "Une villa à Grombalia : la façade, le bassin et le jardin.",
-     "en": "A villa in Grombalia: the façade, the pool and the garden.",
-     "ar": "فيلا في قرمبالية: الواجهة والحوض والحديقة."
+     "fr": "Un extrait de la terrasse de la villa de Grombalia, au crépuscule.",
+     "en": "A glimpse of the Grombalia villa terrace at dusk.",
+     "ar": "مقتطف من تراس فيلا قرمبالية عند المغيب."
     },
     "alt": {
-     "fr": "Une villa à Grombalia : la façade, le bassin et le jardin.",
-     "en": "A villa in Grombalia: the façade, the pool and the garden.",
-     "ar": "فيلا في قرمبالية: الواجهة والحوض والحديقة."
+     "fr": "Un extrait de la terrasse de la villa de Grombalia, au crépuscule.",
+     "en": "A glimpse of the Grombalia villa terrace at dusk.",
+     "ar": "مقتطف من تراس فيلا قرمبالية عند المغيب."
     }
-   }
-  },
-  {
-   "slug": "projet-terrasse-grombalia",
+   },
    "pages": {
     "fr": {
      "title": "Terrasse de villa à Grombalia : concept 3D | SK ATELIER",
@@ -5011,9 +5041,12 @@
      },
      "cta_variant": "a"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-concept-villa",
    "card": {
-    "img": "assets/img/proj-terrasse-grombalia-sm.jpg",
+    "img": "assets/img/proj-concept-villa-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -5027,24 +5060,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Terrasse de la villa, Grombalia",
-     "en": "Villa terrace, Grombalia",
-     "ar": "تراس فيلا في قرمبالية"
+     "fr": "Nouveau concept de villa",
+     "en": "New villa concept",
+     "ar": "تصور جديد لفيلا"
     },
     "text": {
-     "fr": "Un extrait de la terrasse de la villa de Grombalia, au crépuscule.",
-     "en": "A glimpse of the Grombalia villa terrace at dusk.",
-     "ar": "مقتطف من تراس فيلا قرمبالية عند المغيب."
+     "fr": "Une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin.",
+     "en": "A villa façade seen from the street: simple volumes, pale stone and garden.",
+     "ar": "واجهة فيلا من الشارع: كتل بسيطة وحجر فاتح."
     },
     "alt": {
-     "fr": "Un extrait de la terrasse de la villa de Grombalia, au crépuscule.",
-     "en": "A glimpse of the Grombalia villa terrace at dusk.",
-     "ar": "مقتطف من تراس فيلا قرمبالية عند المغيب."
+     "fr": "Une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin.",
+     "en": "A villa façade seen from the street: simple volumes, pale stone and garden.",
+     "ar": "واجهة فيلا من الشارع: كتل بسيطة وحجر فاتح."
     }
-   }
-  },
-  {
-   "slug": "projet-concept-villa",
+   },
    "pages": {
     "fr": {
      "title": "Nouveau concept de villa : visualisation 3D | SK ATELIER",
@@ -5379,14 +5409,17 @@
      },
      "cta_variant": "a"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-cuisine-luxueuse",
    "card": {
-    "img": "assets/img/proj-concept-villa-sm.jpg",
+    "img": "assets/img/proj-cuisine-luxueuse-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
      "residentiel",
-     "architecture",
+     "interieur",
      "concept"
     ],
     "label": {
@@ -5395,24 +5428,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Nouveau concept de villa",
-     "en": "New villa concept",
-     "ar": "تصور جديد لفيلا"
+     "fr": "Cuisine luxueuse",
+     "en": "Luxury kitchen",
+     "ar": "مطبخ فخم"
     },
     "text": {
-     "fr": "Une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin.",
-     "en": "A villa façade seen from the street: simple volumes, pale stone and garden.",
-     "ar": "واجهة فيلا من الشارع: كتل بسيطة وحجر فاتح."
+     "fr": "Une cuisine luxueuse : îlot central, colonnes en marbre, façades laquées et lumière sous les meubles.",
+     "en": "A luxury kitchen: central island, marble columns, lacquered fronts and light beneath the units.",
+     "ar": "مطبخ فخم: جزيرة مركزية وأعمدة من الرخام وإضاءة تحت الخزائن."
     },
     "alt": {
-     "fr": "Une façade de villa vue depuis la rue : volumes simples, pierre claire et jardin.",
-     "en": "A villa façade seen from the street: simple volumes, pale stone and garden.",
-     "ar": "واجهة فيلا من الشارع: كتل بسيطة وحجر فاتح."
+     "fr": "Une cuisine luxueuse : îlot central, colonnes en marbre, façades laquées et lumière sous les meubles.",
+     "en": "A luxury kitchen: central island, marble columns, lacquered fronts and light beneath the units.",
+     "ar": "مطبخ فخم: جزيرة مركزية وأعمدة من الرخام وإضاءة تحت الخزائن."
     }
-   }
-  },
-  {
-   "slug": "projet-cuisine-luxueuse",
+   },
    "pages": {
     "fr": {
      "title": "Cuisine luxueuse : aménagement et décoration 3D | SK ATELIER",
@@ -5761,9 +5791,12 @@
      },
      "cta_variant": "a"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-hall-villa",
    "card": {
-    "img": "assets/img/proj-cuisine-luxueuse-sm.jpg",
+    "img": "assets/img/proj-hall-villa-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -5777,24 +5810,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Cuisine luxueuse",
-     "en": "Luxury kitchen",
-     "ar": "مطبخ فخم"
+     "fr": "Hall d'accueil d'une villa en R+1",
+     "en": "Entrance hall of a two-storey villa",
+     "ar": "مدخل فيلا بطابقين"
     },
     "text": {
-     "fr": "Une cuisine luxueuse : îlot central, colonnes en marbre, façades laquées et lumière sous les meubles.",
-     "en": "A luxury kitchen: central island, marble columns, lacquered fronts and light beneath the units.",
-     "ar": "مطبخ فخم: جزيرة مركزية وأعمدة من الرخام وإضاءة تحت الخزائن."
+     "fr": "Le hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre au centre.",
+     "en": "The hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre.",
+     "ar": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط."
     },
     "alt": {
-     "fr": "Une cuisine luxueuse : îlot central, colonnes en marbre, façades laquées et lumière sous les meubles.",
-     "en": "A luxury kitchen: central island, marble columns, lacquered fronts and light beneath the units.",
-     "ar": "مطبخ فخم: جزيرة مركزية وأعمدة من الرخام وإضاءة تحت الخزائن."
+     "fr": "Le hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre au centre.",
+     "en": "The hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre.",
+     "ar": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط."
     }
-   }
-  },
-  {
-   "slug": "projet-hall-villa",
+   },
    "pages": {
     "fr": {
      "title": "Hall d'accueil d'une villa en R+1 : concept 3D | SK ATELIER",
@@ -6143,9 +6173,12 @@
      },
      "cta_variant": "a"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-sk-creativity",
    "card": {
-    "img": "assets/img/proj-hall-villa-sm.jpg",
+    "img": "assets/img/proj-sk-creativity-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -6159,24 +6192,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Hall d'accueil d'une villa en R+1",
-     "en": "Entrance hall of a two-storey villa",
-     "ar": "مدخل فيلا بطابقين"
+     "fr": "SK Creativity — keep it simple",
+     "en": "SK Creativity — keep it simple",
+     "ar": "SK Creativity — البساطة أولاً"
     },
     "text": {
-     "fr": "Le hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre au centre.",
-     "en": "The hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre.",
-     "ar": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط."
+     "fr": "Un salon : arche, cheminée, mur de pierre et lumière douce.",
+     "en": "A living room: arch, fireplace, stone wall and soft light.",
+     "ar": "صالون: قوس ومدفأة وجدار من الحجر وضوء هادئ."
     },
     "alt": {
-     "fr": "Le hall d'une villa en R+1 : escalier suspendu, lustre de cristal et arbre au centre.",
-     "en": "The hall of a two-storey villa: suspended stair, crystal chandelier and a tree at the centre.",
-     "ar": "مدخل فيلا بطابقين: درج معلق وثريا كريستال وشجرة في الوسط."
+     "fr": "Un salon : arche, cheminée, mur de pierre et lumière douce.",
+     "en": "A living room: arch, fireplace, stone wall and soft light.",
+     "ar": "صالون: قوس ومدفأة وجدار من الحجر وضوء هادئ."
     }
-   }
-  },
-  {
-   "slug": "projet-sk-creativity",
+   },
    "pages": {
     "fr": {
      "title": "SK Creativity, keep it simple : concept 3D | SK ATELIER",
@@ -6511,9 +6541,12 @@
      },
      "cta_variant": "a"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-chambre-fille",
    "card": {
-    "img": "assets/img/proj-sk-creativity-sm.jpg",
+    "img": "assets/img/proj-chambre-fille-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -6527,24 +6560,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "SK Creativity — keep it simple",
-     "en": "SK Creativity — keep it simple",
-     "ar": "SK Creativity — البساطة أولاً"
+     "fr": "Chambre fille",
+     "en": "Girl's bedroom",
+     "ar": "غرفة فتاة"
     },
     "text": {
-     "fr": "Un salon : arche, cheminée, mur de pierre et lumière douce.",
-     "en": "A living room: arch, fireplace, stone wall and soft light.",
-     "ar": "صالون: قوس ومدفأة وجدار من الحجر وضوء هادئ."
+     "fr": "Une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements.",
+     "en": "A girl's bedroom: upholstered headboard, indirect light and storage.",
+     "ar": "غرفة فتاة: جدار منجّد وإضاءة غير مباشرة وخزائن."
     },
     "alt": {
-     "fr": "Un salon : arche, cheminée, mur de pierre et lumière douce.",
-     "en": "A living room: arch, fireplace, stone wall and soft light.",
-     "ar": "صالون: قوس ومدفأة وجدار من الحجر وضوء هادئ."
+     "fr": "Une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements.",
+     "en": "A girl's bedroom: upholstered headboard, indirect light and storage.",
+     "ar": "غرفة فتاة: جدار منجّد وإضاءة غير مباشرة وخزائن."
     }
-   }
-  },
-  {
-   "slug": "projet-chambre-fille",
+   },
    "pages": {
     "fr": {
      "title": "Chambre fille : aménagement et décoration 3D | SK ATELIER",
@@ -6893,9 +6923,12 @@
      },
      "cta_variant": "a"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-hammam-oriental",
    "card": {
-    "img": "assets/img/proj-chambre-fille-sm.jpg",
+    "img": "assets/img/proj-hammam-oriental-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -6909,24 +6942,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Chambre fille",
-     "en": "Girl's bedroom",
-     "ar": "غرفة فتاة"
+     "fr": "Hammam oriental",
+     "en": "Oriental hammam",
+     "ar": "حمّام شرقي"
     },
     "text": {
-     "fr": "Une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements.",
-     "en": "A girl's bedroom: upholstered headboard, indirect light and storage.",
-     "ar": "غرفة فتاة: جدار منجّد وإضاءة غير مباشرة وخزائن."
+     "fr": "Un hammam oriental : arcs, zellige et lumière chaude.",
+     "en": "An oriental hammam: arches, zellige and warm light.",
+     "ar": "حمّام شرقي: أقواس وزليج وضوء دافئ."
     },
     "alt": {
-     "fr": "Une chambre de fille : tête de lit capitonnée, lumière indirecte et rangements.",
-     "en": "A girl's bedroom: upholstered headboard, indirect light and storage.",
-     "ar": "غرفة فتاة: جدار منجّد وإضاءة غير مباشرة وخزائن."
+     "fr": "Un hammam oriental : arcs, zellige et lumière chaude.",
+     "en": "An oriental hammam: arches, zellige and warm light.",
+     "ar": "حمّام شرقي: أقواس وزليج وضوء دافئ."
     }
-   }
-  },
-  {
-   "slug": "projet-hammam-oriental",
+   },
    "pages": {
     "fr": {
      "title": "Hammam oriental : aménagement et décoration 3D | SK ATELIER",
@@ -7275,9 +7305,12 @@
      },
      "cta_variant": "a"
     }
-   },
+   }
+  },
+  {
+   "slug": "projet-salon-nocturne",
    "card": {
-    "img": "assets/img/proj-hammam-oriental-sm.jpg",
+    "img": "assets/img/proj-salon-nocturne-sm.jpg",
     "w": 760,
     "h": 570,
     "cats": [
@@ -7291,24 +7324,21 @@
      "ar": "تصور ثلاثي الأبعاد"
     },
     "title": {
-     "fr": "Hammam oriental",
-     "en": "Oriental hammam",
-     "ar": "حمّام شرقي"
+     "fr": "Salon nocturne",
+     "en": "Evening living room",
+     "ar": "صالون ليلي"
     },
     "text": {
-     "fr": "Un hammam oriental : arcs, zellige et lumière chaude.",
-     "en": "An oriental hammam: arches, zellige and warm light.",
-     "ar": "حمّام شرقي: أقواس وزليج وضوء دافئ."
+     "fr": "Un salon de nuit : canapé blanc, étagères éclairées et longs rideaux.",
+     "en": "A living room at night: white sofa, lit shelves and long curtains.",
+     "ar": "صالون ليلي: أريكة بيضاء ورفوف مضاءة وستائر طويلة."
     },
     "alt": {
-     "fr": "Un hammam oriental : arcs, zellige et lumière chaude.",
-     "en": "An oriental hammam: arches, zellige and warm light.",
-     "ar": "حمّام شرقي: أقواس وزليج وضوء دافئ."
+     "fr": "Un salon de nuit : canapé blanc, étagères éclairées et longs rideaux.",
+     "en": "A living room at night: white sofa, lit shelves and long curtains.",
+     "ar": "صالون ليلي: أريكة بيضاء ورفوف مضاءة وستائر طويلة."
     }
-   }
-  },
-  {
-   "slug": "projet-salon-nocturne",
+   },
    "pages": {
     "fr": {
      "title": "Salon nocturne : aménagement et décoration 3D | SK ATELIER",
@@ -7656,36 +7686,6 @@
       "p": "ندرس الشقق والفلل والمحلات والمكاتب في نابل وتونس والضواحي."
      },
      "cta_variant": "a"
-    }
-   },
-   "card": {
-    "img": "assets/img/proj-salon-nocturne-sm.jpg",
-    "w": 760,
-    "h": 570,
-    "cats": [
-     "residentiel",
-     "interieur",
-     "concept"
-    ],
-    "label": {
-     "fr": "Concept 3D",
-     "en": "3D concept",
-     "ar": "تصور ثلاثي الأبعاد"
-    },
-    "title": {
-     "fr": "Salon nocturne",
-     "en": "Evening living room",
-     "ar": "صالون ليلي"
-    },
-    "text": {
-     "fr": "Un salon de nuit : canapé blanc, étagères éclairées et longs rideaux.",
-     "en": "A living room at night: white sofa, lit shelves and long curtains.",
-     "ar": "صالون ليلي: أريكة بيضاء ورفوف مضاءة وستائر طويلة."
-    },
-    "alt": {
-     "fr": "Un salon de nuit : canapé blanc, étagères éclairées et longs rideaux.",
-     "en": "A living room at night: white sofa, lit shelves and long curtains.",
-     "ar": "صالون ليلي: أريكة بيضاء ورفوف مضاءة وستائر طويلة."
     }
    }
   },

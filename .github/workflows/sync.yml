@@ -1,0 +1,53 @@
+name: Sync
+
+# La base est la source ; ce job la recopie dans _data/*.json et reconstruit
+# les pages. Il tourne tout seul, et on peut le lancer à la main depuis
+# l'onglet Actions quand on ne veut pas attendre.
+#
+# Tant que les deux secrets ne sont pas posés, le job ne fait rien et le dit :
+# le site continue de vivre sur les fichiers du dépôt.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Lire la base et reconstruire les pages
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
+            echo "Pas encore configuré : rien à faire, le site reste sur les fichiers du dépôt."
+            exit 0
+          fi
+          python3 _gen/sb_sync.py
+
+      - name: Committer si quelque chose a bougé
+        run: |
+          git config user.name "SK ATELIER"
+          git config user.email "skatelier26@gmail.com"
+          git add -A _data assets/img
+          if git diff --cached --quiet; then
+            echo "Rien à committer."
+          else
+            git commit -m "Synchronisation depuis la base"
+            git push
+          fi

@@ -26,6 +26,73 @@ ROOT = os.path.dirname(HERE)
 TPL_DIR = os.path.join(HERE, "templates")
 DATA_FILE = os.path.join(ROOT, "_data", "projects.json")
 
+# ------------------------------------------------------- coordonnées
+SITE_FILE = os.path.join(ROOT, "_data", "site.json")
+PHONE_RE = re.compile(r"\+\d[\d\s]{6,}\d")
+MAIL_RE = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
+WA_RE = re.compile(r'https://wa\.me/\d+')
+
+def load_site():
+    with io.open(SITE_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+def inject_contacts(out_dir):
+    """Réécrit les liens de contact marqués data-contact depuis _data/site.json.
+
+    Aucun libellé n'est touché : seule l'adresse du lien et le numéro affiché
+    changent. Un lien tel: ou wa.me sans marque, ou une marque inconnue, arrête
+    le build : mieux vaut une erreur qu'un ancien numéro laissé en place.
+    """
+    site = load_site()
+    contacts = site["contacts"]
+    email = site["email"]
+    anchor = re.compile(r'<a\b[^>]*data-contact="([a-z]+)"[^>]*>.*?</a>', re.S)
+    touched = 0
+
+    for d in ("", "en/", "ar/"):
+        base = os.path.join(out_dir, d) if d else out_dir
+        if not os.path.isdir(base):
+            continue
+        for f in sorted(os.listdir(base)):
+            if not f.endswith(".html"):
+                continue
+            path = os.path.join(base, f)
+            src = io.open(path, encoding="utf-8").read()
+            orig = src
+
+            # 1. tout lien de contact non marqué fait échouer le build
+            for m in re.finditer(r'<a\b[^>]*href="(tel:[^"]+|https://wa\.me/[^"]+)"[^>]*>', src):
+                if "data-contact" not in m.group(0):
+                    raise SystemExit("coord : lien de contact sans data-contact dans %s%s : %s"
+                                     % (d, f, m.group(0)[:90]))
+
+            def repl(m):
+                whole = m.group(0)
+                key = m.group(1)
+                cut = whole.index(">") + 1
+                tag, inner = whole[:cut], whole[cut:]
+                if key == "email":
+                    tag = re.sub(r'href="mailto:[^"]*"', 'href="mailto:%s"' % email, tag)
+                    return tag + MAIL_RE.sub(email, inner)
+                c = contacts.get(key)
+                if not c:
+                    raise SystemExit("coord : marque inconnue « %s » dans %s%s" % (key, d, f))
+                tag = re.sub(r'href="tel:[^"]*"', 'href="tel:%s"' % c["tel"], tag)
+                tag = WA_RE.sub("https://wa.me/%s" % c["whatsapp"], tag)
+                return tag + PHONE_RE.sub(c["display"], inner)
+
+            src = anchor.sub(repl, src)
+
+            # 2. le formulaire de devis envoie vers le contact principal
+            prim = contacts[site.get("primary", "tunisie")]
+            src = re.sub(r'data-wa="\d+"', 'data-wa="%s"' % prim["whatsapp"], src)
+            src = re.sub(r'data-mailto="[^"]*"', 'data-mailto="%s"' % email, src)
+
+            if src != orig:
+                io.open(path, "w", encoding="utf-8", newline="\n").write(src)
+                touched += 1
+    print("  coordonnées : %d fichiers mis à jour" % touched)
+
 # ------------------------------------------------------------------ gen.py
 def _load_gen():
     spec = importlib.util.spec_from_file_location("gen", os.path.join(HERE, "gen.py"))
@@ -405,6 +472,7 @@ def build(out_dir):
                 if f[:-5] not in EXISTING:
                     os.remove(os.path.join(d, f))
                     print("  supprimé %s%s" % (LANGS[lang]["dir"], f))
+    inject_contacts(out_dir)
     gen.build_404()
     written.append("404.html")
     gen.build_sitemaps()

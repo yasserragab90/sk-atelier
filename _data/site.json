@@ -1,0 +1,19 @@
+{
+  "email": "skatelier26@gmail.com",
+  "instagram": "skatelier1",
+  "primary": "tunisie",
+  "contacts": {
+    "tunisie": {
+      "label": { "fr": "Tunisie", "en": "Tunisia", "ar": "تونس" },
+      "display": "+216 99 578 018",
+      "tel": "+21699578018",
+      "whatsapp": "21699578018"
+    },
+    "egypte": {
+      "label": { "fr": "Égypte", "en": "Egypt", "ar": "مصر" },
+      "display": "+20 11 4398 6560",
+      "tel": "+201143986560",
+      "whatsapp": "201143986560"
+    }
+  }
+}

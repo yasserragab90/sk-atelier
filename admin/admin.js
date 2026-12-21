@@ -111,6 +111,9 @@ const S = {
   },
   run: [],
   current: null,
+  log: null,
+  openCommit: null,
+  files: null,
   result: null,
   error: '',
   notice: ''
@@ -458,7 +461,7 @@ async function publish() {
     const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
       method: 'POST',
       body: {
-        message: 'Projet : ' + name + '\n\nPublié depuis /admin — photos et fiche du projet.',
+        message: 'Projet : ' + name + '\n\nPhotos et fiche du projet.\n\nDepuis /admin.',
         tree: newTree.sha,
         parents: [ref.object.sha]
       }
@@ -513,7 +516,7 @@ async function commitData(mutate, message) {
     runStep('write', 'done');
     runStep('commit', 'on');
     const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
-      method: 'POST', body: { message: message, tree: tree.sha, parents: [ref.object.sha] }
+      method: 'POST', body: { message: message + '\n\nDepuis /admin.', tree: tree.sha, parents: [ref.object.sha] }
     });
     await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/refs/heads/' + CFG.branch, {
       method: 'PATCH', body: { sha: commit.sha, force: false }
@@ -596,6 +599,7 @@ function renderHome() {
     '<h1>' + projects.length + ' مشروع على الموقع</h1>' +
     '<p class="lead">تقدر تضيف مشروع جديد بصوره من هنا. باقي التعديلات هتيجي بعدين، واحدة واحدة.</p>' +
     '<div class="sheet" style="padding-block:6px">' + (rows || '<p class="small">مفيش مشاريع مقروءة.</p>') + '</div>' +
+    '<p style="margin:0 0 8px"><button class="btn--link" type="button" data-action="open-log">آخر التعديلات ›</button></p>' +
     (S.notice ? '<p class="note">' + esc(S.notice) + '</p>' : '') +
     dock({ action: 'new', label: 'مشروع جديد' }) +
   '</div>';
@@ -639,6 +643,46 @@ function renderProject() {
     '</div>' +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
     (S.notice ? '<p class="note">' + esc(S.notice) + '</p>' : '') +
+    dock({ action: 'back-home', label: 'رجوع' }) +
+  '</div>';
+}
+
+function shortDate(iso) {
+  const d = new Date(iso);
+  const t = { d: d.getDate(), m: d.getMonth(), y: d.getFullYear() };
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return t.d + ' ' + MONTHS.ar[t.m] + ' ' + t.y + ' · ' + hh + ':' + mm;
+}
+
+function renderLog() {
+  if (S.log === null) return '<div class="page"><h1>بنقرا السجل…</h1></div>';
+  const rows = S.log.map(c => {
+    const first = (c.commit.message || '').split('\n')[0];
+    const open = S.openCommit === c.sha;
+    let files = '';
+    if (open) {
+      if (S.files === null) files = '<p class="small">بنقرا الملفات…</p>';
+      else if (!S.files.length) files = '<p class="small">الكوميت ده مش لامس أي ملف.</p>';
+      else files = '<ul class="files">' + S.files.map(f =>
+        '<li><span dir="ltr">' + esc(f.filename) + '</span>' +
+        '<em>' + (f.status === 'added' ? 'جديد' : f.status === 'removed' ? 'اتشال' : 'اتغير') +
+        (f.additions || f.deletions ? ' <span dir="ltr">+' + (f.additions || 0) + ' −' + (f.deletions || 0) + '</span>' : '') + '</em></li>').join('') + '</ul>';
+    }
+    return '<div class="commit">' +
+      '<button type="button" class="commit-head" data-action="open-commit" data-sha="' + esc(c.sha) + '">' +
+        '<span class="commit-msg">' + esc(first) + '</span>' +
+        '<span class="commit-meta"><span dir="ltr">' + esc(c.sha.slice(0, 7)) + '</span> · ' + esc(shortDate(c.commit.author.date)) + '</span>' +
+      '</button>' + files + '</div>';
+  }).join('');
+
+  return '<div class="page">' +
+    '<p class="eyebrow">السجل</p>' +
+    '<h1>آخر التعديلات</h1>' +
+    '<p class="lead">كل تعديل من اللوحة بيتسجل في جيت هاب. القائمة للعرض بس — تقدر تشوف كل كوميت لامس إيه.</p>' +
+    (S.log.length ? '<div class="sheet" style="padding-block:2px">' + rows + '</div>'
+                  : '<div class="sheet"><p class="small" style="margin:0">مفيش تعديلات من اللوحة لسه.</p></div>') +
+    (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
     dock({ action: 'back-home', label: 'رجوع' }) +
   '</div>';
 }
@@ -814,7 +858,8 @@ function renderFailed() {
 
 function render() {
   const v = {
-    gate: renderGate, home: renderHome, project: renderProject, photos: renderPhotos, details: renderDetails,
+    gate: renderGate, home: renderHome, project: renderProject, log: renderLog,
+    photos: renderPhotos, details: renderDetails,
     text: renderText, review: renderReview, publishing: renderPublishing,
     done: renderDone, failed: renderFailed
   }[S.view] || renderGate;
@@ -877,6 +922,30 @@ document.addEventListener('click', async ev => {
   }
   if (action === 'connect') { connect(); return; }
   if (action === 'new') { resetWizard(); S.current = null; S.view = 'photos'; render(); return; }
+  if (action === 'open-log') {
+    S.view = 'log'; S.log = null; S.openCommit = null; S.files = null; S.error = '';
+    render();
+    try {
+      const commits = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/commits?sha=' + CFG.branch + '&per_page=40');
+      S.log = commits.filter(c => (c.commit.message || '').indexOf('Depuis /admin') !== -1).slice(0, 12);
+    } catch (err) {
+      S.error = apiErrorText(err);
+      S.log = [];
+    }
+    render();
+    return;
+  }
+  if (action === 'open-commit') {
+    const sha = el.dataset.sha;
+    if (S.openCommit === sha) { S.openCommit = null; S.files = null; render(); return; }
+    S.openCommit = sha; S.files = null; render();
+    try {
+      const c = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/commits/' + sha);
+      S.files = c.files || [];
+    } catch (err) { S.error = apiErrorText(err); S.files = []; }
+    render();
+    return;
+  }
   if (action === 'open-project') { S.current = el.dataset.slug; S.error = ''; S.notice = ''; S.view = 'project'; render(); return; }
   if (action === 'move') {
     const dir = parseInt(el.dataset.dir, 10);

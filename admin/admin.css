@@ -208,3 +208,16 @@ button.proj:hover .txt b{color:var(--forest)}
 }
 .connected{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--forest)}
 .connected .dot{width:7px;height:7px;border-radius:50%;background:#3f7d5a;flex:none}
+
+/* ------------------------------------------------------------------ journal */
+.commit{border-bottom:1px solid var(--rule-soft)}
+.commit:last-child{border-bottom:0}
+.commit-head{
+  display:flex;flex-direction:column;gap:4px;width:100%;background:none;border:0;
+  font:inherit;color:inherit;text-align:start;padding:12px 0;cursor:pointer;
+}
+.commit-msg{font-family:var(--serif);font-size:16.5px;line-height:1.35}
+.commit-meta{font-size:11.5px;color:#6f6d63;font-family:var(--sans)}
+.files{list-style:none;margin:0 0 14px;padding:0;font-size:12px}
+.files li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:#4c4b45;overflow-wrap:anywhere;word-break:normal}
+.files li em{font-style:normal;color:var(--gold-text);flex:none;font-size:11px}

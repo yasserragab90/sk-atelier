@@ -65,7 +65,10 @@ a{color:var(--forest)}
   font-size:11px;letter-spacing:.18em;color:var(--gold-text);
 }
 .eyebrow::after{content:"";flex:1;height:1px;background:var(--rule)}
-h1{font-family:var(--arabic);font-size:clamp(24px,7vw,32px);font-weight:500;line-height:1.35;margin:0 0 10px}
+h1{font-family:var(--arabic);font-size:clamp(24px,7vw,30px);font-weight:400;line-height:1.45;margin:0 0 10px}
+/* le nom d'un projet, en tête des confirmations : les points de ف et de ح
+   doivent rester nets à la taille d'un téléphone */
+h1.name{font-weight:400;letter-spacing:.005em;font-size:clamp(23px,6.4vw,28px)}
 h2{font-family:var(--arabic);font-size:19px;font-weight:500;margin:0 0 10px}
 p{margin:0 0 14px}
 .lead{font-size:15.5px;line-height:1.85;color:#3a3a36}

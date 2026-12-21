@@ -957,7 +957,7 @@ function renderUndo() {
   const who = u.slug ? nameOf(u.slug) : '';
   return '<div class="page">' +
     '<p class="eyebrow">تأكيد</p>' +
-    '<h1>' + (who ? '«' + esc(who) + '»' : 'ترجّع اللي قبل التعديل ده؟') + '</h1>' +
+    '<h1' + (who ? ' class="name"' : '') + '>' + (who ? '«' + esc(who) + '»' : 'ترجّع اللي قبل التعديل ده؟') + '</h1>' +
     (who ? '<p class="lead">ترجّع اللي قبل التعديل ده؟</p>' : '') +
     '<div class="sheet"><p style="margin:0 0 6px" class="small">التعديل:</p>' +
       '<p style="margin:0;font-family:var(--serif);font-size:18px">' + esc(u.message || '') + '</p>' +
@@ -984,7 +984,7 @@ function renderDelete(step) {
   }
   return '<div class="page">' +
     '<p class="eyebrow">تأكيد أخير</p>' +
-    '<h1>«' + esc(name) + '»</h1>' +
+    '<h1 class="name">«' + esc(name) + '»</h1>' +
     '<div class="sheet"><p style="margin:0">الصفحة هتتشال من الموقع، والصور هتفضل محفوظة في المخزن.</p></div>' +
     '<p class="small">مش هيتأثر أي مشروع تاني.</p>' +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +

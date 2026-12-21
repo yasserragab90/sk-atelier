@@ -114,6 +114,8 @@ const S = {
   edit: null,
   log: null,
   openCommit: null,
+  undo: null,
+  pendingCover: null,
   files: null,
   result: null,
   error: '',
@@ -462,7 +464,7 @@ async function publish() {
     const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
       method: 'POST',
       body: {
-        message: 'Projet : ' + name + '\n\nPhotos et fiche du projet.\n\nDepuis /admin.',
+        message: 'مشروع جديد: ' + name + '\n\nالصور وبيانات المشروع.\n\nDepuis /admin.',
         tree: newTree.sha,
         parents: [ref.object.sha]
       }
@@ -487,7 +489,7 @@ async function publish() {
 }
 
 /* ------------------------------------------------ écrire la donnée seule */
-async function commitData(mutate, message) {
+async function commitData(mutate, message, files) {
   S.view = 'publishing';
   S.error = '';
   S.run = [
@@ -495,6 +497,7 @@ async function commitData(mutate, message) {
     { key: 'write', label: 'بنكتب التعديل', state: '' },
     { key: 'commit', label: 'بننشر على الموقع', state: '' }
   ];
+  if (files && files.length) S.run.splice(1, 0, { key: 'upload', label: 'بنرفع الصورة', state: '' });
   render();
   try {
     const contents = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dataPath + '?ref=' + CFG.branch);
@@ -503,16 +506,30 @@ async function commitData(mutate, message) {
     data.site = data.site || {};
     data.site.lastmod = todayParts().iso;
     runStep('read', 'done');
-    runStep('write', 'on');
 
     const ref = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/ref/heads/' + CFG.branch);
     const head = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits/' + ref.object.sha);
+
+    const entries = [];
+    if (files && files.length) {
+      runStep('upload', 'on');
+      for (const f of files) {
+        const b64 = bytesToB64(new Uint8Array(await f.blob.arrayBuffer()));
+        const up = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
+          method: 'POST', body: { content: b64, encoding: 'base64' }
+        });
+        entries.push({ path: f.path, mode: '100644', type: 'blob', sha: up.sha });
+      }
+      runStep('upload', 'done');
+    }
+
+    runStep('write', 'on');
     const blob = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
       method: 'POST', body: { content: utf8ToB64(JSON.stringify(data, null, 2) + '\n'), encoding: 'base64' }
     });
+    entries.push({ path: CFG.dataPath, mode: '100644', type: 'blob', sha: blob.sha });
     const tree = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/trees', {
-      method: 'POST',
-      body: { base_tree: head.tree.sha, tree: [{ path: CFG.dataPath, mode: '100644', type: 'blob', sha: blob.sha }] }
+      method: 'POST', body: { base_tree: head.tree.sha, tree: entries }
     });
     runStep('write', 'done');
     runStep('commit', 'on');
@@ -532,6 +549,114 @@ async function commitData(mutate, message) {
     S.view = S.current ? 'project' : 'home';
     render();
   }
+}
+
+function nameOf(slug) {
+  const p = projectBySlug(S.data, slug);
+  const t = p && p.card && p.card.title;
+  return (t && (t.ar || t.fr || t.en)) || slug;
+}
+
+/* remettre le fichier de données dans l'état d'avant un commit du panneau.
+   Le contenu vient du commit parent : c'est un nouveau commit, l'historique
+   reste entier et rien n'est perdu. */
+async function doUndo() {
+  const target = S.undo && S.undo.sha;
+  if (!target) return;
+  S.view = 'publishing';
+  S.error = '';
+  S.run = [
+    { key: 'read', label: 'بنقرا النسخة اللي قبل التعديل', state: 'on' },
+    { key: 'write', label: 'بنجهز ملف المشاريع', state: '' },
+    { key: 'commit', label: 'بنرجّع على الموقع', state: '' }
+  ];
+  render();
+  try {
+    const c = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/commits/' + target);
+    const parent = (c.parents && c.parents[0] && c.parents[0].sha) || null;
+    if (!parent) throw new ApiError(422, 'no parent');
+    const old = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.dataPath + '?ref=' + parent);
+    const text = b64ToUtf8(old.content);
+    JSON.parse(text); /* on vérifie que c'est bien du JSON avant d'écrire */
+    runStep('read', 'done');
+    runStep('write', 'on');
+
+    const ref = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/ref/heads/' + CFG.branch);
+    const head = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits/' + ref.object.sha);
+    const blob = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
+      method: 'POST', body: { content: utf8ToB64(text), encoding: 'base64' }
+    });
+    const tree = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/trees', {
+      method: 'POST',
+      body: { base_tree: head.tree.sha, tree: [{ path: CFG.dataPath, mode: '100644', type: 'blob', sha: blob.sha }] }
+    });
+    runStep('write', 'done');
+    runStep('commit', 'on');
+    const msg = 'رجوع عن التعديل: ' + ((S.undo && S.undo.message) || '') + '\n\nDepuis /admin.';
+    const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
+      method: 'POST', body: { message: msg, tree: tree.sha, parents: [ref.object.sha] }
+    });
+    await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/refs/heads/' + CFG.branch, {
+      method: 'PATCH', body: { sha: commit.sha, force: false }
+    });
+    runStep('commit', 'done');
+
+    S.data = JSON.parse(text);
+    S.undo = null;
+    S.log = null;
+    S.view = 'log';
+    S.notice = 'رجعت لحالها قبل التعديل ده. الموقع بيتحدث في خلال دقيقة.';
+    render();
+    loadLog();
+  } catch (err) {
+    S.error = apiErrorText(err);
+    S.view = 'undo';
+    render();
+  }
+}
+
+/* remplacer la couverture : nouveaux noms de fichiers, pour que les
+   navigateurs ne gardent pas l'ancienne image en cache */
+function pickCover() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const slug = S.current;
+    view().innerHTML = '<div class="page"><h1>بنجهز الصورة…</h1></div>';
+    try {
+      const img = await loadImage(file);
+      const hero = await cropTo(img, 1600, 1000, 0.82);
+      const card = await cropTo(img, 800, 1000, 0.8);
+      const stamp = Date.now().toString(36);
+      const base = 'assets/img/' + slug + '-cover-' + stamp;
+      const files = [
+        { path: base + '.jpg', blob: hero },
+        { path: base + '-sm.jpg', blob: card }
+      ];
+      commitData(data => {
+        const q = data.projects.find(x => x.slug === slug);
+        if (!q) return;
+        q.card = q.card || {};
+        q.card.img = base + '-sm.jpg';
+        q.card.w = 800; q.card.h = 1000;
+        for (const lang of ['fr', 'en', 'ar']) {
+          const page = (q.pages || {})[lang];
+          if (!page) continue;
+          page.hero = page.hero || {};
+          page.hero.img = base + '.jpg';
+          page.hero.w = 1600; page.hero.h = 1000;
+        }
+      }, 'تغيير صورة الغلاف: ' + nameOf(slug), files);
+    } catch (err) {
+      S.error = 'الصورة دي مش مفتوحة. جرّب صورة تانية.';
+      S.view = 'project';
+      render();
+    }
+  };
+  input.click();
 }
 
 function projectBySlug(data, slug) {
@@ -647,18 +772,45 @@ function renderProject() {
         : 'لو خفيته، صفحته بتتشال من الموقع ومش بيظهر في البورتفوليو، وتقدر ترجّعه في أي وقت.') + '</p>' +
       '<button class="btn" type="button" data-action="toggle-hidden">' + (hidden ? 'رجّعه للموقع' : 'اخفيه من الموقع') + '</button>' +
     '</div>' +
+    '<div class="sheet">' +
+      '<h2>الغلاف</h2>' +
+      '<p class="small" style="margin-bottom:12px">الصورة الأولى اللي بتظهر في البورتفوليو وفي رأس الصفحة.</p>' +
+      '<button class="btn" type="button" data-action="pick-cover">غيّر صورة الغلاف</button>' +
+    '</div>' +
+    '<div class="sheet">' +
+      '<h2>المسح</h2>' +
+      '<p class="small" style="margin-bottom:12px">يمسح المشروع من الموقع. الصور تفضل محفوظة، وتقدر ترجّعه من السجل.</p>' +
+      '<button class="btn" type="button" data-action="delete-1">امسح المشروع</button>' +
+    '</div>' +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
     (S.notice ? '<p class="note">' + esc(S.notice) + '</p>' : '') +
     dock({ action: 'back-home', label: 'رجوع' }) +
   '</div>';
 }
 
+function arDigits(n) {
+  return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+async function loadLog() {
+  try {
+    const commits = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/commits?sha=' + CFG.branch + '&per_page=40');
+    S.log = commits.filter(c => (c.commit.message || '').indexOf('Depuis /admin') !== -1).slice(0, 12);
+  } catch (err) {
+    S.error = apiErrorText(err);
+    S.log = [];
+  }
+  render();
+}
+
 function shortDate(iso) {
   const d = new Date(iso);
-  const t = { d: d.getDate(), m: d.getMonth(), y: d.getFullYear() };
-  const hh = String(d.getHours()).padStart(2, '0');
+  const h = d.getHours();
+  const suffix = h < 12 ? 'ص' : 'م';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
   const mm = String(d.getMinutes()).padStart(2, '0');
-  return t.d + ' ' + MONTHS.ar[t.m] + ' ' + t.y + ' · ' + hh + ':' + mm;
+  return arDigits(d.getDate()) + ' ' + MONTHS.ar[d.getMonth()] + ' ' + arDigits(d.getFullYear()) +
+    ' · ' + arDigits(h12) + ':' + arDigits(mm) + ' ' + suffix;
 }
 
 /* ---------------------------------------------- modification d'un projet */
@@ -751,7 +903,7 @@ function saveEdit() {
         page.notice = realised ? t.noticeRealised : (many ? t.noticeConceptPlural : t.noticeConcept);
       }
     }
-  }, 'Projet : fiche modifiée');
+  }, 'تعديل مشروع: ' + nameOf(slug));
 }
 
 function renderEdit() {
@@ -796,6 +948,44 @@ function renderEdit() {
   '</div>';
 }
 
+function renderUndo() {
+  const u = S.undo || {};
+  return '<div class="page">' +
+    '<p class="eyebrow">تأكيد</p>' +
+    '<h1>ترجّع اللي قبل التعديل ده؟</h1>' +
+    '<div class="sheet"><p style="margin:0 0 6px" class="small">التعديل:</p>' +
+      '<p style="margin:0;font-family:var(--serif);font-size:18px">' + esc(u.message || '') + '</p>' +
+      '<p class="small" style="margin:12px 0 0">' + esc(shortDate(u.date || new Date().toISOString())) + '</p></div>' +
+    '<div class="sheet"><p style="margin:0">هيرجع ملف المشاريع زي ما كان قبل التعديل ده بالظبط.' +
+      ' يعني الاسم والصور والترتيب والحالة بيرجعوا لحالهم اللي كانوا عليه ساعتها.</p>' +
+      '<p class="small" style="margin:12px 0 0">أي تعديل عملته بعده على نفس الملف هيترجع كمان. ' +
+      'الصور اللي اترفعت قبل كده بتفضل محفوظة في المخزن ومش بتتمسح.</p></div>' +
+    (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
+    dock({ action: 'do-undo', label: 'أيوه، رجّع' }, { action: 'cancel-undo', label: 'لا' }) +
+  '</div>';
+}
+
+function renderDelete(step) {
+  const name = nameOf(S.current);
+  if (step === 1) {
+    return '<div class="page">' +
+      '<p class="eyebrow">مسح</p>' +
+      '<h1>تمسح «' + esc(name) + '»؟</h1>' +
+      '<p class="lead">المشروع هيختفي من البورتفوليو، وصفحته هتتشال من الموقع.</p>' +
+      '<p class="small">تقدر ترجّعه بعد كده من «آخر التعديلات» لو غيرت رأيك.</p>' +
+      dock({ action: 'delete-2', label: 'أيوه، امسح' }, { action: 'back-project', label: 'لا' }) +
+    '</div>';
+  }
+  return '<div class="page">' +
+    '<p class="eyebrow">تأكيد أخير</p>' +
+    '<h1>آخر تأكيد</h1>' +
+    '<div class="sheet"><p style="margin:0">الصفحة هتتشال من الموقع، والصور هتفضل محفوظة في المخزن.</p></div>' +
+    '<p class="small">مش هيتأثر أي مشروع تاني.</p>' +
+    (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
+    dock({ action: 'delete-go', label: 'امسح خلاص' }, { action: 'back-project', label: 'لا' }) +
+  '</div>';
+}
+
 function renderLog() {
   if (S.log === null) return '<div class="page"><h1>بنقرا السجل…</h1></div>';
   const rows = S.log.map(c => {
@@ -811,10 +1001,13 @@ function renderLog() {
         (f.additions || f.deletions ? ' <span dir="ltr">+' + (f.additions || 0) + ' −' + (f.deletions || 0) + '</span>' : '') + '</em></li>').join('') + '</ul>';
     }
     return '<div class="commit">' +
-      '<button type="button" class="commit-head" data-action="open-commit" data-sha="' + esc(c.sha) + '">' +
-        '<span class="commit-msg">' + esc(first) + '</span>' +
-        '<span class="commit-meta"><span dir="ltr">' + esc(c.sha.slice(0, 7)) + '</span> · ' + esc(shortDate(c.commit.author.date)) + '</span>' +
-      '</button>' + files + '</div>';
+      '<div class="commit-row">' +
+        '<button type="button" class="commit-head" data-action="open-commit" data-sha="' + esc(c.sha) + '">' +
+          '<span class="commit-msg">' + esc(first) + '</span>' +
+          '<span class="commit-meta">' + esc(shortDate(c.commit.author.date)) + '</span>' +
+        '</button>' +
+        '<button type="button" class="undo" data-action="ask-undo" data-sha="' + esc(c.sha) + '">رجوع</button>' +
+      '</div>' + files + '</div>';
   }).join('');
 
   return '<div class="page">' +
@@ -823,6 +1016,7 @@ function renderLog() {
     '<p class="lead">كل تعديل من اللوحة بيتسجل في جيت هاب. القائمة للعرض بس — تقدر تشوف كل كوميت لامس إيه.</p>' +
     (S.log.length ? '<div class="sheet" style="padding-block:2px">' + rows + '</div>'
                   : '<div class="sheet"><p class="small" style="margin:0">مفيش تعديلات من اللوحة لسه.</p></div>') +
+    (S.notice ? '<p class="note">' + esc(S.notice) + '</p>' : '') +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
     dock({ action: 'back-home', label: 'رجوع' }) +
   '</div>';
@@ -1000,6 +1194,7 @@ function renderFailed() {
 function render() {
   const v = {
     gate: renderGate, home: renderHome, project: renderProject, log: renderLog, edit: renderEdit,
+    undo: renderUndo, delete1: () => renderDelete(1), delete2: () => renderDelete(2),
     photos: renderPhotos, details: renderDetails,
     text: renderText, review: renderReview, publishing: renderPublishing,
     done: renderDone, failed: renderFailed
@@ -1068,17 +1263,31 @@ document.addEventListener('click', async ev => {
   if (action === 'edit-type') { S.edit.type = el.dataset.value; render(); return; }
   if (action === 'edit-status') { S.edit.status = el.dataset.value; render(); return; }
   if (action === 'save-edit') { saveEdit(); return; }
+  if (action === 'delete-1') { S.view = 'delete1'; S.error = ''; render(); return; }
+  if (action === 'delete-2') { S.view = 'delete2'; render(); return; }
+  if (action === 'delete-go') {
+    const slug = S.current;
+    commitData(data => {
+      data.projects = data.projects.filter(p => p.slug !== slug);
+    }, 'مسح مشروع: ' + nameOf(slug));
+    return;
+  }
+  if (action === 'pick-cover') { pickCover(); return; }
+  if (action === 'ask-undo') {
+    const sha = el.dataset.sha;
+    const c = (S.log || []).find(x => x.sha === sha);
+    S.undo = { sha: sha, message: c ? (c.commit.message || '').split('\n')[0] : '', date: c ? c.commit.author.date : '', parent: null };
+    S.error = '';
+    S.view = 'undo';
+    render();
+    return;
+  }
+  if (action === 'cancel-undo') { S.undo = null; S.view = 'log'; render(); return; }
+  if (action === 'do-undo') { doUndo(); return; }
   if (action === 'open-log') {
     S.view = 'log'; S.log = null; S.openCommit = null; S.files = null; S.error = '';
     render();
-    try {
-      const commits = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/commits?sha=' + CFG.branch + '&per_page=40');
-      S.log = commits.filter(c => (c.commit.message || '').indexOf('Depuis /admin') !== -1).slice(0, 12);
-    } catch (err) {
-      S.error = apiErrorText(err);
-      S.log = [];
-    }
-    render();
+    loadLog();
     return;
   }
   if (action === 'open-commit') {
@@ -1103,7 +1312,7 @@ document.addEventListener('click', async ev => {
       const tmp = data.projects[i];
       data.projects[i] = data.projects[j];
       data.projects[j] = tmp;
-    }, 'Projet : ordre du portfolio');
+    }, 'ترتيب المشاريع: ' + nameOf(slug) + (dir < 0 ? ' قدّم مكانه' : ' اتحرك لتحت'));
     return;
   }
   if (action === 'toggle-hidden') {
@@ -1114,7 +1323,7 @@ document.addEventListener('click', async ev => {
       const q = data.projects.find(x => x.slug === slug);
       if (!q) return;
       if (hide) q.hidden = true; else delete q.hidden;
-    }, hide ? 'Projet masqué depuis /admin' : 'Projet remis en ligne depuis /admin');
+    }, hide ? 'إخفاء مشروع: ' + nameOf(slug) : 'رجوع مشروع للموقع: ' + nameOf(slug));
     return;
   }
   if (action === 'pick-photos') { $('#file-input') && $('#file-input').click(); return; }

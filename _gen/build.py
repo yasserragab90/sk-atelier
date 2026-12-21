@@ -179,6 +179,7 @@ def section_head(num, h2, lead, extra=""):
 # projets masqués depuis /admin : `hidden: true` dans la donnée. Ils ne sont
 # plus générés, plus listés, et leurs pages sont retirées du dépôt au build.
 HIDDEN = set()
+EXISTING = set()   # slugs présents dans la donnée, masqués compris
 
 def render_prose(p):
     out = []
@@ -214,6 +215,16 @@ def render_aside(p, lang):
                             % (i + 1, esc(s["h"]), esc(s["p"])) for i, s in enumerate(pr["steps"]))
             out.append('        <div class="process"%s>%s</div>' % (st, steps))
     return "\n".join(out)
+
+def _next_ok(card):
+    """une carte « autres projets » ne doit pas pointer vers une page qui
+    n'existe plus : un projet masqué ou retiré de la donnée est écarté. Les
+    cartes qui visent une page écrite à la main (portfolio.html) restent."""
+    href = card.get("href", "")
+    if not href.startswith("projet"):
+        return True
+    slug = href[:-5] if href.endswith(".html") else href
+    return slug in EXISTING and slug not in HIDDEN
 
 def render_project(proj, lang, data):
     L = LANGS[lang]
@@ -254,8 +265,7 @@ def render_project(proj, lang, data):
                      % (g.get("tone", "beige"), inner))
 
     nx = p["next"]
-    cards = "".join(render_card(lang, c) for c in nx["cards"]
-                    if c.get("href", "").replace(".html", "") not in HIDDEN)
+    cards = "".join(render_card(lang, c) for c in nx["cards"] if _next_ok(c))
     parts.append('<section class="section section--ivory">\n  <div class="wrap">\n'
                  '    <div class="section-head"><div><p class="eyebrow">%s</p><h2>%s</h2></div></div>\n'
                  '    <div class="cards %s">%s</div>\n  </div>\n</section>'
@@ -354,6 +364,8 @@ def build(out_dir):
     data = json.load(io.open(DATA_FILE, encoding="utf-8"))
     HIDDEN.clear()
     HIDDEN.update(p["slug"] for p in data["projects"] if p.get("hidden"))
+    EXISTING.clear()
+    EXISTING.update(p["slug"] for p in data["projects"])
     if HIDDEN:
         print("== projets masqués : %s ==" % ", ".join(sorted(HIDDEN)))
         if os.path.abspath(out_dir) == os.path.abspath(ROOT):
@@ -383,6 +395,16 @@ def build(out_dir):
         for slug in gen.SLUGS:
             gen.build_page(lang, slug)
             written.append(LANGS[lang]["dir"] + slug + ".html")
+    # pages de projets retirés de la donnée : on les enlève du dépôt
+    if os.path.abspath(out_dir) == os.path.abspath(ROOT):
+        for lang in data["site"]["languages"]:
+            d = os.path.join(ROOT, LANGS[lang]["dir"]) if LANGS[lang]["dir"] else ROOT
+            for f in sorted(os.listdir(d)):
+                if not re.match(r"^projet(-[a-z0-9-]+)?\.html$", f):
+                    continue
+                if f[:-5] not in EXISTING:
+                    os.remove(os.path.join(d, f))
+                    print("  supprimé %s%s" % (LANGS[lang]["dir"], f))
     gen.build_404()
     written.append("404.html")
     gen.build_sitemaps()

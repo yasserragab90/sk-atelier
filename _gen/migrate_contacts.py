@@ -44,6 +44,16 @@ TEXT_MARKS = [
      '<span class="muted" data-site-text="address" style="color:rgba(243,237,225,.72);font-size:14px">'),
 ]
 
+IG_RE = re.compile(r'<a\b[^>]*href="https://www\.instagram\.com/skatelier1"[^>]*>')
+
+def mark_instagram(html):
+    def repl(m):
+        whole = m.group(0)
+        if "data-instagram" in whole:
+            return whole
+        return whole.replace(' href="https://www.instagram.com/', ' data-instagram="1" href="https://www.instagram.com/', 1)
+    return IG_RE.sub(repl, html)
+
 def mark_texts(html):
     for a, b in TEXT_MARKS:
         html = html.replace(a, b)
@@ -58,7 +68,7 @@ def main():
                 continue
             p = os.path.join(base, f)
             s = io.open(p, encoding="utf-8").read()
-            t = mark_texts(mark(s))
+            t = mark_instagram(mark_texts(mark(s)))
             if t != s:
                 io.open(p, "w", encoding="utf-8", newline="\n").write(t)
                 n += 1

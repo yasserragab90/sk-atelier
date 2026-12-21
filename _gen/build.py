@@ -77,6 +77,16 @@ def inject_contacts(out_dir):
 
             src = text_re.sub(text_repl, src)
 
+            def ig_repl(m):
+                whole = m.group(0)
+                cut = whole.index(">") + 1
+                tag, inner = whole[:cut], whole[cut:]
+                tag = re.sub(r'href="https://www\.instagram\.com/[^"]*"',
+                             'href="https://www.instagram.com/%s"' % site["instagram"], tag)
+                return tag + re.sub(r"@[A-Za-z0-9_.]+", "@" + site["instagram"], inner)
+
+            src = re.sub(r'<a\b[^>]*data-instagram="1"[^>]*>.*?</a>', ig_repl, src, flags=re.S)
+
             # 1. tout lien de contact non marqué fait échouer le build
             for m in re.finditer(r'<a\b[^>]*href="(tel:[^"]+|https://wa\.me/[^"]+)"[^>]*>', src):
                 if "data-contact" not in m.group(0):

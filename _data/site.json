@@ -4,16 +4,39 @@
   "primary": "tunisie",
   "contacts": {
     "tunisie": {
-      "label": { "fr": "Tunisie", "en": "Tunisia", "ar": "تونس" },
+      "label": {
+        "fr": "Tunisie",
+        "en": "Tunisia",
+        "ar": "تونس"
+      },
       "display": "+216 99 578 018",
       "tel": "+21699578018",
       "whatsapp": "21699578018"
     },
     "egypte": {
-      "label": { "fr": "Égypte", "en": "Egypt", "ar": "مصر" },
+      "label": {
+        "fr": "Égypte",
+        "en": "Egypt",
+        "ar": "مصر"
+      },
       "display": "+20 11 4398 6560",
       "tel": "+201143986560",
       "whatsapp": "201143986560"
     }
+  },
+  "markets": {
+    "fr": "Nabeul · Tunis",
+    "en": "Nabeul · Tunis",
+    "ar": "نابل · تونس"
+  },
+  "address": {
+    "fr": "Nabeul & Tunis, Tunisie",
+    "en": "Nabeul & Tunis, Tunisia",
+    "ar": "نابل وتونس، تونس"
+  },
+  "tagline": {
+    "fr": "Atelier de design intérieur, de décoration et de réalisation. Nabeul & Tunis, Tunisie.",
+    "en": "Interior design, decoration and build studio. Nabeul & Tunis, Tunisia.",
+    "ar": "ورشة للتصميم الداخلي والديكور والتنفيذ. نابل وتونس، تونس."
   }
 }

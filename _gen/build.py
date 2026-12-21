@@ -49,16 +49,33 @@ def inject_contacts(out_dir):
     anchor = re.compile(r'<a\b[^>]*data-contact="([a-z]+)"[^>]*>.*?</a>', re.S)
     touched = 0
 
+    text_re = re.compile(r'(<(p|span)\b[^>]*data-site-text="([a-z]+)"[^>]*>)(.*?)(</\2>)', re.S)
+
+    def escape_like(value, old):
+        if "&amp;" in old or "&lt;" in old:
+            return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        return value
+
     for d in ("", "en/", "ar/"):
         base = os.path.join(out_dir, d) if d else out_dir
         if not os.path.isdir(base):
             continue
+        lang = {"": "fr", "en/": "en", "ar/": "ar"}[d]
         for f in sorted(os.listdir(base)):
             if not f.endswith(".html"):
                 continue
             path = os.path.join(base, f)
             src = io.open(path, encoding="utf-8").read()
             orig = src
+
+            def text_repl(m):
+                key = m.group(3)
+                table = site.get(key)
+                if not isinstance(table, dict) or lang not in table:
+                    raise SystemExit("textes : clé « %s » absente de _data/site.json (%s%s)" % (key, d, f))
+                return m.group(1) + escape_like(table[lang], m.group(4)) + m.group(5)
+
+            src = text_re.sub(text_repl, src)
 
             # 1. tout lien de contact non marqué fait échouer le build
             for m in re.finditer(r'<a\b[^>]*href="(tel:[^"]+|https://wa\.me/[^"]+)"[^>]*>', src):

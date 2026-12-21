@@ -37,6 +37,18 @@ def mark(html):
     html = re.sub(r'<a\b[^>]*?href="mailto:[^"]+"[^>]*>', mail, html)
     return html
 
+TEXT_MARKS = [
+    ('<p class="markets" data-site-text="markets">', '<p class="markets" data-site-text="markets">'),
+    ('<p class="desc" data-site-text="tagline">', '<p class="desc" data-site-text="tagline">'),
+    ('<span class="muted" data-site-text="address" style="color:rgba(243,237,225,.72);font-size:14px">',
+     '<span class="muted" data-site-text="address" style="color:rgba(243,237,225,.72);font-size:14px">'),
+]
+
+def mark_texts(html):
+    for a, b in TEXT_MARKS:
+        html = html.replace(a, b)
+    return html
+
 def main():
     n = 0
     for d in ("", "en/", "ar/", "admin/", "_gen/templates/", "_gen/"):
@@ -46,7 +58,7 @@ def main():
                 continue
             p = os.path.join(base, f)
             s = io.open(p, encoding="utf-8").read()
-            t = mark(s)
+            t = mark_texts(mark(s))
             if t != s:
                 io.open(p, "w", encoding="utf-8", newline="\n").write(t)
                 n += 1

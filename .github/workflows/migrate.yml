@@ -1,0 +1,46 @@
+name: Migration
+
+# Une seule fois : recopier les 19 projets et les textes du dépôt dans la base.
+# À lancer à la main depuis l'onglet Actions, après avoir posé les deux
+# secrets. Le script est idempotent : le relancer met à jour, il ne duplique
+# rien.
+#
+# Ce job n'écrit rien dans le dépôt : il ne touche qu'à la base.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Vérifier la configuration
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_KEY" ]; then
+            echo "::error::Les secrets SUPABASE_URL et SUPABASE_SERVICE_KEY ne sont pas posés."
+            exit 1
+          fi
+
+      - name: Ce qui serait écrit
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 _gen/sb_migrate.py --dry-run
+
+      - name: Écrire dans la base
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 _gen/sb_migrate.py

@@ -464,7 +464,7 @@ async function publish() {
     const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
       method: 'POST',
       body: {
-        message: 'مشروع جديد: ' + name + '\n\nالصور وبيانات المشروع.\n\nDepuis /admin.',
+        message: 'مشروع جديد: ' + name + '\n\nالصور وبيانات المشروع.' + panelBody(slug),
         tree: newTree.sha,
         parents: [ref.object.sha]
       }
@@ -489,7 +489,11 @@ async function publish() {
 }
 
 /* ------------------------------------------------ écrire la donnée seule */
-async function commitData(mutate, message, files) {
+function panelBody(slug) {
+  return '\n\nDepuis /admin.' + (slug ? '\nSlug: ' + slug : '');
+}
+
+async function commitData(mutate, message, files, slug) {
   S.view = 'publishing';
   S.error = '';
   S.run = [
@@ -534,7 +538,7 @@ async function commitData(mutate, message, files) {
     runStep('write', 'done');
     runStep('commit', 'on');
     const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
-      method: 'POST', body: { message: message + '\n\nDepuis /admin.', tree: tree.sha, parents: [ref.object.sha] }
+      method: 'POST', body: { message: message + panelBody(slug), tree: tree.sha, parents: [ref.object.sha] }
     });
     await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/refs/heads/' + CFG.branch, {
       method: 'PATCH', body: { sha: commit.sha, force: false }
@@ -649,7 +653,7 @@ function pickCover() {
           page.hero.img = base + '.jpg';
           page.hero.w = 1600; page.hero.h = 1000;
         }
-      }, 'تغيير صورة الغلاف: ' + nameOf(slug), files);
+      }, 'تغيير صورة الغلاف: ' + nameOf(slug), files, slug);
     } catch (err) {
       S.error = 'الصورة دي مش مفتوحة. جرّب صورة تانية.';
       S.view = 'project';
@@ -903,7 +907,7 @@ function saveEdit() {
         page.notice = realised ? t.noticeRealised : (many ? t.noticeConceptPlural : t.noticeConcept);
       }
     }
-  }, 'تعديل مشروع: ' + nameOf(slug));
+  }, 'تعديل مشروع: ' + nameOf(slug), null, slug);
 }
 
 function renderEdit() {
@@ -950,9 +954,11 @@ function renderEdit() {
 
 function renderUndo() {
   const u = S.undo || {};
+  const who = u.slug ? nameOf(u.slug) : '';
   return '<div class="page">' +
     '<p class="eyebrow">تأكيد</p>' +
-    '<h1>ترجّع اللي قبل التعديل ده؟</h1>' +
+    '<h1>' + (who ? '«' + esc(who) + '»' : 'ترجّع اللي قبل التعديل ده؟') + '</h1>' +
+    (who ? '<p class="lead">ترجّع اللي قبل التعديل ده؟</p>' : '') +
     '<div class="sheet"><p style="margin:0 0 6px" class="small">التعديل:</p>' +
       '<p style="margin:0;font-family:var(--serif);font-size:18px">' + esc(u.message || '') + '</p>' +
       '<p class="small" style="margin:12px 0 0">' + esc(shortDate(u.date || new Date().toISOString())) + '</p></div>' +
@@ -978,7 +984,7 @@ function renderDelete(step) {
   }
   return '<div class="page">' +
     '<p class="eyebrow">تأكيد أخير</p>' +
-    '<h1>آخر تأكيد</h1>' +
+    '<h1>«' + esc(name) + '»</h1>' +
     '<div class="sheet"><p style="margin:0">الصفحة هتتشال من الموقع، والصور هتفضل محفوظة في المخزن.</p></div>' +
     '<p class="small">مش هيتأثر أي مشروع تاني.</p>' +
     (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
@@ -1269,14 +1275,16 @@ document.addEventListener('click', async ev => {
     const slug = S.current;
     commitData(data => {
       data.projects = data.projects.filter(p => p.slug !== slug);
-    }, 'مسح مشروع: ' + nameOf(slug));
+    }, 'مسح مشروع: ' + nameOf(slug), null, slug);
     return;
   }
   if (action === 'pick-cover') { pickCover(); return; }
   if (action === 'ask-undo') {
     const sha = el.dataset.sha;
     const c = (S.log || []).find(x => x.sha === sha);
-    S.undo = { sha: sha, message: c ? (c.commit.message || '').split('\n')[0] : '', date: c ? c.commit.author.date : '', parent: null };
+    const full = c ? (c.commit.message || '') : '';
+    const m = full.match(/Slug:\s*([a-z0-9-]+)/);
+    S.undo = { sha: sha, message: full.split('\n')[0], date: c ? c.commit.author.date : '', parent: null, slug: m ? m[1] : null };
     S.error = '';
     S.view = 'undo';
     render();
@@ -1312,7 +1320,7 @@ document.addEventListener('click', async ev => {
       const tmp = data.projects[i];
       data.projects[i] = data.projects[j];
       data.projects[j] = tmp;
-    }, 'ترتيب المشاريع: ' + nameOf(slug) + (dir < 0 ? ' قدّم مكانه' : ' اتحرك لتحت'));
+    }, 'ترتيب المشاريع: ' + nameOf(slug) + (dir < 0 ? ' قدّم مكانه' : ' اتحرك لتحت'), null, slug);
     return;
   }
   if (action === 'toggle-hidden') {
@@ -1323,7 +1331,7 @@ document.addEventListener('click', async ev => {
       const q = data.projects.find(x => x.slug === slug);
       if (!q) return;
       if (hide) q.hidden = true; else delete q.hidden;
-    }, hide ? 'إخفاء مشروع: ' + nameOf(slug) : 'رجوع مشروع للموقع: ' + nameOf(slug));
+    }, hide ? 'إخفاء مشروع: ' + nameOf(slug) : 'رجوع مشروع للموقع: ' + nameOf(slug), null, slug);
     return;
   }
   if (action === 'pick-photos') { $('#file-input') && $('#file-input').click(); return; }

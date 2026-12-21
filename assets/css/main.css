@@ -104,8 +104,7 @@ strong{font-weight:500}
 /* ------------------------------------------------------------------ header */
 .site-header{
   position:sticky;top:0;z-index:100;
-  background:rgba(243,237,225,.94);
-  backdrop-filter:saturate(140%) blur(8px);
+  background:var(--ivory);
   border-bottom:1px solid var(--rule);
 }
 .header-inner{

@@ -673,12 +673,17 @@ async function saveContacts() {
   if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(s.email || '')) bad.push('البريد الإلكتروني');
   for (const key of Object.keys(s.contacts || {})) {
     const c = s.contacts[key];
-    if (!/^\+?[\d\s().-]{8,}$/.test(c.display || '')) bad.push('الرقم الظاهر — ' + c.label.ar);
-    if (!/^\+\d{8,}$/.test(c.tel || '')) bad.push('رقم الاتصال — ' + c.label.ar);
-    if (!/^\d{8,}$/.test(c.whatsapp || '')) bad.push('رقم واتساب — ' + c.label.ar);
+    const d = derive(c.display);
+    const digits = (c.display || '').replace(/[^\d]/g, '');
+    if (!/^\s*\+/.test(c.display || '') || digits.length < 8 || digits.length > 15) {
+      bad.push('الرقم — ' + c.label.ar);
+      continue;
+    }
+    c.tel = d.tel;
+    c.whatsapp = d.whatsapp;
   }
   if (bad.length) {
-    S.error = 'راجع: ' + bad.join(' · ') + '. الأرقام من غير مسافات في خانات tel وواتساب.';
+    S.error = 'راجع: ' + bad.join(' · ') + '. الرقم لازم يبدأ بـ + ويكون بين ٨ و١٥ رقم.';
     render();
     return;
   }
@@ -1048,6 +1053,17 @@ function renderDelete(step) {
   '</div>';
 }
 
+/* tel: et wa.me se déduisent du numéro affiché : une seule chose à taper,
+   donc aucune façon de les faire diverger */
+function derive(display) {
+  const plus = /^\s*\+/.test(display || '');
+  const digits = String(display || '').replace(/[^\d]/g, '');
+  return {
+    tel: digits ? (plus ? '+' + digits : digits) : '',
+    whatsapp: digits
+  };
+}
+
 function renderContacts() {
   if (!S.site) return '<div class="page"><h1>بنقرا البيانات…</h1></div>';
   const c = S.site.contacts || {};
@@ -1057,12 +1073,11 @@ function renderContacts() {
     return '<div class="sheet">' +
       '<h2>' + esc(k.label.ar) + '</h2>' +
       '<p class="small" style="margin-bottom:14px">الاسم اللي بيظهر جنب الرقم في الموقع: «' + esc(k.label.ar) + '» — ثابت، مش بيتغير من هنا.</p>' +
-      '<div class="field"><label><span>الرقم زي ما بيظهر</span></label>' +
-        '<input data-site="' + key + '.display" value="' + esc(k.display) + '" dir="ltr"></div>' +
-      '<div class="field field--ltr"><label><span>رقم الاتصال (tel)</span></label>' +
-        '<input data-site="' + key + '.tel" value="' + esc(k.tel) + '" dir="ltr"></div>' +
-      '<div class="field field--ltr"><label><span>رقم واتساب</span></label>' +
-        '<input data-site="' + key + '.whatsapp" value="' + esc(k.whatsapp) + '" dir="ltr"></div>' +
+      '<div class="field field--ltr"><label><span>الرقم زي ما بيظهر في الموقع</span><span class="opt">بتبدأ بـ +</span></label>' +
+        '<input data-site="' + key + '.display" value="' + esc(k.display) + '" dir="ltr" inputmode="tel"></div>' +
+      '<p class="derived">الاتصال: <span dir="ltr">' + esc(derive(k.display).tel) + '</span></p>' +
+      '<p class="derived">واتساب: <span dir="ltr">' + esc(derive(k.display).whatsapp) + '</span></p>' +
+      '<p class="small" style="margin:0">الاتنين بيتحسبوا من الرقم اللي فوق، مش بيتكتبوا هنا.</p>' +
     '</div>';
   };
   return '<div class="page">' +
@@ -1457,8 +1472,18 @@ document.addEventListener('input', ev => {
   const el = ev.target;
   if (el.dataset && el.dataset.site && S.site) {
     const [key, field] = el.dataset.site.split('.');
-    if (key === 'email') S.site.email = el.value;
-    else if (S.site.contacts[key]) S.site.contacts[key][field] = el.value;
+    if (key === 'email') { S.site.email = el.value; return; }
+    if (!S.site.contacts[key]) return;
+    S.site.contacts[key][field] = el.value;
+    if (field === 'display') {
+      const d = derive(el.value);
+      const box = el.closest('.sheet');
+      if (box) {
+        const spans = box.querySelectorAll('.derived span');
+        if (spans[0]) spans[0].textContent = d.tel;
+        if (spans[1]) spans[1].textContent = d.whatsapp;
+      }
+    }
     return;
   }
   if (el.dataset && el.dataset.edit && S.edit) {

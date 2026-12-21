@@ -224,3 +224,9 @@ button.proj:hover .txt b{color:var(--forest)}
 .files{list-style:none;margin:0 0 14px;padding:0;font-size:12px}
 .files li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:#4c4b45;overflow-wrap:anywhere;word-break:normal}
 .files li em{font-style:normal;color:var(--gold-text);flex:none;font-size:11px}
+
+.derived{
+  font-family:var(--sans);font-size:12.5px;color:#6f6d63;margin:6px 0 0;
+  direction:rtl;text-align:start;
+}
+.derived span{color:var(--charcoal)}

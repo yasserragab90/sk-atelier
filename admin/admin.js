@@ -13,6 +13,7 @@ const CFG = {
   repo: 'sk-atelier',
   branch: 'main',
   dataPath: '_data/projects.json',
+  sitePath: '_data/site.json',
   site: 'https://yasserragab90.github.io/sk-atelier/',
   api: 'https://api.github.com',
   tokenKey: 'skat.admin.token',
@@ -112,6 +113,7 @@ const S = {
   run: [],
   current: null,
   edit: null,
+  site: null,
   log: null,
   openCommit: null,
   undo: null,
@@ -663,6 +665,59 @@ function pickCover() {
   input.click();
 }
 
+/* enregistrer _data/site.json : mêmes étapes que la donnée des projets,
+   sur un autre fichier */
+async function saveContacts() {
+  const s = S.site;
+  const bad = [];
+  if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(s.email || '')) bad.push('البريد الإلكتروني');
+  for (const key of Object.keys(s.contacts || {})) {
+    const c = s.contacts[key];
+    if (!/^\+?[\d\s().-]{8,}$/.test(c.display || '')) bad.push('الرقم الظاهر — ' + c.label.ar);
+    if (!/^\+\d{8,}$/.test(c.tel || '')) bad.push('رقم الاتصال — ' + c.label.ar);
+    if (!/^\d{8,}$/.test(c.whatsapp || '')) bad.push('رقم واتساب — ' + c.label.ar);
+  }
+  if (bad.length) {
+    S.error = 'راجع: ' + bad.join(' · ') + '. الأرقام من غير مسافات في خانات tel وواتساب.';
+    render();
+    return;
+  }
+  S.view = 'publishing';
+  S.error = '';
+  S.run = [
+    { key: 'read', label: 'بنقرا البيانات', state: 'done' },
+    { key: 'write', label: 'بنكتب بيانات التواصل', state: 'on' },
+    { key: 'commit', label: 'بننشر على الموقع', state: '' }
+  ];
+  render();
+  try {
+    const ref = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/ref/heads/' + CFG.branch);
+    const head = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits/' + ref.object.sha);
+    const blob = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/blobs', {
+      method: 'POST', body: { content: utf8ToB64(JSON.stringify(s, null, 2) + '\n'), encoding: 'base64' }
+    });
+    const tree = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/trees', {
+      method: 'POST', body: { base_tree: head.tree.sha, tree: [{ path: CFG.sitePath, mode: '100644', type: 'blob', sha: blob.sha }] }
+    });
+    runStep('write', 'done');
+    runStep('commit', 'on');
+    const commit = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/commits', {
+      method: 'POST', body: { message: 'بيانات التواصل اتعدلت' + panelBody(''), tree: tree.sha, parents: [ref.object.sha] }
+    });
+    await api('/repos/' + CFG.owner + '/' + CFG.repo + '/git/refs/heads/' + CFG.branch, {
+      method: 'PATCH', body: { sha: commit.sha, force: false }
+    });
+    runStep('commit', 'done');
+    S.view = 'home';
+    S.notice = 'اتحفظ. الموقع بيتحدث في خلال دقيقة.';
+    render();
+  } catch (err) {
+    S.error = apiErrorText(err);
+    S.view = 'contacts';
+    render();
+  }
+}
+
 function projectBySlug(data, slug) {
   return (data.projects || []).find(p => p.slug === slug) || null;
 }
@@ -729,6 +784,7 @@ function renderHome() {
     '<h1>' + projects.length + ' مشروع على الموقع</h1>' +
     '<p class="lead">تقدر تضيف مشروع جديد بصوره من هنا. باقي التعديلات هتيجي بعدين، واحدة واحدة.</p>' +
     '<div class="sheet" style="padding-block:6px">' + (rows || '<p class="small">مفيش مشاريع مقروءة.</p>') + '</div>' +
+    '<p style="margin:0 0 4px"><button class="btn--link" type="button" data-action="open-contacts">بيانات التواصل ›</button></p>' +
     '<p style="margin:0 0 8px"><button class="btn--link" type="button" data-action="open-log">آخر التعديلات ›</button></p>' +
     (S.notice ? '<p class="note">' + esc(S.notice) + '</p>' : '') +
     dock({ action: 'new', label: 'مشروع جديد' }) +
@@ -992,6 +1048,39 @@ function renderDelete(step) {
   '</div>';
 }
 
+function renderContacts() {
+  if (!S.site) return '<div class="page"><h1>بنقرا البيانات…</h1></div>';
+  const c = S.site.contacts || {};
+  const block = key => {
+    const k = c[key];
+    if (!k) return '';
+    return '<div class="sheet">' +
+      '<h2>' + esc(k.label.ar) + '</h2>' +
+      '<p class="small" style="margin-bottom:14px">الاسم اللي بيظهر جنب الرقم في الموقع: «' + esc(k.label.ar) + '» — ثابت، مش بيتغير من هنا.</p>' +
+      '<div class="field"><label><span>الرقم زي ما بيظهر</span></label>' +
+        '<input data-site="' + key + '.display" value="' + esc(k.display) + '" dir="ltr"></div>' +
+      '<div class="field field--ltr"><label><span>رقم الاتصال (tel)</span></label>' +
+        '<input data-site="' + key + '.tel" value="' + esc(k.tel) + '" dir="ltr"></div>' +
+      '<div class="field field--ltr"><label><span>رقم واتساب</span></label>' +
+        '<input data-site="' + key + '.whatsapp" value="' + esc(k.whatsapp) + '" dir="ltr"></div>' +
+    '</div>';
+  };
+  return '<div class="page">' +
+    '<p class="eyebrow">بيانات التواصل</p>' +
+    '<h1>بيانات التواصل</h1>' +
+    '<p class="lead">الأرقام دي بتتغير في كل صفحات الموقع مرة واحدة: الفوتر، وأزرار الاتصال، وواتساب، ونموذج طلب السعر.</p>' +
+    '<div class="sheet">' +
+      '<h2>البريد الإلكتروني</h2>' +
+      '<div class="field field--ltr"><label><span>Email</span></label>' +
+        '<input data-site="email" value="' + esc(S.site.email || '') + '" dir="ltr"></div>' +
+    '</div>' +
+    block('tunisie') + block('egypte') +
+    '<p class="note">بعد الحفظ، الموقع بيتحدث في خلال دقيقة. لو رقم غلط، ارجع من «آخر التعديلات».</p>' +
+    (S.error ? '<p class="warn">' + esc(S.error) + '</p>' : '') +
+    dock({ action: 'save-contacts', label: 'احفظ' }, { action: 'back-home', label: 'رجوع' }) +
+  '</div>';
+}
+
 function renderLog() {
   if (S.log === null) return '<div class="page"><h1>بنقرا السجل…</h1></div>';
   const rows = S.log.map(c => {
@@ -1200,7 +1289,7 @@ function renderFailed() {
 function render() {
   const v = {
     gate: renderGate, home: renderHome, project: renderProject, log: renderLog, edit: renderEdit,
-    undo: renderUndo, delete1: () => renderDelete(1), delete2: () => renderDelete(2),
+    contacts: renderContacts, undo: renderUndo, delete1: () => renderDelete(1), delete2: () => renderDelete(2),
     photos: renderPhotos, details: renderDetails,
     text: renderText, review: renderReview, publishing: renderPublishing,
     done: renderDone, failed: renderFailed
@@ -1264,6 +1353,17 @@ document.addEventListener('click', async ev => {
   }
   if (action === 'connect') { connect(); return; }
   if (action === 'new') { resetWizard(); S.current = null; S.view = 'photos'; render(); return; }
+  if (action === 'open-contacts') {
+    S.view = 'contacts'; S.site = null; S.error = '';
+    render();
+    try {
+      const f = await api('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.sitePath + '?ref=' + CFG.branch);
+      S.site = JSON.parse(b64ToUtf8(f.content));
+    } catch (err) { S.error = apiErrorText(err); S.site = { contacts: {} }; }
+    render();
+    return;
+  }
+  if (action === 'save-contacts') { saveContacts(); return; }
   if (action === 'edit-project') { startEdit(); return; }
   if (action === 'back-project') { S.view = 'project'; S.error = ''; render(); return; }
   if (action === 'edit-type') { S.edit.type = el.dataset.value; render(); return; }
@@ -1355,6 +1455,12 @@ document.addEventListener('click', async ev => {
 
 document.addEventListener('input', ev => {
   const el = ev.target;
+  if (el.dataset && el.dataset.site && S.site) {
+    const [key, field] = el.dataset.site.split('.');
+    if (key === 'email') S.site.email = el.value;
+    else if (S.site.contacts[key]) S.site.contacts[key][field] = el.value;
+    return;
+  }
   if (el.dataset && el.dataset.edit && S.edit) {
     const [kind, lang] = el.dataset.edit.split('.');
     S.edit[kind][lang] = el.value;

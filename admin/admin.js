@@ -111,6 +111,7 @@ const S = {
   },
   run: [],
   current: null,
+  edit: null,
   log: null,
   openCommit: null,
   files: null,
@@ -627,6 +628,11 @@ function renderProject() {
       '<p class="small" style="margin:2px 0 0">ترتيبه في البورتفوليو: ' + (i + 1) + ' من ' + list.length + '</p></div>' +
     '</div>' +
     '<div class="sheet">' +
+      '<h2>البيانات</h2>' +
+      '<p class="small" style="margin-bottom:12px">الاسم، والسطر اللي في البورتفوليو، والمكان، والنوع.</p>' +
+      '<button class="btn" type="button" data-action="edit-project">تعديل البيانات</button>' +
+    '</div>' +
+    '<div class="sheet">' +
       '<h2>الترتيب</h2>' +
       '<p class="small" style="margin-bottom:12px">الترتيب هو ترتيب الكروت في صفحة البورتفوليو. الأول هو اللي فوق.</p>' +
       '<div style="display:flex;gap:10px">' +
@@ -653,6 +659,141 @@ function shortDate(iso) {
   const hh = String(d.getHours()).padStart(2, '0');
   const mm = String(d.getMinutes()).padStart(2, '0');
   return t.d + ' ' + MONTHS.ar[t.m] + ' ' + t.y + ' · ' + hh + ':' + mm;
+}
+
+/* ---------------------------------------------- modification d'un projet */
+const PLACE_KEYS = { fr: ['Lieu'], en: ['Location'], ar: ['المكان'] };
+
+function inferType(p) {
+  const cats = (p.card && p.card.cats) || [];
+  if (cats.indexOf('concept') !== -1) return 'concept3d';
+  if (cats.indexOf('execution') !== -1) return 'execution';
+  if (cats.indexOf('commercial') !== -1) return 'commercial';
+  if (cats.indexOf('architecture') !== -1) return 'architecture';
+  return 'interieur';
+}
+
+function inferStatus(p) {
+  const cats = (p.card && p.card.cats) || [];
+  return cats.indexOf('realise') !== -1 ? 'realise' : 'concept';
+}
+
+function placeOf(p, lang) {
+  const meta = (p.pages && p.pages[lang] && p.pages[lang].meta) || [];
+  const hit = meta.find(m => PLACE_KEYS[lang].indexOf(m.k) !== -1);
+  return hit ? hit.v : '';
+}
+
+function startEdit() {
+  const p = projectBySlug(S.data, S.current);
+  if (!p) return;
+  const e = { name: {}, place: {}, text: {}, type: inferType(p), status: inferStatus(p) };
+  for (const lang of ['fr', 'en', 'ar']) {
+    e.name[lang] = (p.card && p.card.title && p.card.title[lang]) || '';
+    e.text[lang] = (p.card && p.card.text && p.card.text[lang]) || '';
+    e.place[lang] = placeOf(p, lang);
+  }
+  S.edit = e;
+  S.error = '';
+  S.notice = '';
+  S.view = 'edit';
+  render();
+}
+
+function saveEdit() {
+  const slug = S.current;
+  const e = S.edit;
+  commitData(data => {
+    const q = data.projects.find(x => x.slug === slug);
+    if (!q) return;
+    const realised = e.status === 'realise';
+    q.card = q.card || {};
+    /* un projet « réalisé » n'est plus un concept : les deux filtres du
+       portfolio ne doivent pas se contredire */
+    const base = (q.card.cats || []).filter(c => c !== 'concept' && c !== 'realise');
+    const tcats = (TYPE_CATS[e.type] || []).filter(c => c !== 'realise' && !(realised && c === 'concept'));
+    q.card.cats = Array.from(new Set(base.concat(tcats).concat(realised ? ['realise'] : [])));
+
+    for (const lang of ['fr', 'en', 'ar']) {
+      const t = T[lang];
+      q.card.label = q.card.label || {};
+      q.card.title = q.card.title || {};
+      q.card.text = q.card.text || {};
+      q.card.label[lang] = realised ? t.statusRealised : t.types[e.type];
+
+      const name = (e.name[lang] || '').trim();
+      if (name) {
+        q.card.title[lang] = name;
+        const page = (q.pages || {})[lang];
+        if (page) {
+          const oldH1 = page.h1 || '';
+          page.h1 = name;
+          /* le titre de l'onglet ne suit que s'il était bâti sur l'ancien h1 */
+          if (oldH1 && (page.title || '').indexOf(oldH1) === 0) {
+            page.title = name + page.title.slice(oldH1.length);
+          }
+        }
+      }
+      const text = (e.text[lang] || '').trim();
+      if (text) q.card.text[lang] = text;
+
+      const place = (e.place[lang] || '').trim();
+      const page = (q.pages || {})[lang];
+      if (page) {
+        if (place) {
+          const m = (page.meta || []).find(x => PLACE_KEYS[lang].indexOf(x.k) !== -1);
+          if (m) m.v = place;
+        }
+        page.chip = realised ? t.chipRealised : t.chipConcept;
+        const sm = (page.meta || []).find(x => x.k === t.metaStatus);
+        if (sm) sm.v = realised ? t.statusRealised : t.statusConcept;
+        const many = page.gallery && page.gallery.figures && page.gallery.figures.length > 1;
+        page.notice = realised ? t.noticeRealised : (many ? t.noticeConceptPlural : t.noticeConcept);
+      }
+    }
+  }, 'Projet : fiche modifiée');
+}
+
+function renderEdit() {
+  const e = S.edit;
+  if (!e) { S.view = 'project'; return renderProject(); }
+  const chipsType = TYPE_ORDER.map(k =>
+    '<button class="chip-btn" type="button" data-action="edit-type" data-value="' + k + '" aria-pressed="' +
+    (e.type === k) + '">' + esc(T.ar.types[k]) + '</button>').join('');
+  const chipsStatus = [['concept', 'تصور 3D'], ['realise', 'منفّذ']].map(([k, label]) =>
+    '<button class="chip-btn" type="button" data-action="edit-status" data-value="' + k + '" aria-pressed="' +
+    (e.status === k) + '">' + label + '</button>').join('');
+
+  const field = (kind, lang, label, ltr) =>
+    '<div class="field' + (ltr ? ' field--ltr' : '') + '">' +
+    '<label for="e-' + kind + '-' + lang + '"><span>' + esc(label) + '</span></label>' +
+    '<input id="e-' + kind + '-' + lang + '" data-edit="' + kind + '.' + lang + '" value="' + esc(e[kind][lang] || '') + '">' +
+    '</div>';
+
+  return '<div class="page">' +
+    '<p class="eyebrow">تعديل</p>' +
+    '<h1>تعديل المشروع</h1>' +
+    '<p class="lead">بتعدّل الاسم، والسطر اللي بيظهر في البورتفوليو، والمكان، والنوع. النصوص الطويلة في صفحة المشروع زي ما هي.</p>' +
+    '<div class="sheet">' +
+      field('name', 'ar', 'الاسم بالعربي') +
+      field('text', 'ar', 'السطر في البورتفوليو (بالعربي)') +
+      field('place', 'ar', 'المكان') +
+      '<details class="lang"><summary>الفرنسي والإنجليزي</summary><div class="body">' +
+        field('name', 'fr', 'Nom en français', true) +
+        field('text', 'fr', 'Ligne du portfolio (français)', true) +
+        field('place', 'fr', 'Lieu', true) +
+        field('name', 'en', 'Name in English', true) +
+        field('text', 'en', 'Portfolio line (English)', true) +
+        field('place', 'en', 'Location', true) +
+      '</div></details>' +
+    '</div>' +
+    '<div class="sheet">' +
+      '<h2>النوع</h2><div class="chips">' + chipsType + '</div>' +
+      '<h2 style="margin-top:22px">الحالة</h2><div class="chips">' + chipsStatus + '</div>' +
+      '<p class="small" style="margin-top:14px">لو غيّرت الحالة، الموقع بيغيّر التنبيه اللي تحت الصورة معاها.</p>' +
+    '</div>' +
+    dock({ action: 'save-edit', label: 'احفظ' }, { action: 'back-project', label: 'رجوع' }) +
+  '</div>';
 }
 
 function renderLog() {
@@ -858,7 +999,7 @@ function renderFailed() {
 
 function render() {
   const v = {
-    gate: renderGate, home: renderHome, project: renderProject, log: renderLog,
+    gate: renderGate, home: renderHome, project: renderProject, log: renderLog, edit: renderEdit,
     photos: renderPhotos, details: renderDetails,
     text: renderText, review: renderReview, publishing: renderPublishing,
     done: renderDone, failed: renderFailed
@@ -922,6 +1063,11 @@ document.addEventListener('click', async ev => {
   }
   if (action === 'connect') { connect(); return; }
   if (action === 'new') { resetWizard(); S.current = null; S.view = 'photos'; render(); return; }
+  if (action === 'edit-project') { startEdit(); return; }
+  if (action === 'back-project') { S.view = 'project'; S.error = ''; render(); return; }
+  if (action === 'edit-type') { S.edit.type = el.dataset.value; render(); return; }
+  if (action === 'edit-status') { S.edit.status = el.dataset.value; render(); return; }
+  if (action === 'save-edit') { saveEdit(); return; }
   if (action === 'open-log') {
     S.view = 'log'; S.log = null; S.openCommit = null; S.files = null; S.error = '';
     render();
@@ -992,6 +1138,11 @@ document.addEventListener('click', async ev => {
 
 document.addEventListener('input', ev => {
   const el = ev.target;
+  if (el.dataset && el.dataset.edit && S.edit) {
+    const [kind, lang] = el.dataset.edit.split('.');
+    S.edit[kind][lang] = el.value;
+    return;
+  }
   if (el.dataset && el.dataset.bind) {
     const [kind, lang] = el.dataset.bind.split('.');
     S.form[kind][lang] = el.value;

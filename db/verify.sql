@@ -21,7 +21,8 @@ select 'lignes ' || x.t, x.n::text
   from (select 'site' as t, count(*) as n from public.site
         union all select 'projects', count(*) from public.projects
         union all select 'project_texts', count(*) from public.project_texts
-        union all select 'revisions', count(*) from public.revisions) x
+        union all select 'revisions', count(*) from public.revisions
+        union all select 'editors', count(*) from public.editors) x
 
 union all
 select 'bucket photos',

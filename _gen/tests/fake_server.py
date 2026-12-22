@@ -34,7 +34,7 @@ import sb_migrate
 STATE = {
     "gh_files": {},      # path -> bytes
     "gh_commits": [],    # [{sha, message, date, parents, files}]
-    "tables": {"site": [], "projects": [], "project_texts": [], "revisions": []},
+    "tables": {"site": [], "projects": [], "project_texts": [], "revisions": [], "editors": []},
     "objects": {},       # storage key -> bytes
     "blobs": {},         # sha -> bytes (dos github)
     "trees": {},         # sha -> [entrées]
@@ -75,6 +75,8 @@ def seed():
         del t["slug"]
         STATE["tables"]["project_texts"].append(t)
     STATE["tables"]["site"].append(rows["site"])
+    STATE["tables"]["editors"].append(
+        {"user_id": "u-siwar", "email": "siwar@example.test", "role": "editor"})
 
     for name in ("index.html", "portfolio.html", "_data/projects.json", "_data/site.json"):
         path = os.path.join(ROOT, name)
@@ -333,14 +335,14 @@ class Handler(BaseHTTPRequestHandler):
             STATE["tokens"][tok] = email
             return self.send(200, {
                 "access_token": tok, "refresh_token": "ref-" + tok,
-                "user": {"email": email}
+                "user": {"id": "u-siwar", "email": email}
             })
         if grant == "refresh_token":
             tok = nid("tok")
             STATE["tokens"][tok] = "siwar@example.test"
             return self.send(200, {
                 "access_token": tok, "refresh_token": "ref-" + tok,
-                "user": {"email": "siwar@example.test"}
+                "user": {"id": "u-siwar", "email": "siwar@example.test"}
             })
         return self.send(400, {"error_description": "grant"})
 

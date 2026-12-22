@@ -81,7 +81,12 @@ const DB = (function () {
     });
     if (!res.ok) { setSession(null); return false; }
     const j = await res.json();
-    setSession({ access: j.access_token, refresh: j.refresh_token, email: (j.user && j.user.email) || s.email });
+    setSession({
+      access: j.access_token,
+      refresh: j.refresh_token,
+      email: (j.user && j.user.email) || s.email,
+      id: (j.user && j.user.id) || s.id || null
+    });
     return true;
   }
 
@@ -98,7 +103,12 @@ const DB = (function () {
       throw new ApiError(res.status, j.error_description || j.msg || 'signin', '/auth');
     }
     const j = await res.json();
-    setSession({ access: j.access_token, refresh: j.refresh_token, email: (j.user && j.user.email) || email });
+    setSession({
+      access: j.access_token,
+      refresh: j.refresh_token,
+      email: (j.user && j.user.email) || email,
+      id: (j.user && j.user.id) || null
+    });
     return j.user || {};
   }
 
@@ -333,6 +343,15 @@ const DB = (function () {
     });
   }
 
+  /* qui suis-je dans la table des éditeurs ? null = pas approuvé */
+  async function myRole() {
+    if (mode() !== 'supabase') return 'github';
+    const s = session();
+    if (!s || !s.id) return null;
+    const rows = (await sbFetch('/rest/v1/editors?select=role&user_id=eq.' + encodeURIComponent(s.id))) || [];
+    return rows.length ? rows[0].role : null;
+  }
+
   /* ------------------------------------------------------------- journal */
   async function readLog(limit) {
     limit = limit || 12;
@@ -538,6 +557,7 @@ const DB = (function () {
     readSite: readSite,
     writeProjects: writeProjects,
     writeSite: writeSite,
+    myRole: myRole,
     readLog: readLog,
     readRevision: readRevision,
     undo: undo,

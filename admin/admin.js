@@ -1084,6 +1084,7 @@ Object.assign(UI.ar, {
     "sb-empty": "اكتب الإيميل وكلمة السر الأول.",
     "sb-bad-login": "الإيميل أو كلمة السر مش صح.",
     "sb-empty-db": "قاعدة البيانات لسه فاضية: المايجريشن ما اتعملش. قول لي وأنا أعمله.",
+    "sb-not-member": "الحساب ده متسجل، بس مش من ضمن اللي ليهم حق الدخول على ورشة سوار. اطلب من صاحب الحساب يضيفك.",
     "checking-key": "<div class=\"page\"><h1>بنتأكد من المفتاح…</h1></div>",
     "loading-projects": "<div class=\"page\"><h1>بنقرا المشاريع…</h1></div>",
     "loading-photos": "<div class=\"page\"><h1>بنجهز الصور…</h1></div>",
@@ -1134,6 +1135,7 @@ Object.assign(UI.en, {
     "sb-empty": "Type the email and the password first.",
     "sb-bad-login": "The email or the password is not right.",
     "sb-empty-db": "The database is still empty: the migration has not run. Tell me and I will run it.",
+    "sb-not-member": "This account exists, but it is not one of the people allowed into the SK Atelier workspace. Ask the account owner to add you.",
     "checking-key": "<div class=\"page\"><h1>Checking the key…</h1></div>",
     "loading-projects": "<div class=\"page\"><h1>Reading the projects…</h1></div>",
     "loading-photos": "<div class=\"page\"><h1>Preparing the photos…</h1></div>",
@@ -1830,6 +1832,13 @@ async function sbConnect() {
   view().innerHTML = t('checking-key');
   try {
     await DB.signIn(email, pass);
+    if (!(await DB.myRole())) {
+      await DB.signOut();
+      S.error = t('sb-not-member');
+      S.view = 'gate';
+      render();
+      return;
+    }
     await loadHome();
   } catch (err) {
     S.error = (err && err.status === 400) ? t('sb-bad-login') : apiErrorText(err);
@@ -1841,6 +1850,13 @@ async function sbConnect() {
 async function loadHome() {
   view().innerHTML = t('loading-projects');
   try {
+    if (DB.mode() === 'supabase' && !(await DB.myRole())) {
+      await DB.signOut();
+      S.error = t('sb-not-member');
+      S.view = 'gate';
+      render();
+      return;
+    }
     S.data = await DB.readProjects();
     S.view = 'home';
     render();

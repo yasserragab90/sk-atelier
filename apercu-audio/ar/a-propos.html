@@ -58,6 +58,16 @@
 html[lang="ar"] .listen__label{font-family:var(--arabic);font-size:12.5px;letter-spacing:0;
   text-transform:none;line-height:1.8}
 html[lang="ar"] .listen__time{letter-spacing:0}
+.listen__spin{display:none;width:15px;height:15px;border-radius:50%;
+  border:1.5px solid rgba(200,169,107,.35);border-top-color:var(--forest);
+  animation:listen-spin .9s linear infinite}
+@keyframes listen-spin{to{transform:rotate(360deg)}}
+.listen[data-loading="true"] .listen__btn .listen__play,
+.listen[data-loading="true"] .listen__btn .listen__pause{display:none}
+.listen[data-loading="true"] .listen__btn .listen__spin{display:block}
+.listen[data-loading="true"] .listen__time{color:var(--gold-text)}
+.listen__err{grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.7;color:#5d5c55}
+@media(prefers-reduced-motion:reduce){.listen__spin{animation-duration:2.4s}}
 @media(max-width:560px){
   .listen{grid-template-columns:40px 1fr;column-gap:14px;max-width:none}
   .listen__btn{width:40px;height:40px}
@@ -102,16 +112,18 @@ html[lang="ar"] .listen__time{letter-spacing:0}
         <h2>الورشة</h2>
         <p>تصمّم SK ATELIER مساحات سكنية وتجارية ومهنية، وتواكبها من الدراسة إلى التسليم: المخططات، التصور ثلاثي الأبعاد، التجهيز، التشطيبات ومتابعة الورش.</p><p>ويحكم كل مشروع المعيار نفسه: دقة النسب، جودة المواد، والهدوء.</p>
         <div class="listen" data-listen>
-          <audio preload="metadata" src="../audio/sk-ad-ar.mp3"></audio>
+          <audio preload="none" src="../audio/sk-ad-ar.mp3"></audio>
           <button class="listen__btn" type="button" aria-pressed="false" aria-label="استمع إلى تقديم الورشة">
             <svg class="listen__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.8v12.4L19 12 9 5.8z"/></svg>
             <svg class="listen__pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.2" y="6" width="2.6" height="12"/><rect x="13.2" y="6" width="2.6" height="12"/></svg>
+            <span class="listen__spin" aria-hidden="true"></span>
           </button>
           <div class="listen__meta">
             <span class="listen__label">استمع إلى تقديم الورشة</span>
             <span class="listen__time" dir="ltr"><span data-cur>0:00</span> / <span data-dur>0:31</span></span>
           </div>
           <div class="listen__track" aria-hidden="true"><span class="listen__fill" data-fill></span></div>
+          <p class="listen__err" hidden>تعذّر تشغيل الملف الصوتي.</p>
         </div>
 
       </div>
@@ -260,8 +272,29 @@ html[lang="ar"] .listen__time{letter-spacing:0}
       fill.style.width = '0%';
       cur.textContent = '0:00';
     });
+    function busy(on) {
+      if (on) {
+        root.setAttribute('data-loading', 'true');
+        b.setAttribute('aria-busy', 'true');
+      } else {
+        root.removeAttribute('data-loading');
+        b.removeAttribute('aria-busy');
+      }
+    }
+    a.addEventListener('playing', function () { busy(false); });
+    a.addEventListener('canplay', function () { busy(false); });
+    a.addEventListener('error', function () {
+      busy(false);
+      var err = root.querySelector('.listen__err');
+      if (err) err.hidden = false;
+    });
     b.addEventListener('click', function () {
-      if (a.paused) { a.play(); } else { a.pause(); }
+      if (!a.paused) { a.pause(); return; }
+      /* nothing is fetched before this press: say so on the button while it loads */
+      if (a.readyState < 3) busy(true);
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { busy(false); });
+      setTimeout(function () { if (a.paused) busy(false); }, 12000);
     });
     if (a.readyState >= 1) setDur();
   })(blocks[i]);
